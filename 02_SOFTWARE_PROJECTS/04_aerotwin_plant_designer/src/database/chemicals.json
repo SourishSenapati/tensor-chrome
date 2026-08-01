@@ -1,0 +1,82 @@
+[
+  {
+    "id": "chem_water",
+    "name": "Water",
+    "category": "Solvent",
+    "molecularWeight": 18.015,
+    "density": 1000,
+    "heatCapacity": 4184,
+    "boilingPoint": 100,
+    "viscosity": 1.0
+  },
+  {
+    "id": "chem_tio2",
+    "name": "Titanium Dioxide (Rutile)",
+    "category": "Pigment",
+    "molecularWeight": 79.866,
+    "density": 4230,
+    "heatCapacity": 680,
+    "boilingPoint": 2972,
+    "viscosity": 0.0
+  },
+  {
+    "id": "chem_xylene",
+    "name": "Xylene",
+    "category": "Solvent",
+    "molecularWeight": 106.16,
+    "density": 864,
+    "heatCapacity": 1700,
+    "boilingPoint": 138.4,
+    "viscosity": 0.81
+  },
+  {
+    "id": "chem_acrylic_monomer",
+    "name": "Methyl Methacrylate (MMA)",
+    "category": "Monomer",
+    "molecularWeight": 100.12,
+    "density": 940,
+    "heatCapacity": 1900,
+    "boilingPoint": 100.5,
+    "viscosity": 0.6
+  },
+  {
+    "id": "chem_acrylic_polymer",
+    "name": "Poly(methyl methacrylate) (PMMA)",
+    "category": "Polymer",
+    "molecularWeight": 100000,
+    "density": 1180,
+    "heatCapacity": 1460,
+    "boilingPoint": 200,
+    "viscosity": 10000
+  },
+  {
+    "id": "chem_bisphenol_a",
+    "name": "Bisphenol A",
+    "category": "Resin Intermediate",
+    "molecularWeight": 228.29,
+    "density": 1200,
+    "heatCapacity": 1500,
+    "boilingPoint": 220,
+    "viscosity": 5000
+  },
+  {
+    "id": "chem_epichlorohydrin",
+    "name": "Epichlorohydrin",
+    "category": "Resin Intermediate",
+    "molecularWeight": 92.52,
+    "density": 1180,
+    "heatCapacity": 1300,
+    "boilingPoint": 117.9,
+    "viscosity": 1.1
+  },
+  {
+    "id": "chem_epoxy_resin",
+    "name": "Bisphenol A diglycidyl ether (BADGE)",
+    "category": "Epoxy Resin",
+    "molecularWeight": 340.41,
+    "density": 1160,
+    "heatCapacity": 1600,
+    "boilingPoint": 350,
+    "viscosity": 15000
+  }
+]

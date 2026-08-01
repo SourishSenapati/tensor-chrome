@@ -1,0 +1,238 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+
+:root {
+    --aws-header-bg: #232f3e;
+    --aws-bg: #f2f3f3;
+    --aws-panel-bg: #ffffff;
+    --aws-text-primary: #16191f;
+    --aws-text-secondary: #545b64;
+    --aws-border: #eaeded;
+    --aws-border-input: #aab7b8;
+    --aws-orange: #ec7211;
+    --aws-orange-hover: #eb5f07;
+    --aws-blue: #0073bb;
+    --aws-focus-glow: rgba(0, 115, 187, 0.2);
+    --aws-red: #d13212;
+    --aws-green: #1d8102;
+    --aws-yellow: #ff9900;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Amazon Ember", "Open Sans", "Helvetica Neue", Roboto, Arial, sans-serif;
+    background-color: var(--aws-bg);
+    color: var(--aws-text-primary);
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+/* AWS Global Header */
+header {
+    background-color: var(--aws-header-bg);
+    color: #ffffff;
+    padding: 0 20px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.sub-header {
+    background-color: #ffffff;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--aws-border);
+    box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+    margin-bottom: 24px;
+}
+
+.sub-header h1 {
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--aws-text-primary);
+    margin: 0;
+}
+
+.sub-header p {
+    color: var(--aws-text-secondary);
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 40px;
+}
+
+@media (max-width: 800px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* AWS Panel */
+.aws-panel {
+    background-color: var(--aws-panel-bg);
+    border: 1px solid var(--aws-border);
+    border-radius: 2px;
+}
+
+.aws-panel-header {
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--aws-border);
+    background-color: #fafafa;
+}
+
+.aws-panel-header h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--aws-text-primary);
+    margin: 0;
+}
+
+.aws-panel-body {
+    padding: 20px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--aws-text-primary);
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 6px 12px;
+    border: 1px solid var(--aws-border-input);
+    border-radius: 2px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--aws-text-primary);
+    background-color: #ffffff;
+    box-shadow: inset 0 1px 1px rgba(0,0,0,0.02);
+}
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: var(--aws-blue);
+    box-shadow: 0 0 0 2px var(--aws-focus-glow);
+}
+
+.unit {
+    position: absolute;
+    right: 12px;
+    color: var(--aws-text-secondary);
+    pointer-events: none;
+    font-size: 12px;
+}
+
+.aws-button {
+    background-color: var(--aws-orange);
+    color: #ffffff;
+    border: 1px solid var(--aws-orange-hover);
+    border-radius: 2px;
+    padding: 6px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    line-height: 1.4;
+}
+
+.aws-button:hover {
+    background-color: var(--aws-orange-hover);
+}
+
+.aws-button:active {
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Results section */
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eaeded;
+}
+
+.result-row:last-child {
+    border-bottom: none;
+}
+
+.result-label {
+    font-weight: 600;
+    color: var(--aws-text-secondary);
+}
+
+.result-value {
+    font-weight: 400;
+    color: var(--aws-text-primary);
+}
+
+/* AWS Alerts */
+.aws-alert {
+    border-left: 4px solid var(--aws-text-secondary);
+    padding: 12px 16px;
+    margin-top: 20px;
+    background-color: #ffffff;
+    border-top: 1px solid var(--aws-border);
+    border-right: 1px solid var(--aws-border);
+    border-bottom: 1px solid var(--aws-border);
+}
+
+.aws-alert-title {
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.aws-alert-content {
+    font-size: 13px;
+    color: var(--aws-text-primary);
+}
+
+.aws-alert-content p {
+    margin-bottom: 8px;
+}
+
+.aws-alert-content ul {
+    margin-left: 20px;
+    margin-bottom: 8px;
+}
+
+.alert-success {
+    border-left-color: var(--aws-green);
+}
+.alert-success .aws-alert-title { color: var(--aws-green); }
+
+.alert-warning {
+    border-left-color: var(--aws-yellow);
+}
+.alert-warning .aws-alert-title { color: var(--aws-text-primary); } /* AWS often keeps warning text black */
+
+.alert-error {
+    border-left-color: var(--aws-red);
+}
+.alert-error .aws-alert-title { color: var(--aws-red); }

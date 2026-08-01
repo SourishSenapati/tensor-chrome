@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';">
+    <title>THM-EVAL | Thermic vs Steam</title>
+    <link rel="stylesheet" href="../../css/global.css">
+    <link rel="manifest" href="../../manifest.json">
+</head>
+<body>
+
+    <div class="container">
+        
+        <header style="margin-bottom: var(--space-8);">
+            <a href="../../index.html" style="font-size: 14px; opacity: 0.7;">&larr; Back to Portal</a>
+            <h1 style="margin-top: var(--space-4);">THM-EVAL: Heating Media Analysis</h1>
+            <p style="color: var(--text-secondary); max-width: 700px; margin-top: var(--space-2);">
+                Physically accurate comparison of saturated steam vs. Dowtherm A thermic fluid.
+                All outputs use NIST Antoine equation (water), Dow Engineering Manual (Dowtherm A),
+                and ASME BPVC Section VIII Division 1, UG-27 (vessel wall thickness).
+            </p>
+        </header>
+
+        <div class="grid-2">
+            <!-- Parameter Control Card -->
+            <div class="apple-glass">
+                <h2>Operating Parameters</h2>
+                <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: var(--space-6);">All parameters are variable and propagate to all outputs instantly.</p>
+                
+                <div style="margin-bottom: var(--space-6);">
+                    <label style="display: block; margin-bottom: 8px; font-size: 13px; opacity: 0.7;">Process Temperature (&deg;C)</label>
+                    <input type="range" id="temp-slider" min="100" max="350" value="200" step="5" style="width: 100%; margin-bottom: var(--space-4);">
+                    <div style="display: flex; gap: var(--space-4); align-items: center;">
+                        <input type="number" id="temp-input" value="200" style="width: 100px;">
+                        <span style="color: var(--text-secondary); font-size: 14px;">&deg;C</span>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: var(--space-4);">
+                    <label style="display: block; margin-bottom: 8px; font-size: 13px; opacity: 0.7;">Vessel Inner Radius (mm)</label>
+                    <input type="number" id="inner-radius" value="500" min="50" max="3000" step="10">
+                    <p style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">Typical alkyd reactor: 500–1500 mm</p>
+                </div>
+
+                <div style="margin-bottom: var(--space-4);">
+                    <label style="display: block; margin-bottom: 8px; font-size: 13px; opacity: 0.7;">Material Allowable Stress (MPa)</label>
+                    <input type="number" id="allow-stress" value="115" min="50" max="250" step="5">
+                    <p style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">SS316 @ 250°C: 115 MPa &nbsp;|&nbsp; CS A516 @ 200°C: 138 MPa</p>
+                </div>
+
+                <div style="margin-bottom: var(--space-4);">
+                    <label style="display: block; margin-bottom: 8px; font-size: 13px; opacity: 0.7;">Weld Joint Efficiency (E)</label>
+                    <input type="number" id="joint-eff" value="0.85" min="0.60" max="1.00" step="0.05">
+                    <p style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">Full RT = 1.0 &nbsp;|&nbsp; Spot RT = 0.85 &nbsp;|&nbsp; No RT = 0.70</p>
+                </div>
+            </div>
+
+            <!-- Diagnostics Card -->
+            <div class="apple-glass">
+                <h2>Analysis Output</h2>
+                
+                <table class="data-table" style="margin-top: var(--space-4);">
+                    <tr>
+                        <th colspan="2" style="color: var(--text-primary); font-weight: 600; padding-top: 0; font-size: 16px;">Saturated Steam (Water)</th>
+                    </tr>
+                    <tr><th>Vapor Pressure</th><td id="steam-pressure">—</td></tr>
+                    <tr><th>ASME Wall Thickness</th><td id="steam-thickness">—</td></tr>
+                    <tr><th>Latent Heat of Vap.</th><td id="steam-latent">—</td></tr>
+                    <tr><th>Film HTC (condensing)</th><td id="steam-htc">—</td></tr>
+                </table>
+
+                <table class="data-table" style="margin-top: var(--space-8);">
+                    <tr>
+                        <th colspan="2" style="color: var(--text-primary); font-weight: 600; font-size: 16px;">Thermic Fluid (Dowtherm A)</th>
+                    </tr>
+                    <tr><th>Vapor Pressure</th><td id="thermic-pressure">—</td></tr>
+                    <tr><th>ASME Wall Thickness</th><td id="thermic-thickness">—</td></tr>
+                    <tr><th>Specific Heat (Cp)</th><td id="thermic-cp">—</td></tr>
+                    <tr><th>Forced Conv. HTC</th><td id="thermic-htc">—</td></tr>
+                </table>
+
+                <div id="risk-alert" style="display: none; margin-top: var(--space-6); background: rgba(255,100,100,0.15); padding: var(--space-4); border-radius: var(--radius-sm); border: 1px solid rgba(255,100,100,0.3);"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('../../sw.js');
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+================================================================================
+SPECTRACHROMATIX™ PLATFORM — ACADEMIC & RESEARCH LICENSE AGREEMENT
+================================================================================
+
+COPYRIGHT © 2026 SOURISH SENAPATI. ALL RIGHTS RESERVED.
+
+This Academic & Research License Agreement ("Agreement") governs the 
+non-commercial, educational use of the SpectraChromatix™ Platform ("Software") 
+developed exclusively by Sourish Senapati ("Author").
+
+By accessing, viewing, or compiling this Software, you acknowledge that you 
+are an enrolled student, faculty member, or academic researcher at an accredited 
+educational institution, and you agree strictly to the terms below.
+
+--------------------------------------------------------------------------------
+SECTION 1: DEFINITION OF ACADEMIC USE
+--------------------------------------------------------------------------------
+1.1 Permitted Scope. Academic use is defined strictly as utilizing the Software 
+for personal learning, university coursework, non-profit academic research, or 
+thesis evaluation.
+
+1.2 Restrictions. You MAY NOT use this Software, nor its underlying source code, 
+in any context that provides direct or indirect commercial value, corporate 
+training, or consulting services.
+
+--------------------------------------------------------------------------------
+SECTION 2: PROHIBITION ON AI TRAINING & REPRODUCTION
+--------------------------------------------------------------------------------
+2.1 No LLM Ingestion. You are strictly prohibited from feeding, uploading, or 
+scraping this codebase into any AI model, Large Language Model (LLM), or 
+automated coding assistant (e.g., GitHub Copilot, ChatGPT, Claude) for the 
+purpose of training, fine-tuning, or code extraction.
+
+2.2 Plagiarism & Academic Integrity. The algorithms within this Software (such as 
+the Simplex LP solver for formulation and the Jump-Diffusion pricing model) are 
+highly specific, original implementations. You may study them, but you may not 
+copy-paste them into academic submissions without explicit, prominent citation 
+attributing Sourish Senapati.
+
+--------------------------------------------------------------------------------
+SECTION 3: IP OWNERSHIP & TRANSITION TO COMMERCIAL
+--------------------------------------------------------------------------------
+3.1 Retained Rights. The Author retains 100% intellectual property ownership 
+over all code, architectures, and mathematical implementations.
+
+3.2 Commercial Trigger. If your academic project spins off into a startup, 
+commercial venture, or corporate partnership, this Academic License immediately 
+terminates. You must negotiate a Commercial License (as defined in 
+LICENSE_COMMERCIAL.txt) prior to any commercial deployment.
+
+--------------------------------------------------------------------------------
+By using this Software under the Academic License, you agree to respect the 
+Author's intellectual property boundaries. For commercial licensing, employment 
+inquiries, or enterprise deployment, refer to LICENSE_COMMERCIAL.txt.
+================================================================================

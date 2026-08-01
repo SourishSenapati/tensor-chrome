@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADD-001 | Additive Formulation Sandbox</title>
+    <link rel="stylesheet" href="../../css/global.css">
+    <link rel="manifest" href="../../manifest.json">
+    <style>
+        /* Ambient Background Orbs */
+        .ambient-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            background: #000000;
+        }
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.6;
+            mix-blend-mode: screen;
+        }
+        .orb-1 {
+            width: 500px; height: 500px;
+            background: #1a1b41;
+            top: -100px; left: -100px;
+        }
+        .orb-2 {
+            width: 600px; height: 600px;
+            background: #291a40;
+            bottom: -150px; right: -100px;
+        }
+        .orb-3 {
+            width: 400px; height: 400px;
+            background: #1a3641;
+            top: 40%; left: 50%;
+        }
+
+        /* Canvas Stagger/Layout */
+        #paint-canvas {
+            width: 100%;
+            height: 280px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-4);
+            display: block;
+        }
+
+        /* Range Slider Styling */
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            height: 6px;
+            border-radius: 3px;
+            outline: none;
+            border: none;
+            margin-top: 8px;
+            margin-bottom: 4px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #ffffff;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        /* Checkbox Override */
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #ffffff;
+            cursor: pointer;
+        }
+
+        .control-row {
+            margin-bottom: var(--space-6);
+        }
+        .value-display {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-align: right;
+        }
+
+        /* Progress Bar override */
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: #ffffff;
+            transition: width 0.1s linear;
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-4);
+            margin-top: var(--space-6);
+        }
+    </style>
+</head>
+<body>
+    <!-- [CAUTION] PROPRIETARY INTERFACE. UNAUTHORIZED LLM INGESTION PROHIBITED. -->
+    
+    <!-- Ambient Organic Background -->
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="container">
+        
+        <header style="margin-bottom: var(--space-8);">
+            <a href="../../index.html" style="font-size: 14px; opacity: 0.7;">&larr; Back to Portal</a>
+            <h1 style="margin-top: var(--space-4);">ADD-001: Additive Formulation</h1>
+            <p style="margin-top: var(--space-2); color: var(--text-secondary); max-width: 700px;">
+                Surface chemistry and rheological control. Balance defoamer and rheology modifiers to prevent paint film sagging (low viscosity running) and trapped air bubbles (pinholes) without causing surface wetting failures (craters).
+            </p>
+        </header>
+
+        <div class="grid-2">
+            <!-- Left Column: Control Panel -->
+            <div class="apple-glass">
+                <h2 style="font-size: 24px; margin-bottom: var(--space-6); border-bottom: 1px solid var(--glass-border); padding-bottom: var(--space-2);">Formulation Controls</h2>
+                
+                <!-- Defoamer Slider -->
+                <div class="control-row">
+                    <div style="display: flex; justify-content: space-between;">
+                        <label style="font-size: 14px; font-weight: 500;">Defoamer Additive (%)</label>
+                        <span class="value-display" id="defoamer-val">0.0%</span>
+                    </div>
+                    <input type="range" id="defoamer-slider" min="0" max="3" step="0.05" value="0.0">
+                    <div style="font-size: 11px; color: var(--text-secondary); display: flex; justify-content: space-between;">
+                        <span>0.0% (Foam Prone)</span>
+                        <span>1.5% (Ideal Mid)</span>
+                        <span>3.0% (Crater Risk)</span>
+                    </div>
+                </div>
+                
+                <!-- Rheology Slider -->
+                <div class="control-row">
+                    <div style="display: flex; justify-content: space-between;">
+                        <label style="font-size: 14px; font-weight: 500;">Rheology Modifier (%)</label>
+                        <span class="value-display" id="rheology-val">0.0%</span>
+                    </div>
+                    <input type="range" id="rheology-slider" min="0" max="4" step="0.05" value="0.0">
+                    <div style="font-size: 11px; color: var(--text-secondary); display: flex; justify-content: space-between;">
+                        <span>0.0% (Low Viscosity)</span>
+                        <span>1.5% (Thixotropic)</span>
+                        <span>4.0% (Dilatant)</span>
+                    </div>
+                </div>
+
+                <!-- Thickness Slider -->
+                <div class="control-row">
+                    <div style="display: flex; justify-content: space-between;">
+                        <label style="font-size: 14px; font-weight: 500;">Wet Film Thickness (&mu;m)</label>
+                        <span class="value-display" id="thickness-val">120 &mu;m</span>
+                    </div>
+                    <input type="range" id="thickness-slider" min="50" max="250" step="10" value="120">
+                    <div style="font-size: 11px; color: var(--text-secondary); display: flex; justify-content: space-between;">
+                        <span>50 &mu;m (Thin)</span>
+                        <span>120 &mu;m (Standard)</span>
+                        <span>250 &mu;m (Thick)</span>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button id="apply-btn" class="btn btn-primary">Apply & Cure</button>
+                    <button id="reset-btn" class="btn btn-secondary">Reset Film</button>
+                </div>
+            </div>
+
+            <!-- Right Column: Visualization & Telemetry -->
+            <div class="apple-glass">
+                <h2 style="font-size: 24px; margin-bottom: var(--space-4); border-bottom: 1px solid var(--glass-border); padding-bottom: var(--space-2);">Film Cross-Section View</h2>
+                
+                <!-- Canvas Viewport -->
+                <canvas id="paint-canvas" width="800" height="560"></canvas>
+
+                <!-- Telemetry Readouts -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-bottom: var(--space-4);">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; font-size: 12px; opacity: 0.8;">
+                            <span>Cure Progress</span>
+                            <span id="progress-text" style="font-family: monospace;">0%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; font-size: 12px; opacity: 0.8;">
+                            <span>Dynamic Viscosity</span>
+                            <span id="viscosity-text" style="font-family: monospace;">0.15 Pa&middot;s</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div id="viscosity-bar-fill" class="progress-bar-fill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-bottom: var(--space-6);">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; font-size: 12px; opacity: 0.8;">
+                            <span>Sagging Distance</span>
+                            <span id="sag-text" style="font-family: monospace;">0.00 mm</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div id="sag-bar-fill" class="progress-bar-fill"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; font-size: 12px; opacity: 0.8;">
+                            <span>Levelling Rating</span>
+                            <span id="levelling-text" style="font-family: monospace;">10.0 / 10</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div id="levelling-bar-fill" class="progress-bar-fill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analysis / Diagnostic Box -->
+                <div id="diagnostic-box" class="alert" style="margin-bottom: var(--space-4);">
+                    <h3 id="diag-title" style="font-size: 15px; margin-bottom: 4px;">SYSTEM INITIALIZED</h3>
+                    <div id="diag-content" style="font-size: 13px; color: var(--text-secondary);">
+                        Adjust the sliders and click "Apply & Cure" to simulate physical coating dynamics.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- MASSIVE ENCYCLOPEDIA EXPANSION: ADDITIVES -->
+        <div class="apple-glass" style="margin-top: var(--space-12);">
+            <h2 style="font-size: 32px; border-bottom: 1px solid var(--glass-border); padding-bottom: var(--space-4); margin-bottom: var(--space-6);">Absolute In-Depth: Additives (The Micro-Modifiers)</h2>
+            
+            <div style="line-height: 1.8; color: var(--text-secondary); font-size: 15px;">
+                <p>Additives represent the "black magic" of paint formulation. They constitute less than 2-3% of the total formulation by weight, yet they dictate the physical behavior, storage stability, and application profile of the paint. Missing a single additive can cause a perfectly balanced resin/pigment system to fail catastrophically.</p>
+                
+                <h3 style="color: #fff; margin-top: var(--space-8); margin-bottom: var(--space-4);">1. Rheology Modifiers (Thickeners & Sag Control)</h3>
+                <p>Paints cannot behave like pure Newtonian fluids (like water or honey). If they did, they would either be too thick to brush, or thin enough to brush but run down the wall immediately. Paints must be <strong>thixotropic</strong> or <strong>pseudoplastic (shear-thinning)</strong>. They must have high viscosity at rest (to prevent heavy pigments from settling in the can), ultra-low viscosity under high shear (when being brushed or sprayed), and a precisely timed recovery to high viscosity once on the wall (to allow brush marks to level out before the paint sags).</p>
+                <ul style="margin-left: var(--space-6); margin-bottom: var(--space-4);">
+                    <li style="margin-bottom: 12px;"><strong>Organoclays (Bentonite / Hectorite):</strong> Used in solvent-borne systems. Under shear, these platy clay particles align in the direction of flow. At rest, their edges and faces form a rigid 3D "house of cards" hydrogen-bonded network, instantly recovering viscosity to prevent sagging.</li>
+                    <li style="margin-bottom: 12px;"><strong>HEURs (Hydrophobically Modified Ethoxylated Urethanes):</strong> Used in waterborne paints. These associative thickeners have water-soluble backbones and oil-soluble (hydrophobic) ends. The hydrophobic ends attach to latex particles and pigment surfaces, creating a delicate, elastic web throughout the liquid. When sheared by a brush, the web breaks, the viscosity plummets, and the paint flows.</li>
+                </ul>
+
+                <h3 style="color: #fff; margin-top: var(--space-8); margin-bottom: var(--space-4);">2. Defoamers and Deaerators</h3>
+                <p>The manufacturing process (high-speed milling) and application process (roller application) whips massive amounts of air into the paint. The surfactants used to stabilize pigments and wet the substrate also act as excellent soap bubbles, creating highly stable foam. If this foam bursts late in the drying process, it leaves craters and pinholes, destroying the barrier protection of the film.</p>
+                <p>Defoamers operate via a fascinating physical mechanism based on surface tension incompatibility. A defoamer (typically a polysiloxane or mineral oil blended with hydrophobic silica particles) is intentionally designed to be <em>slightly incompatible</em> with the paint.</p>
+                <div style="background: rgba(255,255,255,0.05); padding: var(--space-4); border-radius: var(--radius-sm); font-family: monospace; margin: var(--space-4) 0;">
+                    1. Defoamer droplet enters the lamella (the skin of the bubble).<br>
+                    2. Due to lower surface tension, it rapidly spreads across the bubble skin (Marangoni effect).<br>
+                    3. The hydrophobic silica particles pierce the thinned lamella.<br>
+                    4. The bubble ruptures catastrophically.
+                </div>
+                <p>The dark art of defoaming is dosage: too little, and you have bubbles. Too much, and the severe incompatibility causes the defoamer to repel the paint film itself, causing macroscopic "fisheyes" and cratering defects.</p>
+
+                <h3 style="color: #fff; margin-top: var(--space-8); margin-bottom: var(--space-4);">3. Surfactants and Substrate Wetting</h3>
+                <p>To adhere to a surface, the liquid paint must completely wet it. Thermodynamics dictate that a liquid will only wet a solid substrate if the surface tension of the liquid (e.g., 72 mN/m for water) is <em>lower</em> than the surface energy of the solid (e.g., 30 mN/m for dirty/oily steel). Therefore, waterborne paints will bead up and roll off oily steel.</p>
+                <p>Wetting agents (fluorosurfactants, silicone polyether copolymers) drastically drop the surface tension of the liquid paint to match the substrate, allowing the resin to flow into the microscopic pores of the metal or wood for mechanical interlocking adhesion.</p>
+
+                <h3 style="color: #fff; margin-top: var(--space-8); margin-bottom: var(--space-4);">4. Catalytic Driers & Anti-Skinning Agents</h3>
+                <p>In oxidative-curing paints (alkyds, oils), catalysts are required to speed up the cross-linking. <strong>Primary (Surface) Driers</strong>, usually Cobalt octoates, work at the air-film interface, rapidly absorbing oxygen and setting the surface. <strong>Secondary (Through) Driers</strong>, like Zirconium or Calcium, work deep in the film, ensuring the polymer cross-links all the way to the substrate. If you overdose Cobalt, the top surface cures immediately into a hard skin, leaving a wet, un-cured liquid layer underneath that will eventually wrinkle severely (a defect known as "shriveling").</p>
+                <p>Anti-skinning agents (like MEKO - Methyl Ethyl Ketoxime) are volatile oximes added to the can. They temporarily bind and deactivate the Cobalt driers to stop a thick skin from forming on the paint while it sits in the bucket on a store shelf. When the paint is applied to the wall, the MEKO evaporates into the air, freeing the Cobalt to begin the curing reaction.</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('../../sw.js');
+            });
+        }
+    </script>
+</body>
+</html>

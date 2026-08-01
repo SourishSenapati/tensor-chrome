@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIS-003 | Viscosity Blending Kinetics</title>
+    <link rel="stylesheet" href="../../css/global.css">
+    <link rel="manifest" href="../../manifest.json">
+</head>
+<body>
+
+    <div class="container">
+        
+        <header style="margin-bottom: var(--space-8);">
+            <a href="../../index.html" style="font-size: 14px; opacity: 0.7;">&larr; Back to Portal</a>
+            <h1 style="margin-top: var(--space-4);">VIS-003: Binary Viscosity Blending</h1>
+            <p style="margin-top: var(--space-2); color: var(--text-secondary); max-width: 700px;">
+                ASTM D341 (Walther equation) and ASTM D7152 blend model. Requires two reference
+                viscosity/temperature pairs per component to fit the Walther log-log line.
+                Outputs blend viscosity, dynamic viscosity, Reynolds number, and pipe pressure drop.
+            </p>
+        </header>
+
+        <div class="grid-2">
+            <!-- Input Card -->
+            <div class="apple-glass">
+                <h2>Fluid Parameters</h2>
+
+                <h3 style="margin-top: var(--space-4); font-size: 14px; color: #fff;">Component A (e.g., Alkyd Resin)</h3>
+                <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: var(--space-2);">Two reference points needed to fit ASTM D341 Walther line.</p>
+                <div class="grid-2" style="margin-bottom: var(--space-2);">
+                    <div>
+                        <label style="display: block; margin-bottom: 6px; font-size: 12px; opacity: 0.7;">Viscosity at T₁ (cSt)</label>
+                        <input type="number" id="v1" value="5000">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 6px; font-size: 12px; opacity: 0.7;">Temperature T₁ (&deg;C)</label>
+                        <input type="number" id="t1-ref" value="25">
+                    </div>
+                </div>
+                <div class="grid-2" style="margin-bottom: var(--space-4);">
+                    <div>
+                        <label style="display: block; margin-bottom: 6px; font-size: 12px; opacity: 0.7;">Viscosity at T₂ (cSt)</label>
+                        <input type="number" id="v1b" value="800">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 6px; font-size: 12px; opacity: 0.7;">Temperature T₂ (&deg;C)</label>
+                        <input type="number" id="t1-ref-b" value="60">
+                    </div>
+                </div>
+
+                <h3 style="font-size: 14px; color: #fff;">Component B (e.g., Xylene Solvent)</h3>
+                <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: var(--space-2);">Xylene defaults: 0.95 cSt @ 20°C, 0.65 cSt @ 50°C.</p>
+                <div class="grid-2" style="margin-bottom: var(--space-2);">
+                    <div>
+                        <label style="display: block; margin-bottom: 6px; font-size: 12px; opacity: 0.7;">Viscosity at T₁ (cSt)</label>
+                        <input type="number" id="v2" value="0.95">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 6px; font-size: 12px; opacity: 0.7;">Temperature T₁ (&deg;C)</label>
+                        <input type="number" id="t2-ref" value="20">
+                    </div>
+                </div>
+                <div class="grid-2" style="margin-bottom: var(--space-4);">
+                    <div>
+                        <label style="display: block; margin-bottom: 6px; font-size: 12px; opacity: 0.7;">Viscosity at T₂ (cSt)</label>
+                        <input type="number" id="v2b" value="0.65">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 6px; font-size: 12px; opacity: 0.7;">Temperature T₂ (&deg;C)</label>
+                        <input type="number" id="t2-ref-b" value="50">
+                    </div>
+                </div>
+
+                <div class="grid-2" style="margin-bottom: var(--space-4);">
+                    <div>
+                        <label style="display: block; margin-bottom: 6px; font-size: 12px; opacity: 0.7;">Volume Fraction A (%)</label>
+                        <input type="number" id="x1" value="70" min="1" max="99">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 6px; font-size: 12px; opacity: 0.7;">Volume Fraction B (%)</label>
+                        <input type="number" id="x2" value="30" readonly style="opacity: 0.5;">
+                    </div>
+                </div>
+
+                <h3 style="font-size: 14px; color: #fff;">Blend Conditions &amp; Pipe Parameters</h3>
+                <div class="grid-2" style="margin-bottom: var(--space-2);">
+                    <div>
+                        <label style="display: block; margin-bottom: 6px; font-size: 12px; opacity: 0.7;">Blend Temperature (&deg;C)</label>
+                        <input type="number" id="blend-temp" value="25">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 6px; font-size: 12px; opacity: 0.7;">Blend Density (kg/m³)</label>
+                        <input type="number" id="density" value="950">
+                    </div>
+                </div>
+                <div class="grid-2" style="margin-bottom: var(--space-2);">
+                    <div>
+                        <label style="display: block; margin-bottom: 6px; font-size: 12px; opacity: 0.7;">Flow Velocity (m/s)</label>
+                        <input type="number" id="velocity" value="1.5" step="0.1">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 6px; font-size: 12px; opacity: 0.7;">Pipe Inner Diameter (mm)</label>
+                        <input type="number" id="pipe-diam" value="50">
+                    </div>
+                </div>
+                <div style="margin-bottom: var(--space-6);">
+                    <label style="display: block; margin-bottom: 6px; font-size: 12px; opacity: 0.7;">Pipe Length (m)</label>
+                    <input type="number" id="pipe-len" value="20">
+                </div>
+
+                <button id="run-btn" class="btn btn-primary" style="width: 100%;">Compute Blend Kinetics</button>
+            </div>
+
+            <!-- Output Card -->
+            <div class="apple-glass">
+                <h2>ASTM D7152 Prediction</h2>
+                
+                <div style="text-align: center; margin: var(--space-8) 0;">
+                    <div style="font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px;">Blend Kinematic Viscosity</div>
+                    <div id="v-mix" style="font-size: 48px; font-weight: 600; color: #ffffff; font-family: ui-monospace, SFMono-Regular, Monaco, monospace; margin-top: 8px;">0.0</div>
+                    <div style="font-size: 14px; color: var(--text-secondary);">Centistokes (cSt)</div>
+                </div>
+
+                <table class="data-table" style="margin-top: var(--space-4);">
+                    <tr><th>Dynamic Viscosity</th><td id="dyn-visc">—</td></tr>
+                    <tr><th>Reynolds Number</th><td id="re-num">—</td></tr>
+                    <tr><th>Flow Regime</th><td id="flow-regime">—</td></tr>
+                    <tr><th>Pipe Pressure Drop</th><td id="pressure-drop">—</td></tr>
+                </table>
+
+                <div id="diagnostic-box" class="alert" style="display: none; margin-top: var(--space-6);">
+                    <h3 id="diag-title" style="font-size: 15px; margin-bottom: 8px;">Analysis</h3>
+                    <div id="diag-content" style="font-size: 14px; color: var(--text-secondary);"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- MASSIVE ENCYCLOPEDIA EXPANSION: SOLVENTS -->
+        <div class="apple-glass" style="margin-top: var(--space-12);">
+            <h2 style="font-size: 32px; border-bottom: 1px solid var(--glass-border); padding-bottom: var(--space-4); margin-bottom: var(--space-6);">Absolute In-Depth: Solvents (The Volatile Vehicle)</h2>
+            
+            <div style="line-height: 1.8; color: var(--text-secondary); font-size: 15px;">
+                <p>Solvents are the volatile, temporary vehicle of a coating. Their singular purpose is to dissolve the solid resin and reduce the viscosity of the heavy pigment-resin mix so that it can be atomized through a spray gun or applied via a roller. Once applied, they must evaporate entirely, leaving the solid film behind.</p>
+                
+                <h3 style="color: #fff; margin-top: var(--space-8); margin-bottom: var(--space-4);">1. Thermodynamics of Solubility (Hansen Solubility Parameters)</h3>
+                <p>The old chemical adage "like dissolves like" is formalized in paint chemistry through <strong>Hansen Solubility Parameters (HSP)</strong>. A resin will only dissolve in a solvent if the thermodynamic free energy of mixing (&Delta;G<sub>mix</sub> = &Delta;H<sub>mix</sub> - T&Delta;S<sub>mix</sub>) is negative. Because entropy (&Delta;S) always favors mixing, the enthalpy of mixing (&Delta;H) must be minimized.</p>
+                <p>HSP breaks the cohesive energy of a molecule into three distinct intermolecular forces:</p>
+                <ul style="margin-left: var(--space-6); margin-bottom: var(--space-4);">
+                    <li style="margin-bottom: 12px;"><strong>&delta;d (Dispersion Forces):</strong> Van der Waals forces, present in all molecules (e.g., Aliphatic hydrocarbons like Hexane).</li>
+                    <li style="margin-bottom: 12px;"><strong>&delta;p (Polar Forces):</strong> Permanent dipole-dipole interactions (e.g., Ketones like MEK).</li>
+                    <li style="margin-bottom: 12px;"><strong>&delta;h (Hydrogen Bonding):</strong> Strong proton-sharing interactions (e.g., Alcohols, Water).</li>
+                </ul>
+                <p>Formulators plot the resin as a sphere in 3D HSP space. A solvent (or a cleverly blended mixture of cheap non-solvents and expensive true solvents) will only dissolve the resin if its 3D coordinate falls inside the resin's solubility sphere.</p>
+
+                <h3 style="color: #fff; margin-top: var(--space-8); margin-bottom: var(--space-4);">2. Evaporation Kinetics and Film Formation</h3>
+                <p>A solvent's evaporation rate determines the entire application window and final appearance of the coating. If the solvent evaporates too fast, the paint will not level out, resulting in a rough "orange peel" texture. If it evaporates too slowly, the paint will sag and run down vertical surfaces.</p>
+                <p>Evaporation rate is driven by <strong>Vapor Pressure</strong> (measured via Antoine constants) and the heat of vaporization. It is usually standardized against Butyl Acetate (which is assigned an evaporation rate of 1.0). Solvents are blended into complex solvent systems containing:</p>
+                <ul style="margin-left: var(--space-6); margin-bottom: var(--space-4);">
+                    <li><strong>Fast Solvents:</strong> Acetone, MEK, Toluene. These flash off at the spray gun tip, increasing viscosity immediately to prevent sagging on the wall.</li>
+                    <li><strong>Medium Solvents:</strong> Xylene, Butyl Acetate. These carry the paint to the substrate and dictate the initial flow out.</li>
+                    <li><strong>Tail Solvents (Retarders):</strong> Propylene Glycol Ethers (PM Acetate), High-boiling aromatics. These remain in the film the longest, keeping the film open for leveling, allowing trapped air to escape, and preventing "dry spray".</li>
+                </ul>
+
+                <h3 style="color: #fff; margin-top: var(--space-8); margin-bottom: var(--space-4);">3. The Rheology of Viscosity Reduction</h3>
+                <p>The relationship between solvent addition and viscosity reduction is highly non-linear, modeled by the <strong>Arrhenius blending equation</strong> or the ASTM D7152 standard. A small addition of a highly active polar solvent to an alkyd resin will collapse the polymer coils (reducing their hydrodynamic volume), causing a massive, precipitous drop in viscosity. Further solvent additions yield diminishing returns. This non-linearity requires rigorous empirical modeling to prevent over-thinning.</p>
+
+                <h3 style="color: #fff; margin-top: var(--space-8); margin-bottom: var(--space-4);">4. VOCs and the Waterborne Revolution</h3>
+                <p>Solvents are categorized as <strong>Volatile Organic Compounds (VOCs)</strong>, heavily regulated by environmental agencies due to their role in creating tropospheric ozone (smog). This has driven the industry toward Waterborne coatings (using water as the primary solvent) and High-Solids coatings (using ultra-low molecular weight resins that require very little solvent to become liquid).</p>
+                <p>Water, however, is a terribly difficult solvent. It has a massive heat of vaporization (meaning it evaporates very slowly and unpredictably depending on humidity) and an incredibly high surface tension (72 dynes/cm compared to Xylene's 28 dynes/cm), making it incredibly difficult to wet oily metal substrates without massive doses of surfactant additives.</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => { navigator.serviceWorker.register('../../sw.js'); });
+        }
+    </script>
+</body>
+</html>

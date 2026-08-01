@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quality Control Laboratory | SpectraChromatix</title>
+    <link rel="stylesheet" href="../../css/global.css">
+    <style>
+        .lab-bench { display: grid; grid-template-columns: 1fr; gap: 40px; }
+        .instrument { padding: 24px; border: 1px solid var(--glass-border); border-radius: var(--radius-lg); background: rgba(20,20,20,0.6); position: relative; overflow: hidden; }
+        .instrument-title { font-size: 1.5rem; margin-bottom: 8px; color: #fff; }
+        .instrument-desc { font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 24px; }
+        
+        .qc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        @media (max-width: 800px) { .qc-grid { grid-template-columns: 1fr; } }
+        
+        .slider-group { margin-bottom: 16px; }
+        .slider-group label { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-secondary); margin-bottom: 6px; }
+        input[type="range"] { -webkit-appearance: none; width: 100%; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.1); outline: none; }
+        input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #fff; cursor: pointer; }
+        
+        /* Hegman specific */
+        #hegman-canvas { width: 100%; height: 300px; background: #1a1a1a; border-radius: var(--radius-md); box-shadow: inset 0 0 20px #000; }
+        .gauge-marks { display: flex; justify-content: space-between; margin-top: 8px; font-size: 11px; color: #666; font-family: monospace; }
+        
+        /* Krebs specific */
+        #krebs-canvas { width: 100%; height: 200px; background: rgba(0,0,0,0.5); border-radius: var(--radius-md); }
+        .digital-readout { background: #000; color: #0f0; font-family: monospace; font-size: 2.5rem; text-align: center; padding: 12px; border-radius: var(--radius-sm); border: 2px solid #222; text-shadow: 0 0 10px #0f0; margin-top: 16px; }
+        
+        /* Opacity specific */
+        .drawdown-card { width: 100%; height: 200px; display: flex; border-radius: var(--radius-md); overflow: hidden; position: relative; border: 1px solid var(--glass-border); }
+        .drawdown-black { flex: 1; background: #111; }
+        .drawdown-white { flex: 1; background: #eee; }
+        #opacity-film { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+    </style>
+</head>
+<body>
+    <div class="container" style="max-width: 1200px;">
+        <header style="text-align: center; margin-bottom: var(--space-12);">
+            <h1>Quality Control Laboratory</h1>
+            <p style="font-size: 1.1rem; max-width: 700px; margin: 0 auto;">Interactive virtual bench for ASTM/ISO standard testing methodologies.</p>
+            <a href="../../index.html" class="btn btn-secondary" style="margin-top: 24px;">← Back to Portal</a>
+        </header>
+
+        <div class="lab-bench">
+            
+            <!-- INSTRUMENT 1: HEGMAN GAUGE -->
+            <div class="instrument apple-glass">
+                <h2 class="instrument-title">Virtual Hegman Gauge (ASTM D1210)</h2>
+                <p class="instrument-desc">Simulates dispersion kinetics. Pull the scraper to visualize un-milled agglomerates. PC (Hegman) 0 = 100&mu;m, PC 8 = 0&mu;m.</p>
+                
+                <div class="qc-grid">
+                    <div>
+                        <div class="slider-group">
+                            <label><span>Milling Time (Hours)</span> <span id="valMillTime">2.0 h</span></label>
+                            <input type="range" id="millTime" min="0.1" max="12" step="0.1" value="2.0">
+                        </div>
+                        <div class="slider-group">
+                            <label><span>Hyperdispersant Dosage (%)</span> <span id="valDispersant">1.5 %</span></label>
+                            <input type="range" id="dispersant" min="0" max="5" step="0.1" value="1.5">
+                        </div>
+                        <div class="slider-group">
+                            <label><span>Pigment Hardness (Mohs)</span> <span id="valHardness">2.5 (CaCO3)</span></label>
+                            <input type="range" id="hardness" min="1" max="9" step="0.1" value="2.5">
+                        </div>
+                        
+                        <div style="margin-top: 24px; padding: 16px; background: rgba(255,255,255,0.03); border-radius: var(--radius-sm);">
+                            <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 8px;">D50 Particle Size</div>
+                            <div id="d50-result" style="font-size: 24px; font-weight: 700; color: #60a5fa; font-family: monospace;">45.2 &mu;m</div>
+                            <div style="font-size: 13px; color: var(--text-secondary); margin-top: 12px; margin-bottom: 8px;">Estimated Hegman Score (PC)</div>
+                            <div id="hegman-result" style="font-size: 24px; font-weight: 700; color: #4ade80; font-family: monospace;">4.5 PC</div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <canvas id="hegman-canvas"></canvas>
+                        <div class="gauge-marks">
+                            <span>0 PC<br>(100&mu;m)</span>
+                            <span>2 PC<br>(75&mu;m)</span>
+                            <span>4 PC<br>(50&mu;m)</span>
+                            <span>6 PC<br>(25&mu;m)</span>
+                            <span>8 PC<br>(0&mu;m)</span>
+                        </div>
+                        <button class="btn btn-secondary" id="btnScrape" style="width: 100%; margin-top: 16px;">Pull Scraper &darr;</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- INSTRUMENT 2: KREBS STORMER -->
+            <div class="instrument apple-glass">
+                <h2 class="instrument-title">Krebs Stormer Viscometer (ASTM D562)</h2>
+                <p class="instrument-desc">Calculates non-Newtonian viscosity responses under rotational shear (200 RPM paddle).</p>
+                
+                <div class="qc-grid">
+                    <div>
+                        <div class="slider-group">
+                            <label><span>Base Resin Viscosity (cP)</span> <span id="valBaseVisc">1500 cP</span></label>
+                            <input type="range" id="baseVisc" min="100" max="10000" step="50" value="1500">
+                        </div>
+                        <div class="slider-group">
+                            <label><span>Thixotropic Modifier (%)</span> <span id="valThixo">1.2 %</span></label>
+                            <input type="range" id="thixo" min="0" max="5" step="0.1" value="1.2">
+                        </div>
+                        <div class="slider-group">
+                            <label><span>Temperature (&deg;C)</span> <span id="valTemp">25 &deg;C</span></label>
+                            <input type="range" id="temp" min="10" max="60" step="1" value="25">
+                        </div>
+                        
+                        <div class="digital-readout" id="ku-readout">85.0 KU</div>
+                        <div style="text-align: center; font-size: 13px; color: var(--text-secondary); margin-top: 8px;" id="cp-readout">Approx: 1200 cP</div>
+                    </div>
+                    <div>
+                        <canvas id="krebs-canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- INSTRUMENT 3: OPACITY/KUBELKA-MUNK -->
+            <div class="instrument apple-glass">
+                <h2 class="instrument-title">Contrast Ratio / Opacity (ISO 2814)</h2>
+                <p class="instrument-desc">Simulates drawdown hiding power over a Leneta black-and-white chart using Kubelka-Munk S and K coefficients.</p>
+                
+                <div class="qc-grid">
+                    <div>
+                        <div class="slider-group">
+                            <label><span>Wet Film Thickness (&mu;m)</span> <span id="valWFT">100 &mu;m</span></label>
+                            <input type="range" id="wft" min="20" max="300" step="5" value="100">
+                        </div>
+                        <div class="slider-group">
+                            <label><span>TiO2 Volume Solids (%)</span> <span id="valTio2">18 %</span></label>
+                            <input type="range" id="tio2" min="0" max="40" step="1" value="18">
+                        </div>
+                        
+                        <div style="margin-top: 24px; padding: 16px; background: rgba(255,255,255,0.03); border-radius: var(--radius-sm);">
+                            <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 8px;">Contrast Ratio (Y_black / Y_white)</div>
+                            <div id="cr-result" style="font-size: 24px; font-weight: 700; color: #fff; font-family: monospace;">92.5 %</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="drawdown-card">
+                            <div class="drawdown-black"></div>
+                            <div class="drawdown-white"></div>
+                            <canvas id="opacity-film"></canvas>
+                        </div>
+                        <div style="text-align: center; font-size: 12px; color: #666; margin-top: 8px;">Leneta Card Simulation</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    <script src="js/app.js"></script>
+</body>
+</html>

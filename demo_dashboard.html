@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SpectraChromatix - Live Demo</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #06090f; color: #e6edf3; padding: 40px; max-width: 900px; margin: 0 auto; }
+        h1 { color: #58a6ff; border-bottom: 1px solid #30363d; padding-bottom: 10px; }
+        .subtitle { color: #7d8590; margin-bottom: 30px; font-size: 1.1em; }
+        .card { background: #0d1117; padding: 25px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #30363d; border-left: 4px solid #238636; box-shadow: 0 4px 6px rgba(0,0,0,0.3); transition: transform 0.2s; }
+        .card:hover { transform: translateY(-2px); border-left-color: #2ea043; }
+        h3 { margin-top: 0; color: #c9d1d9; }
+        a { color: #58a6ff; text-decoration: none; font-weight: bold; display: inline-block; margin-top: 10px; }
+        a:hover { text-decoration: underline; color: #79c0ff; }
+        .status { float: right; color: #238636; font-size: 0.8em; padding: 4px 8px; border: 1px solid #238636; border-radius: 12px; background: rgba(35, 134, 54, 0.1); }
+        ul { list-style-type: none; padding: 0; }
+        li { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #21262d; }
+        li:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .desc { font-size: 0.9em; color: #8b949e; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <h1>SpectraChromatix Platform</h1>
+    <p class="subtitle">Live Evaluation Dashboard. All systems are currently running locally.</p>
+
+    <div class="card">
+        <h3>1. MES Nexus (Vertical Integration Command Center) <span class="status">● HUB PROXIED</span></h3>
+        <p class="desc">The React-based SCADA frontend. Runs a Simplex LP solver to generate least-cost paint formulations.</p>
+        <a href="http://localhost:3000/nexus" target="_blank">Launch MES Nexus &rarr;</a>
+    </div>
+
+    <div class="card">
+        <h3>2. Neural Color Engine (API) <span class="status">● HUB PROXIED</span></h3>
+        <p class="desc">The Node.js TensorFlow backend. Translates CIELAB (L*a*b*) coordinates to exact pump volumes. Now utilizing ultra-fast LRU caching.</p>
+        <a href="http://localhost:3000/api/neural/status" target="_blank">Check API Status &rarr;</a>
+    </div>
+
+    <div class="card">
+        <h3>3. Emulsion SCADA (API) <span class="status">● HUB PROXIED</span></h3>
+        <p class="desc">Real-time IoT Telemetry logger with SQLite indexing optimization.</p>
+        <a href="http://localhost:3000/api/scada/telemetry" target="_blank">View Live Telemetry Data &rarr;</a>
+    </div>
+
+    <div class="card">
+        <h3>4. Project Titan (Edge-Compute TF.js Research) <span class="status">● HUB PROXIED</span></h3>
+        <p class="desc">Browser-based mathematical and AI models running strictly via WebGL on the edge device.</p>
+        <ul>
+            <li>
+                <a href="http://localhost:3000/research/project_a_tfjs/index.html" target="_blank">Project A: Thermic Fluid Kinetic Optimizer</a>
+                <div class="desc">Prevents thermal runaway during exothermic alcoholysis.</div>
+            </li>
+            <li>
+                <a href="http://localhost:3000/research/project_b_tfjs/index.html" target="_blank">Project B: Neural Defect Predictor</a>
+                <div class="desc">Predicts physical failure of YTZ media to prevent gritty finishes.</div>
+            </li>
+            <li>
+                <a href="http://localhost:3000/research/project_c_oracle/index.html" target="_blank">Project C: Oracle Supply Chain Predictor</a>
+                <div class="desc">Merton Jump-Diffusion model for hedging raw material costs.</div>
+            </li>
+            <li>
+                <a href="http://localhost:3000/research/project_d_pid/index.html" target="_blank">Project D: Split-Range PID Simulator</a>
+                <div class="desc">Physical process model with Cohen-Coon auto-tuning heuristics.</div>
+            </li>
+            <li>
+                <a href="http://localhost:3000/research/project_e_emulsion/index.html" target="_blank">Project E: Emulsion Engineering Simulator</a>
+                <div class="desc">Digital twin for continuous emulsion plant operations.</div>
+            </li>
+        </ul>
+    </div>
+</body>
+</html>

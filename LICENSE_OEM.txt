@@ -1,0 +1,42 @@
+SPECTRACHROMATIX PLATFORM — OEM / WHITE-LABEL / ACQUISITION LICENSE
+Copyright (c) 2026 Sourish Senapati. All Rights Reserved.
+
+1. DECLARATION OF INDEPENDENT OWNERSHIP:
+The SpectraChromatix Platform ("Software") is the sole and exclusive intellectual property of Sourish Senapati ("Author"). It was architected and developed independently, utilizing personal time and resources. It is presented strictly as a proprietary prototype. No corporation, including any past or present employer or internship host, holds any equity, ownership, or usage rights until a fully executed Acquisition or OEM Agreement is signed and financial compensation is remitted.
+
+2. SCOPE OF THIS LICENSE:
+This OEM / Acquisition License represents the highest tier of commercial access and specifically governs two major transaction scenarios:
+
+---
+
+SCENARIO A — WHITE-LABEL / OEM INTEGRATION:
+An organization ("OEM Licensee") wishes to integrate, embed, or white-label one or more SpectraChromatix modules into their own proprietary product suite and distribute it to their end customers.
+
+Prerequisites for Scenario A:
+  1. A fully executed Master OEM License Agreement signed by the Author.
+  2. Agreed financial compensation, which may include one-time integration fees, recurring royalties, or revenue-sharing models.
+  3. Attribution Requirements: The OEM Licensee must explicitly acknowledge Sourish Senapati as the original architect in internal documentation, unless a "white-label without attribution" clause is purchased at a premium.
+
+---
+
+SCENARIO B — FULL PLATFORM ACQUISITION (IP BUYOUT):
+An organization wishes to fully acquire the SpectraChromatix Platform in its entirety, including all source code, neural network architectures, mathematical models, and all associated intellectual property rights.
+
+Prerequisites for Scenario B:
+  1. A negotiated Technology Acquisition Agreement signed by both parties.
+  2. Full, fair, and agreed-upon financial compensation paid directly to the Author for the permanent and irrevocable transfer of IP rights.
+  3. Portfolio Rights: The Author permanently retains the perpetual right to credit this work, its architecture, and its successful acquisition in their personal professional portfolio, resume, and public profiles.
+
+---
+
+3. STRICT PROHIBITIONS WITHOUT A SIGNED AGREEMENT:
+Unless and until a formal agreement under Scenario A or Scenario B is executed, ANY AND ALL USE IS PROHIBITED. This includes, but is not limited to:
+- Rebranding, white-labeling, reselling, or sublicensing any portion of this Software.
+- Deploying the Software for any commercial, internal, or customer-facing purpose.
+- **EDUCATIONAL EXPLOITATION:** Using the codebase, models, or algorithms to train AI models, educate engineering teams, or instruct employees without compensating the Author.
+- Modifying, reverse-engineering, or creating derivative works based on the core neural networks or SCADA logic.
+- Claiming, suggesting, or inferring independent development of any technology derived from viewing this Software.
+
+For OEM, acquisition, buyout, and partnership inquiries:
+Sourish Senapati
+GitHub: https://github.com/SourishSenapati

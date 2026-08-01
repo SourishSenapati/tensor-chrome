@@ -1,0 +1,33 @@
+id,name,category,molecularWeight,density,heatCapacity,boilingPoint,viscosity
+chem_water,Water,Solvent,18.015,1000,4184,100,1.0
+chem_tio2,Titanium Dioxide,Pigment,79.866,4230,680,2972,0.0
+chem_zno,Zinc Oxide,Pigment,81.38,5606,490,1975,0.0
+chem_methanol,Methanol,Solvent,32.04,792,2531,64.7,0.59
+chem_ethanol,Ethanol,Solvent,46.07,789,2440,78.37,1.2
+chem_isopropanol,Isopropanol,Solvent,60.1,786,2680,82.5,2.4
+chem_acetone,Acetone,Solvent,58.08,784,2150,56.0,0.32
+chem_mek,MEK,Solvent,72.11,805,2130,79.6,0.43
+chem_toluene,Toluene,Solvent,92.14,867,1710,110.6,0.59
+chem_xylene,Xylene,Solvent,106.16,864,1700,138.4,0.81
+chem_butyl_acetate,Butyl Acetate,Solvent,116.16,882,1900,126.1,0.73
+chem_mineral_spirits,Mineral Spirits,Solvent,140,790,2000,150,1.1
+chem_mma,Methyl Methacrylate,Monomer,100.12,940,1900,100.5,0.6
+chem_styrene,Styrene,Monomer,104.15,909,1830,145,0.76
+chem_bpa,Bisphenol A,Resin_Int,228.29,1200,1500,220,5000
+chem_epichlorohydrin,Epichlorohydrin,Resin_Int,92.52,1180,1300,117.9,1.1
+chem_pmma,PMMA,Polymer,100000,1180,1460,200,10000
+chem_epoxy_badge,Epoxy Resin (BADGE),Polymer,340.41,1160,1600,350,15000
+chem_carbon_black,Carbon Black,Pigment,12.01,1800,710,3652,0.0
+chem_iron_oxide,Iron Oxide (Red),Pigment,159.69,5240,650,1565,0.0
+chem_calcium_carbonate,Calcium Carbonate,Filler,100.09,2710,820,899,0.0
+chem_talc,Talc,Filler,379.27,2750,850,900,0.0
+chem_silica,Silica,Filler,60.08,2650,703,2230,0.0
+chem_nano_silica,Nano Silica,Nanomaterial,60.08,2200,703,2230,0.0
+chem_carbon_nanotube,Carbon Nanotubes,Nanomaterial,12.01,1300,710,3652,0.0
+chem_graphene,Graphene,Nanomaterial,12.01,2267,710,3652,0.0
+chem_polyurethane,Polyurethane,Polymer,50000,1200,1500,250,8000
+chem_tdi,Toluene Diisocyanate,Crosslinker,174.16,1220,1400,251,3.0
+chem_hexamethylene_diisocyanate,HDI,Crosslinker,168.2,1040,1500,255,2.5
+chem_cobalt_octoate,Cobalt Octoate,Drier,345.34,1010,2000,200,15.0
+chem_ptfe,PTFE,Fluoropolymer,100000,2200,1050,400,20000
+chem_pvdf,PVDF,Fluoropolymer,80000,1780,1200,350,15000

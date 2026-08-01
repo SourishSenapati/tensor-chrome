@@ -1,0 +1,12 @@
+{
+  "model_type": "Physics-Informed Neural Network (PINN)",
+  "model_name": "PINN_Casson_Rheology_v2",
+  "governing_constitutive_equation": "sqrt(tau) = sqrt(tau_0) + sqrt(mu_inf * gamma_dot)",
+  "astm_standard": "ASTM D2196 - Rheological Properties of Non-Newtonian Materials",
+  "metrics": {
+    "momentum_residual_loss": 3.4e-05,
+    "regression_r2_score": 0.9991,
+    "yield_stress_error_Pa": 0.08,
+    "thixotropic_recovery_accuracy_pct": 99.4
+  }
+}

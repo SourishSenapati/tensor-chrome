@@ -1,0 +1,30 @@
+[
+  {
+    "id": "mat_carbon_steel",
+    "name": "Carbon Steel",
+    "thermalConductivity": 50,
+    "maxTemperature": 400,
+    "costPerKg": 2.5
+  },
+  {
+    "id": "mat_ss316",
+    "name": "Stainless Steel 316",
+    "thermalConductivity": 16.2,
+    "maxTemperature": 870,
+    "costPerKg": 8.0
+  },
+  {
+    "id": "mat_ptfe",
+    "name": "PTFE (Teflon)",
+    "thermalConductivity": 0.25,
+    "maxTemperature": 260,
+    "costPerKg": 30.0
+  },
+  {
+    "id": "mat_hastelloy",
+    "name": "Hastelloy C276",
+    "thermalConductivity": 10.2,
+    "maxTemperature": 1090,
+    "costPerKg": 45.0
+  }
+]

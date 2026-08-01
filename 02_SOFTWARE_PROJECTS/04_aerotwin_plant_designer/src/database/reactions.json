@@ -1,0 +1,25 @@
+[
+  {
+    "id": "rxn_acrylic_polymerization",
+    "name": "Free-Radical Polymerization of MMA",
+    "type": "Polymerization",
+    "reactants": [{ "chemicalId": "chem_acrylic_monomer", "stoichiometry": -1 }],
+    "products": [{ "chemicalId": "chem_acrylic_polymer", "stoichiometry": 1 }],
+    "activationEnergy": 50000,
+    "preExponentialFactor": 1e8,
+    "enthalpyOfReaction": -55000
+  },
+  {
+    "id": "rxn_epoxy_synthesis",
+    "name": "Epoxy Resin Synthesis (BADGE)",
+    "type": "Condensation",
+    "reactants": [
+      { "chemicalId": "chem_bisphenol_a", "stoichiometry": -1 },
+      { "chemicalId": "chem_epichlorohydrin", "stoichiometry": -2 }
+    ],
+    "products": [{ "chemicalId": "chem_epoxy_resin", "stoichiometry": 1 }],
+    "activationEnergy": 65000,
+    "preExponentialFactor": 5e7,
+    "enthalpyOfReaction": -45000
+  }
+]

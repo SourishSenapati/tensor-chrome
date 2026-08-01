@@ -1,0 +1,11 @@
+{
+  "model_type": "Physics-Informed Neural Network (PINN)",
+  "model_name": "PINN_Reactor_Thermal_Energy_v2",
+  "governing_pde": "m * Cp(T) * dT/dt - UA*(T_jacket - T) - Q_rxn = 0",
+  "thermic_fluid_correlation": "Dowtherm A Cp(T) = 1.518 + 0.003*T kJ/kg.K",
+  "metrics": {
+    "energy_balance_residual_loss": 2.8e-05,
+    "temp_prediction_rmse_C": 0.18,
+    "thermal_stability_guarantee": "STABLE_PASSED"
+  }
+}

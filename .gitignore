@@ -1,0 +1,26 @@
+# Dependencies & Build Directories
+node_modules/
+.vercel
+dist/
+build/
+.cache/
+
+# Uncompressed Raw Scans, Heavy PDFs & Binary Documents
+*.tiff
+*.TIFF
+*.ppt
+*.pptx
+*.pdf
+*.docx
+01_INTERNSHIP_REPORT/source_docs/
+
+# Environment & Secrets
+.env
+.env.local
+*.log
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

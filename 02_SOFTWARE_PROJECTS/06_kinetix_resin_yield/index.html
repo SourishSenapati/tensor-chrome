@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RYD-01 | Resin Yield Diagnostics</title>
+    <link rel="stylesheet" href="../../css/global.css">
+    <link rel="manifest" href="../../manifest.json">
+</head>
+<body>
+
+    <div class="container">
+        
+        <header style="margin-bottom: var(--space-8);">
+            <a href="../../index.html" style="font-size: 14px; opacity: 0.7;">&larr; Back to Portal</a>
+            <h1 style="margin-top: var(--space-4);">RYD-01: Polycondensation Diagnostics</h1>
+            <p style="margin-top: var(--space-2); color: var(--text-secondary); max-width: 700px;">
+                Full alkyd/polyester formulation analysis from component masses. Computes molar
+                stoichiometry, Carothers degree of polymerization, gel point conversion, oil length,
+                acid value, and mass balance discrepancy diagnostics.
+            </p>
+        </header>
+
+        <div class="grid-2">
+            <!-- Input Card -->
+            <div class="apple-glass">
+                <h2>Formulation Parameters</h2>
+                <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: var(--space-4);">All masses in kg per batch. Select component type to set molecular weight automatically.</p>
+
+                <h3 style="font-size: 14px; color: #fff; margin-bottom: var(--space-2);">Polyol</h3>
+                <div style="margin-bottom: var(--space-2);">
+                    <label style="display: block; margin-bottom: 6px; font-size: 12px; opacity: 0.7;">Polyol Type</label>
+                    <select id="polyol-type" style="width: 100%; padding: 8px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; color: #fff; font-size: 14px;">
+                        <option value="134.17,2">Neopentyl Glycol (NPG) — MW 134.17, f=2</option>
+                        <option value="134.17,3">Trimethylolpropane (TMP) — MW 134.17, f=3</option>
+                        <option value="136.15,4">Pentaerythritol — MW 136.15, f=4</option>
+                        <option value="92.09,3">Glycerol — MW 92.09, f=3</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: var(--space-4);">
+                    <label style="display: block; margin-bottom: 6px; font-size: 12px; opacity: 0.7;">Polyol Mass (kg)</label>
+                    <input type="number" id="polyol-mass" value="3000">
+                </div>
+
+                <h3 style="font-size: 14px; color: #fff; margin-bottom: var(--space-2);">Acid / Anhydride</h3>
+                <div style="margin-bottom: var(--space-2);">
+                    <label style="display: block; margin-bottom: 6px; font-size: 12px; opacity: 0.7;">Acid Type</label>
+                    <select id="acid-type" style="width: 100%; padding: 8px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; color: #fff; font-size: 14px;">
+                        <option value="148.12,2">Phthalic Anhydride — MW 148.12, f=2</option>
+                        <option value="166.13,2">Isophthalic Acid — MW 166.13, f=2</option>
+                        <option value="146.14,2">Adipic Acid — MW 146.14, f=2</option>
+                        <option value="98.06,2">Maleic Anhydride — MW 98.06, f=2</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: var(--space-4);">
+                    <label style="display: block; margin-bottom: 6px; font-size: 12px; opacity: 0.7;">Acid/Anhydride Mass (kg)</label>
+                    <input type="number" id="acid-mass" value="4000">
+                </div>
+
+                <h3 style="font-size: 14px; color: #fff; margin-bottom: var(--space-2);">Fatty Acid (Oil Modifier)</h3>
+                <div style="margin-bottom: var(--space-2);">
+                    <label style="display: block; margin-bottom: 6px; font-size: 12px; opacity: 0.7;">Fatty Acid Type</label>
+                    <select id="fa-type" style="width: 100%; padding: 8px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; color: #fff; font-size: 14px;">
+                        <option value="278.43">Linseed Oil FA — MW 278.43</option>
+                        <option value="280.45">Soya FA — MW 280.45</option>
+                        <option value="282.46">Tall Oil FA — MW 282.46</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: var(--space-4);">
+                    <label style="display: block; margin-bottom: 6px; font-size: 12px; opacity: 0.7;">Fatty Acid Mass (kg)</label>
+                    <input type="number" id="fa-mass" value="2000">
+                </div>
+
+                <div style="margin-bottom: var(--space-6);">
+                    <label style="display: block; margin-bottom: 6px; font-size: 12px; opacity: 0.7;">Actual Resin Yield (kg)</label>
+                    <input type="number" id="actual-yield" value="8100">
+                </div>
+                
+                <button id="run-btn" class="btn btn-primary" style="width: 100%;">Compute Diagnostics</button>
+            </div>
+
+            <!-- Output Card -->
+            <div class="apple-glass">
+                <h2>Mass Balance &amp; Polymer Analysis</h2>
+                
+                <table class="data-table" style="margin-top: var(--space-4);">
+                    <tr><th>Theoretical Yield</th><td id="theo-yield">—</td></tr>
+                    <tr><th>Water of Condensation</th><td id="theo-water">—</td></tr>
+                    <tr><th>Yield Discrepancy (Loss)</th><td id="yield-loss">—</td></tr>
+                    <tr><th>Estimated Conversion (p)</th><td id="p-conv">—</td></tr>
+                    <tr><th>Degree of Polymerization (Xn)</th><td id="xn">—</td></tr>
+                    <tr><th>Gel Point Conversion</th><td id="p-gel">—</td></tr>
+                    <tr><th>Oil Length</th><td id="oil-length">—</td></tr>
+                    <tr><th>Acid Value (mg KOH/g)</th><td id="acid-value">—</td></tr>
+                </table>
+
+                <div id="diagnostic-box" style="display: none; margin-top: var(--space-6); background: rgba(0,0,0,0.4); padding: var(--space-4); border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,0.05);">
+                    <h3 id="diag-title" style="font-size: 15px; margin-bottom: 8px;"></h3>
+                    <div id="diag-content" style="font-size: 14px; color: var(--text-secondary);"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- MASSIVE ENCYCLOPEDIA EXPANSION: RESINS -->
+        <div class="apple-glass" style="margin-top: var(--space-12);">
+            <h2 style="font-size: 32px; border-bottom: 1px solid var(--glass-border); padding-bottom: var(--space-4); margin-bottom: var(--space-6);">Absolute In-Depth: Resins (The Binder)</h2>
+            
+            <div style="line-height: 1.8; color: var(--text-secondary); font-size: 15px;">
+                <p>The resin, or binder, is the foundational polymer backbone of any coating system. It is solely responsible for forming the continuous film that adheres to the substrate and encapsulates the pigments. Without the resin, a coating is merely a pile of colored dust.</p>
+                
+                <h3 style="color: #fff; margin-top: var(--space-8); margin-bottom: var(--space-4);">1. Thermodynamics of Polycondensation</h3>
+                <p>Most industrial resins (such as alkyds and polyesters) are synthesized via step-growth polymerization (polycondensation). In this highly endothermic process, polyols (alcohols with multiple -OH groups) react with polyacids or anhydrides (e.g., Phthalic Anhydride) to form ester linkages, releasing water as a byproduct.</p>
+                <div style="background: rgba(255,255,255,0.05); padding: var(--space-4); border-radius: var(--radius-sm); font-family: monospace; margin: var(--space-4) 0;">
+                    R-OH + R'-COOH &rarr; R-O-CO-R' + H<sub>2</sub>O
+                </div>
+                <p>The reactor must continuously remove this water of condensation via azeotropic distillation (using a reflux solvent like Xylene) to drive the equilibrium forward according to Le Chatelier's Principle. The reaction is governed by the <strong>Carothers Equation</strong>, which relates the degree of polymerization (X<sub>n</sub>) to the extent of reaction (p):</p>
+                <div style="background: rgba(255,255,255,0.05); padding: var(--space-4); border-radius: var(--radius-sm); font-family: monospace; margin: var(--space-4) 0;">
+                    X<sub>n</sub> = 1 / (1 - p)
+                </div>
+                
+                <h3 style="color: #fff; margin-top: var(--space-8); margin-bottom: var(--space-4);">2. The Gel Point and Flory-Stockmayer Theory</h3>
+                <p>When synthesizing resins with monomers having a functionality greater than 2 (e.g., Pentaerythritol, f=4), the polymer chains branch extensively. If the reaction proceeds too far, these branches cross-link into an infinite, insoluble, infusible 3D network known as a <strong>gel</strong>. In a manufacturing reactor, gelation is catastrophic—it ruins the batch and often destroys the reactor agitator.</p>
+                <p>The critical conversion point at which gelation occurs (p<sub>c</sub>) can be statistically predicted using the Flory-Stockmayer equation, modified for unequal stoichiometry. Formulators design the resin such that the desired molecular weight is reached safely <em>below</em> this gel point.</p>
+
+                <h3 style="color: #fff; margin-top: var(--space-8); margin-bottom: var(--space-4);">3. Alkyd Chemistry and Autoxidation</h3>
+                <p>Alkyd resins are essentially polyesters modified with fatty acids (derived from vegetable oils like Linseed, Soya, or Tall Oil). This modification serves a dual purpose: it internalizes a plasticizer, making the film flexible, and introduces double bonds for oxidative cross-linking.</p>
+                <p>When applied to a wall, the solvent evaporates, leaving a tacky film. Cobalt and Zirconium catalysts (driers) then facilitate <strong>autoxidation</strong>. Oxygen from the air attacks the allylic hydrogen atoms adjacent to the double bonds in the fatty acid chains, forming hydroperoxides. These decompose into free radicals, which polymerize the chains together into a tough, cross-linked thermoset film. This is why oil-based paints "cure" rather than just "dry".</p>
+
+                <h3 style="color: #fff; margin-top: var(--space-8); margin-bottom: var(--space-4);">4. High-Performance Chemistries: Epoxies & Polyurethanes</h3>
+                <ul style="margin-left: var(--space-6); margin-bottom: var(--space-4);">
+                    <li style="margin-bottom: 12px;"><strong>Epoxy Resins:</strong> Built from Bisphenol-A and Epichlorohydrin. The oxirane (epoxy) rings at the ends of the chains are opened by amine or amide hardeners at room temperature. Epoxies offer unparalleled adhesion and chemical resistance due to the high density of hydroxyl groups and ether linkages, making them the standard for marine and industrial anti-corrosion primers. However, the aromatic Bisphenol-A backbone absorbs UV light, causing chalking in sunlight.</li>
+                    <li><strong>Polyurethanes:</strong> Formed by the exothermic reaction of a polyisocyanate (e.g., HDI, MDI) with a polyol. The resulting urethane linkage (-NH-CO-O-) provides extraordinary toughness, abrasion resistance, and UV stability (especially aliphatic urethanes). Polyurethanes are the gold standard for automotive clear coats and aerospace finishes.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => { navigator.serviceWorker.register('../../sw.js'); });
+        }
+    </script>
+</body>
+</html>

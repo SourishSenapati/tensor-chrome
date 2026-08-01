@@ -1,0 +1,205 @@
+/* Apple-Style True Monochrome System */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=SF+Mono:wght@400;500&display=swap');
+
+:root {
+    /* Pure, unadulterated monochrome */
+    --bg-base: #000000;
+    --bg-surface: #161617; /* Apple's specific dark surface grey */
+
+    /* Text */
+    --text-primary: #f5f5f7; /* Apple's off-white */
+    --text-secondary: #86868b; /* Apple's grey text */
+    --text-tertiary: #424245;
+
+    /* True Apple Glass */
+    --glass-bg: rgba(22, 22, 23, 0.8);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    
+    /* Layout */
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    
+    --space-2: 8px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-12: 48px;
+    --space-16: 64px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    line-height: 1.47059;
+    font-weight: 400;
+    letter-spacing: -0.022em;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+}
+
+h1 { font-size: 48px; line-height: 1.08349; font-weight: 600; letter-spacing: -0.003em; margin-bottom: var(--space-6); }
+h2 { font-size: 32px; line-height: 1.125; font-weight: 600; letter-spacing: 0.004em; margin-bottom: var(--space-4); }
+h3 { font-size: 21px; line-height: 1.19048; font-weight: 600; letter-spacing: 0.011em; margin-bottom: var(--space-3); }
+
+p {
+    color: var(--text-secondary);
+    margin-bottom: var(--space-4);
+}
+
+a { color: #2997ff; text-decoration: none; transition: opacity 0.2s ease; }
+a:hover { opacity: 0.8; text-decoration: underline; }
+
+/* The Pure Monochrome Glass */
+.apple-glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+}
+
+.apple-card {
+    background: var(--bg-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+}
+
+/* Layout */
+.container {
+    max-width: 980px; /* Apple's standard content width */
+    margin: 0 auto;
+    padding: var(--space-12) var(--space-6);
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: var(--space-6); margin-bottom: var(--space-8); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-6); margin-bottom: var(--space-8); }
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    font-size: 15px;
+    line-height: 1.13333;
+    font-weight: 400;
+    letter-spacing: -0.016em;
+    border-radius: 980px; /* Pill shape */
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.btn-primary {
+    background: var(--text-primary);
+    color: var(--bg-base);
+}
+.btn-primary:hover { background: #ffffff; transform: scale(0.98); }
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+.btn-secondary:hover { background: rgba(255, 255, 255, 0.2); }
+
+/* Forms */
+input {
+    width: 100%;
+    height: 52px;
+    padding: 0 var(--space-4);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 17px;
+    margin-bottom: var(--space-4);
+    transition: all 0.2s ease;
+}
+input:focus { outline: none; border-color: rgba(255, 255, 255, 0.3); background: rgba(255,255,255,0.1); }
+
+/* Data Grids */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.data-table th, .data-table td {
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--glass-border);
+    text-align: left;
+}
+.data-table th { color: var(--text-secondary); font-weight: 500; }
+.data-table td { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 15px; text-align: right; }
+
+/* Monochrome Alerts */
+.alert {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.alert-danger {
+    border: 1px solid #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .container {
+        padding: var(--space-6) var(--space-4);
+    }
+    
+    .grid-2 { 
+        grid-template-columns: 1fr; 
+        gap: var(--space-4);
+        margin-bottom: var(--space-6);
+    }
+    
+    .grid-3 { 
+        grid-template-columns: 1fr; 
+        gap: var(--space-4);
+        margin-bottom: var(--space-6);
+    }
+    
+    .calc-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    h1 { font-size: 36px; margin-bottom: var(--space-4); }
+    h2 { font-size: 26px; margin-bottom: var(--space-3); }
+    h3 { font-size: 18px; }
+
+    .apple-glass, .apple-card {
+        padding: var(--space-4);
+    }
+    
+    /* Ensure inputs are touch-friendly */
+    input {
+        height: 48px;
+    }
+    
+    .btn {
+        width: 100%; /* Full width buttons on mobile */
+        padding: 14px 24px;
+    }
+}
+

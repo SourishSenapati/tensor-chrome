@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Defect Predictor | Project Titan</title>
+    <!-- Load TensorFlow.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --bg: #09090b;
+            --panel: rgba(24, 24, 27, 0.75);
+            --accent-brand: #8b5cf6;
+            --accent-warning: #f59e0b;
+            --accent-danger: #ef4444;
+            --accent-success: #10b981;
+            --text-main: #f4f4f5;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg);
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.15), transparent 40%),
+                radial-gradient(circle at 50% 100%, rgba(239, 68, 68, 0.1), transparent 40%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin: 0;
+            background: linear-gradient(135deg, #fff, var(--accent-brand));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            width: 90%;
+            max-width: 1200px;
+            margin: 1rem auto;
+        }
+
+        .glass-panel {
+            background: var(--panel);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.5), transparent);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            color: #a1a1aa;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input {
+            width: 100%;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid #3f3f46;
+            border-radius: 12px;
+            padding: 1rem;
+            color: #fff;
+            font-size: 1.2rem;
+            font-family: 'Space Grotesk', sans-serif;
+            box-sizing: border-box;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent-brand);
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.3);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--accent-brand), #6d28d9);
+            color: #fff;
+            border: none;
+            padding: 1.2rem;
+            width: 100%;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.5);
+        }
+
+        /* Results Panel */
+        .prediction-box {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 16px;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid #27272a;
+            margin-bottom: 1.5rem;
+        }
+
+        .prob-value {
+            font-size: 4rem;
+            font-weight: 700;
+            margin: 1rem 0;
+            line-height: 1;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .bg-danger { background: rgba(239, 68, 68, 0.2); color: var(--accent-danger); border: 1px solid var(--accent-danger); }
+        .bg-warning { background: rgba(245, 158, 11, 0.2); color: var(--accent-warning); border: 1px solid var(--accent-warning); }
+        .bg-success { background: rgba(16, 185, 129, 0.2); color: var(--accent-success); border: 1px solid var(--accent-success); }
+
+        .training-log {
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: #a1a1aa;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: #000;
+            border-radius: 8px;
+            border: 1px solid #27272a;
+            height: 100px;
+            overflow-y: auto;
+        }
+
+        #action-plan {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid #3f3f46;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #d4d4d8;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Neural Defect Predictor</h1>
+        <div style="color: #a1a1aa; font-size: 1.1rem; margin-top: 10px;">
+            MULTI-LAYER PERCEPTRON FOR YTZ MEDIA FRACTURE & FLOCCULATION PREVENTION
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Input Panel -->
+        <div class="glass-panel">
+            <div style="font-weight: 700; font-size: 1.2rem; margin-bottom: 2rem; color: #fff;">
+                Operator Telemetry Input
+            </div>
+            
+            <div class="form-group">
+                <label>HSD Peripheral Tip Speed (m/s)</label>
+                <input type="number" id="inp-hsd" value="15" step="0.5">
+                <div style="font-size: 0.8rem; color: #71717a; margin-top: 5px;">Standard operating target: 18 - 25 m/s</div>
+            </div>
+
+            <div class="form-group">
+                <label>Bead Mill YTZ Media Service Life (Hours)</label>
+                <input type="number" id="inp-hours" value="4500" step="100">
+                <div style="font-size: 0.8rem; color: #71717a; margin-top: 5px;">Manufacturer rated life: ~5000 hours</div>
+            </div>
+
+            <div class="form-group">
+                <label>Current Hegman Grind (microns)</label>
+                <input type="number" id="inp-hegman" value="12" step="1">
+                <div style="font-size: 0.8rem; color: #71717a; margin-top: 5px;">Target: < 10 microns</div>
+            </div>
+
+            <button class="btn" onclick="runPrediction()">Execute Neural Inference</button>
+            
+            <div class="training-log" id="log">
+                > Initializing TensorFlow.js...<br>
+                > Standby.
+            </div>
+        </div>
+
+        <!-- Prediction Panel -->
+        <div class="glass-panel">
+            <div style="font-weight: 700; font-size: 1.2rem; margin-bottom: 2rem; color: #fff; text-align: center;">
+                Deep Learning Prognostics
+            </div>
+
+            <div class="prediction-box">
+                <div style="color: #a1a1aa; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">
+                    Probability of "Gritty Finish" Defect
+                </div>
+                <div class="prob-value" id="prob-val">--%</div>
+                <div class="status-badge bg-success" id="status-badge" style="display: none;">STATUS OK</div>
+            </div>
+
+            <div id="action-plan"></div>
+        </div>
+    </div>
+
+    <script>
+        const logEl = document.getElementById('log');
+        function log(msg) {
+            logEl.innerHTML += `<br>> ${msg}`;
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+
+        let model;
+
+        async function initModel() {
+            log("Building Multi-Layer Perceptron architecture...");
+            model = tf.sequential();
+            // Inputs: HSD speed, Service Life, Hegman
+            model.add(tf.layers.dense({units: 8, inputShape: [3], activation: 'relu'}));
+            model.add(tf.layers.dense({units: 8, activation: 'relu'}));
+            model.add(tf.layers.dense({units: 1, activation: 'sigmoid'})); // Probability output
+            
+            model.compile({optimizer: tf.train.adam(0.01), loss: 'binaryCrossentropy'});
+            log("Model built. WebGL acceleration active.");
+            
+            // Generate synthetic training data mimicking industrial physics
+            log("Training on historical batch telemetry (synthetic)...");
+            
+            const xs = [];
+            const ys = [];
+            
+            // Generate 200 samples
+            for(let i=0; i<200; i++) {
+                let hsd = 10 + Math.random() * 20; // 10 to 30
+                let hours = Math.random() * 8000; // 0 to 8000
+                let hegman = 5 + Math.random() * 20; // 5 to 25
+                
+                // Logic: High hours + Low HSD + High Hegman = 100% Defect
+                let defectProb = 0;
+                if(hsd < 18) defectProb += 0.4;
+                if(hours > 5000) defectProb += 0.5;
+                if(hegman > 10) defectProb += 0.1;
+                
+                let isDefect = Math.random() < defectProb ? 1 : 0;
+                
+                // Normalize inputs roughly
+                xs.push([hsd/30, hours/8000, hegman/30]);
+                ys.push([isDefect]);
+            }
+            
+            const xTensor = tf.tensor2d(xs);
+            const yTensor = tf.tensor2d(ys);
+            
+            await model.fit(xTensor, yTensor, {
+                epochs: 20,
+                batchSize: 32,
+                callbacks: {
+                    onEpochEnd: (epoch, logs) => {
+                        if(epoch % 5 === 0) log(`Epoch ${epoch}: loss = ${logs.loss.toFixed(4)}`);
+                    }
+                }
+            });
+            
+            log("Training complete. Neural Net ready for inference.");
+        }
+
+        async function runPrediction() {
+            if(!model) {
+                log("Model not initialized. Please wait.");
+                return;
+            }
+            
+            const hsd = parseFloat(document.getElementById('inp-hsd').value);
+            const hours = parseFloat(document.getElementById('inp-hours').value);
+            const hegman = parseFloat(document.getElementById('inp-hegman').value);
+            
+            // Normalize for prediction
+            const inputTensor = tf.tensor2d([[hsd/30, hours/8000, hegman/30]]);
+            const predTensor = model.predict(inputTensor);
+            
+            const prob = predTensor.dataSync()[0];
+            const probPct = (prob * 100).toFixed(1);
+            
+            const probEl = document.getElementById('prob-val');
+            const badgeEl = document.getElementById('status-badge');
+            const actionPlan = document.getElementById('action-plan');
+            
+            probEl.textContent = `${probPct}%`;
+            badgeEl.style.display = 'inline-block';
+            actionPlan.style.display = 'block';
+            
+            if(prob > 0.7) {
+                probEl.style.color = 'var(--accent-danger)';
+                badgeEl.className = 'status-badge bg-danger';
+                badgeEl.textContent = 'CRITICAL DEFECT RISK';
+                actionPlan.style.borderColor = 'var(--accent-danger)';
+                actionPlan.innerHTML = `
+                    <div style="color: var(--accent-danger); font-weight: 700; margin-bottom: 10px;">PROGNOSIS: 35% YTZ MEDIA FRACTURE DETECTED</div>
+                    <strong>Root Cause Analysis:</strong> High service hours (${hours}h) combined with insufficient HSD vortex speed (${hsd}m/s) guarantees massive agglomerate survival.<br><br>
+                    <strong>Recommended Action:</strong><br>
+                    1. HALT milling immediately.<br>
+                    2. Replace Yttria-Stabilized Zirconia (YTZ) media.<br>
+                    3. Increase HSD peripheral speed to >18 m/s.
+                `;
+            } else if (prob > 0.3) {
+                probEl.style.color = 'var(--accent-warning)';
+                badgeEl.className = 'status-badge bg-warning';
+                badgeEl.textContent = 'WARNING: MEDIA DEGRADATION';
+                actionPlan.style.borderColor = 'var(--accent-warning)';
+                actionPlan.innerHTML = `
+                    <div style="color: var(--accent-warning); font-weight: 700; margin-bottom: 10px;">PROGNOSIS: EARLY WEAR INDICATORS</div>
+                    <strong>Analysis:</strong> Bead mill efficiency is dropping. Flocculation risk is increasing.<br><br>
+                    <strong>Recommended Action:</strong> Schedule YTZ media inspection for the next maintenance shift and extend mill residence time by 15%.
+                `;
+            } else {
+                probEl.style.color = 'var(--accent-success)';
+                badgeEl.className = 'status-badge bg-success';
+                badgeEl.textContent = 'BATCH APPROVED';
+                actionPlan.style.borderColor = 'var(--accent-success)';
+                actionPlan.innerHTML = `
+                    <div style="color: var(--accent-success); font-weight: 700; margin-bottom: 10px;">PROGNOSIS: OPTIMAL GRIND</div>
+                    <strong>Analysis:</strong> HSD tip speeds and media condition are optimal. Zero-defect probability is extremely high.<br><br>
+                    <strong>Recommended Action:</strong> Proceed to let-down tank and filtration.
+                `;
+            }
+            
+            inputTensor.dispose();
+            predTensor.dispose();
+        }
+
+        // Init on load
+        window.onload = initModel;
+    </script>
+</body>
+</html>

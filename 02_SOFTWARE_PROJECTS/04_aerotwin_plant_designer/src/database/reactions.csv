@@ -1,0 +1,9 @@
+id,name,type,reactants,products,activationEnergy,preExponentialFactor,enthalpyOfReaction
+rxn_mma_poly,Free-Radical Poly MMA,Polymerization,chem_mma:-1,chem_pmma:1,50000,1e8,-55000
+rxn_styrene_poly,Free-Radical Poly Styrene,Polymerization,chem_styrene:-1,chem_polystyrene:1,52000,1.2e8,-70000
+rxn_epoxy_badge,Epoxy Resin BADGE,Condensation,chem_bpa:-1;chem_epichlorohydrin:-2,chem_epoxy_badge:1,65000,5e7,-45000
+rxn_pu_formation,Polyurethane Formation,Step-Growth,chem_polyol:-1;chem_tdi:-1,chem_polyurethane:1,45000,2e7,-85000
+rxn_melamine_cross,Melamine Crosslinking,Crosslinking,chem_melamine:-1;chem_acrylic_polymer:-1,chem_crosslinked_network:1,70000,1e9,-30000
+rxn_alkyd_ox,Alkyd Oxidative Curing,Oxidation,chem_alkyd:-1;chem_o2:-1,chem_cured_alkyd:1,80000,5e8,-120000
+rxn_silane_hydrolysis,Silane Hydrolysis,Sol-Gel,chem_silane:-1;chem_water:-1,chem_silanol:1,40000,1e6,-15000
+rxn_uv_acrylate,UV Photopolymerization,Photopolymerization,chem_acrylate:-1,chem_polyacrylate:1,10000,1e10,-60000

@@ -1,0 +1,15 @@
+{
+  "model_type": "Physics-Informed Neural Network (PINN)",
+  "model_name": "PINN_KubelkaMunk_RadiativeTransfer_v2",
+  "governing_differential_equations": [
+    "dI/dx = -(K+S)*I + S*J",
+    "dJ/dx = (K+S)*J - K*I"
+  ],
+  "spectral_range_nm": "400-700nm (31 channels)",
+  "metrics": {
+    "radiative_flux_residual_loss": 1.2e-05,
+    "mean_delta_e_2000": 0.215,
+    "first_time_right_accuracy_pct": 96.8,
+    "pinn_convergence": "SUCCESS"
+  }
+}

@@ -1,0 +1,152 @@
+================================================================================
+SPECTRACHROMATIX™ PLATFORM — MASTER COMMERCIAL SOFTWARE LICENSE AGREEMENT
+================================================================================
+
+COPYRIGHT © 2026 SOURISH SENAPATI. ALL RIGHTS RESERVED.
+UNAUTHORIZED DUPLICATION, MODIFICATION, OR DEPLOYMENT IS STRICTLY PROHIBITED.
+
+This Master Commercial Software License Agreement ("Agreement") is a legally 
+binding contract between Sourish Senapati ("Licensor", "Author") and any 
+individual, corporation, or organizational entity ("Licensee") attempting to 
+access, deploy, evaluate, or otherwise utilize the SpectraChromatix™ Platform 
+("Software").
+
+READ CAREFULLY: DOWNLOADING, CLONING, ACCESSING, OR EXECUTING THIS SOFTWARE 
+CONSTITUTES UNCONDITIONAL ACCEPTANCE OF ALL TERMS WITHIN THIS AGREEMENT. 
+IF YOU DO NOT AGREE TO THESE TERMS, YOU MUST IMMEDIATELY CEASE ALL USE AND 
+DESTROY ALL COPIES OF THE SOFTWARE.
+
+--------------------------------------------------------------------------------
+SECTION 1: INTELLECTUAL PROPERTY & ABSOLUTE OWNERSHIP
+--------------------------------------------------------------------------------
+1.1 Sole Ownership. The Software, including but not limited to its source code, 
+algorithms, mathematical models, UI/UX architecture, component designs, and 
+underlying business logic, is the exclusive intellectual property of the Author. 
+No rights, title, or interest are transferred to the Licensee under any 
+circumstance.
+
+1.2 Patents & Trade Secrets. The algorithmic implementation of the Simplex LP 
+Solver, the Merton Jump-Diffusion spot price prediction, and the PID RSO-002 
+simulation loop represent proprietary trade secrets of the Author.
+
+1.3 No Work-for-Hire. This Software was developed entirely independently of any 
+current or former employer's resources, hardware, or paid time. It is not, and 
+cannot be construed as, a "work made for hire".
+
+--------------------------------------------------------------------------------
+SECTION 2: LICENSE GRANT & ACTIVATION CONDITIONS
+--------------------------------------------------------------------------------
+2.1 Conditional Grant. A commercial, internal, or educational license is granted 
+ONLY upon the verified fulfillment of one of the following Activation Conditions:
+
+   (A) EMPLOYMENT CONTRACT: A formal, mutually signed, and executed employment 
+       agreement appointing the Author (Sourish Senapati) to a Principal, Staff, 
+       or equivalent high-level engineering/architect position, with compensation 
+       commensurate with the value provided by this Software.
+       
+   (B) PAID ENTERPRISE LICENSE: A negotiated, legally executed, and financially 
+       settled enterprise software licensing contract authorizing specific, 
+       boundaried use of the Software by the Licensee.
+
+2.2 Default State (Prohibition). Until Condition 2.1(A) or 2.1(B) is fully 
+satisfied in writing, ALL COMMERCIAL, INTERNAL, EVALUATION, AND EDUCATIONAL USE 
+IS STRICTLY AND UNEQUIVOCALLY PROHIBITED.
+
+--------------------------------------------------------------------------------
+SECTION 3: SCOPE OF LICENSED USE
+--------------------------------------------------------------------------------
+3.1 Permitted Use (Upon Activation). Subject to Section 2, the Licensee may:
+   - Deploy the Software on internal corporate servers.
+   - Utilize the diagnostic and simulation outputs to inform production systems, 
+     reduce overhead, and optimize thermodynamic processes.
+   - Integrate the Software's APIs into existing MES (Manufacturing Execution 
+     Systems) or SCADA architecture, strictly within the agreed operational scale.
+
+3.2 Educational and Training Boundaries. The use of this Software as an internal 
+reference architecture, a training tool for other engineers, or a template for 
+corporate UI/UX standards constitutes COMMERCIAL VALUE and requires an active 
+license. It may not be used as free corporate training material.
+
+--------------------------------------------------------------------------------
+SECTION 4: STRICTLY PROHIBITED ACTIONS
+--------------------------------------------------------------------------------
+Even with an active license, the Licensee shall NOT, directly or indirectly:
+
+4.1 Reverse Engineering. Decompile, disassemble, reverse engineer, or attempt 
+to reconstruct the source code, underlying ideas, algorithms, or structural 
+framework of the Software.
+
+4.2 Artificial Intelligence Training. Scrape, parse, or input the Software's 
+codebase, architectures, UI/UX patterns, or documentation into any Large 
+Language Model (LLM), Machine Learning system, or AI training dataset.
+
+4.3 Redistribution. Sublicense, sell, rent, lease, distribute, or host the 
+Software for third-party access (e.g., as a SaaS product) without explicit 
+written authorization from the Author.
+
+4.4 Derivative Works. Create derivative works, modifications, or localized 
+adaptations of the Software that bypass the original licensing telemetry or 
+obfuscate the Author's original copyright notices.
+
+--------------------------------------------------------------------------------
+SECTION 5: PLATFORM MODULES & LICENSING TIERS
+--------------------------------------------------------------------------------
+The Software is comprised of the following distinct modules. Enterprise licensing 
+may be negotiated per-module or for the entire suite.
+
+MODULE 1: Neural Color Engine & Formulation Solver
+- Real-time CIELAB optimization and Simplex LP costing.
+
+MODULE 2: Reactor PID RSO-002 Telemetry (Web-Worker decoupled)
+- High-fidelity thermodynamic process simulation.
+
+MODULE 3: Thermic Fluid vs. Steam Pressure Diagnostics
+- SCADA-integrated vessel thickness and BLEVE risk calculations.
+
+MODULE 4: Resin Mass Balance & Yield Analytics
+- Stoichiometric yield diagnostics and root-cause analysis isolation.
+
+--------------------------------------------------------------------------------
+SECTION 6: AUDIT RIGHTS & TELEMETRY
+--------------------------------------------------------------------------------
+6.1 Audit. The Author reserves the right, upon 10 days written notice, to audit 
+the Licensee's systems and usage records to verify compliance with this Agreement.
+
+6.2 Telemetry. The Software may contain cryptographic telemetry protocols designed 
+to verify license validity. Any attempt to disable, spoof, or bypass these 
+telemetry functions immediately terminates this Agreement and constitutes a 
+breach of contract.
+
+--------------------------------------------------------------------------------
+SECTION 7: LIMITATION OF LIABILITY & INDEMNIFICATION
+--------------------------------------------------------------------------------
+7.1 No Warranties. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY 
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF 
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+
+7.2 Liability Cap. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES 
+(INCLUDING INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES), LOSS OF DATA, OR 
+PROFIT REDUCTIONS ARISING FROM THE USE OR INABILITY TO USE THE SOFTWARE. The 
+Author's total aggregate liability under this Agreement shall not exceed the 
+amount actually paid by the Licensee for the Software in the 12 months preceding 
+the claim.
+
+--------------------------------------------------------------------------------
+SECTION 8: TERMINATION
+--------------------------------------------------------------------------------
+8.1 Immediate Termination. This Agreement terminates automatically and immediately 
+if the Licensee breaches any provision outlined in Sections 2, 3, or 4.
+
+8.2 Post-Termination. Upon termination, the Licensee must immediately destroy all 
+copies of the Software, purge all related data from their systems, and provide 
+written certification of compliance to the Author.
+
+--------------------------------------------------------------------------------
+FOR EMPLOYMENT INQUIRIES, COMMERCIAL LICENSING, AND ENTERPRISE DEPLOYMENT:
+--------------------------------------------------------------------------------
+Author: Sourish Senapati
+GitHub: https://github.com/SourishSenapati
+
+*This document constitutes the entire agreement between the parties and supersedes 
+all prior negotiations, understandings, or agreements.*
+================================================================================

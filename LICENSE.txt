@@ -1,0 +1,38 @@
+SPECTRACHROMATIX PLATFORM — MASTER PROPRIETARY LICENSE
+Copyright (c) 2026 Sourish Senapati. All Rights Reserved.
+
+1. DECLARATION OF EXCLUSIVE OWNERSHIP:
+The SpectraChromatix Platform (hereinafter referred to as the "Software"), including but not limited to all source code, neural network architectures, pre-trained weights, mathematical models, SCADA integrations, UI systems, documentation, algorithms, and methodologies, was independently conceived, designed, developed, and authored solely by Sourish Senapati ("Author") as an independent, personal intellectual property project.
+
+This Software was built entirely on personal time, using personal resources, and is EXPLICITLY NOT a "work-for-hire". It has not been developed under any employment contract, internship agreement, commissioned work arrangement, or academic assignment. No organization, corporation, academic institution, or entity, including Berger Paints Ltd., holds any claim, right, equity, or ownership interest over this Software whatsoever.
+
+2. LICENSE TIER 1 — PERSONAL PORTFOLIO USE (AUTHOR ONLY)
+The Author retains the exclusive right to showcase, demonstrate, and present this Software as part of a personal portfolio, job application, or professional pitch to any organization. This demonstration does NOT grant the receiving organization any right to use, copy, reverse-engineer, or deploy the Software in any capacity.
+
+3. LICENSE TIER 2 — STRICT CONDITIONAL EVALUATION LICENSE
+Any organization ("Evaluator") granted access to view this Software for the sole purpose of evaluating the Author for potential employment, contracting, or a consulting engagement may view and assess the Software ONLY for that explicit purpose.
+
+The Evaluator is STRICTLY PROHIBITED from:
+- Copying, reproducing, forking, downloading, or replicating any part of the Software or its underlying logic.
+- Deploying the Software or any derived system in a production, staging, testing, or development environment.
+- Sharing, distributing, or demonstrating the Software to any third party.
+- USING THE SOFTWARE FOR EDUCATIONAL, TRAINING, OR INSTRUCTIONAL PURPOSES. The Software may NOT be used as a teaching aid, reference architecture, or internal case study to educate employees, contractors, or students without a paid Commercial License.
+- Reverse-engineering the logic to build a competing or similar internal tool.
+
+This evaluation license is automatically and permanently revoked if the Evaluator does not enter into a formal, compensated employment or commercial agreement with the Author.
+
+4. LICENSE TIER 3 — COMMERCIAL / EMPLOYMENT LICENSE
+Full or partial rights to use, deploy, modify, integrate, or teach using the SpectraChromatix Platform are granted EXCLUSIVELY upon:
+(a) A formal, signed employment offer accepted by the Author, which explicitly encompasses the continued development or use of this Software, OR
+(b) A negotiated, signed Commercial Acquisition or Licensing Agreement between the Author and the acquiring organization, which includes fair and agreed-upon financial compensation for the transfer or licensing of intellectual property rights.
+
+Until one of the aforementioned conditions is met and executed in writing, ALL COMMERCIAL, ACADEMIC, TRAINING, AND INTERNAL USE IS STRICTLY PROHIBITED.
+
+5. ENFORCEMENT AND DAMAGES
+Unauthorized use of this Software, including using its methodologies to guide internal R&D or training without compensating the Author, constitutes a direct violation of intellectual property laws. The Author reserves the right to seek maximum civil damages and injunctive relief against any violating entity.
+
+For licensing, acquisition, or employment inquiries:
+Sourish Senapati
+GitHub: https://github.com/SourishSenapati
+
+THE SOFTWARE IS PROVIDED "AS IS". THE AUTHOR MAKES NO WARRANTIES, EXPRESS OR IMPLIED, AND SHALL NOT BE LIABLE FOR ANY DAMAGES ARISING FROM UNAUTHORIZED USE OF THIS SOFTWARE.

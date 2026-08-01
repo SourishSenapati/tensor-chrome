@@ -1,0 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap');
+
+:root {
+    --grafana-bg: #111217;
+    --grafana-panel-bg: #181b1f;
+    --grafana-border: #2c3235;
+    --grafana-text: #ccd2d8;
+    --grafana-text-muted: #8e99a8;
+    --grafana-blue: #3274d9;
+    --grafana-blue-hover: #1f60c4;
+    --grafana-red: #e02f44;
+    --grafana-red-hover: #c92437;
+    --grafana-green: #299c46;
+    --grafana-orange: #ff780a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--grafana-bg);
+    color: var(--grafana-text);
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Grafana Dashboard Layout */
+.dashboard-wrapper {
+    width: 100%;
+    max-width: 1400px;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 16px;
+}
+
+/* Header */
+.dashboard-header {
+    background-color: var(--grafana-panel-bg);
+    border: 1px solid var(--grafana-border);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 2px;
+}
+
+.dashboard-title {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--grafana-text);
+}
+
+/* Panels */
+.grafana-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 250px;
+    gap: 16px;
+}
+
+.panel {
+    background-color: var(--grafana-panel-bg);
+    border: 1px solid var(--grafana-border);
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-header {
+    padding: 8px 12px;
+    display: flex;
+    justify-content: center;
+    border-bottom: 1px solid transparent;
+}
+
+.panel-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--grafana-text);
+}
+
+.panel-content {
+    flex: 1;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Panel spanning */
+.span-4 { grid-column: span 4; }
+.span-8 { grid-column: span 8; }
+.span-12 { grid-column: span 12; }
+.row-span-2 { grid-row: span 2; }
+
+@media (max-width: 1024px) {
+    .span-4, .span-8, .span-12 { grid-column: span 12; }
+}
+
+/* Data Displays (Stat Panels) */
+.stat-value {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.stat-value.green { color: var(--grafana-green); }
+.stat-value.red { color: var(--grafana-red); }
+.stat-value.orange { color: var(--grafana-orange); }
+
+.stat-label {
+    font-size: 14px;
+    color: var(--grafana-text-muted);
+}
+
+/* Reactor Schematic (Custom Panel) */
+.reactor-schematic {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    height: 100%;
+}
+
+.valve-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.valve-indicator {
+    width: 24px;
+    height: 48px;
+    border: 1px solid var(--grafana-border);
+    background-color: var(--grafana-bg);
+    position: relative;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.valve-fill {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    transition: height 0.2s ease;
+}
+
+.valve-fill.cool { background-color: var(--grafana-blue); }
+.valve-fill.heat { background-color: var(--grafana-orange); }
+
+.valve-text {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 12px;
+    color: var(--grafana-text);
+}
+
+.vessel {
+    width: 100px;
+    height: 140px;
+    border: 2px solid var(--grafana-border);
+    border-radius: 10px 10px 40px 40px;
+    position: relative;
+    background-color: var(--grafana-bg);
+}
+
+.vessel-fill {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 70%;
+    background-color: rgba(255, 120, 10, 0.2);
+    border-top: 1px solid var(--grafana-orange);
+}
+
+/* Controls (Buttons) */
+.controls-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 200px;
+}
+
+.btn {
+    background-color: transparent;
+    border: 1px solid var(--grafana-border);
+    color: var(--grafana-text);
+    padding: 8px 16px;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.1s;
+}
+
+.btn:hover { background-color: rgba(255,255,255,0.05); }
+
+.btn-blue {
+    background-color: var(--grafana-blue);
+    border-color: var(--grafana-blue);
+    color: #fff;
+}
+.btn-blue:hover { background-color: var(--grafana-blue-hover); border-color: var(--grafana-blue-hover); }
+
+.btn-red {
+    background-color: var(--grafana-red);
+    border-color: var(--grafana-red);
+    color: #fff;
+}
+.btn-red:hover { background-color: var(--grafana-red-hover); border-color: var(--grafana-red-hover); }
+
+/* PID Control Bar */
+.pid-gauge {
+    width: 100%;
+    height: 24px;
+    background-color: var(--grafana-bg);
+    border: 1px solid var(--grafana-border);
+    border-radius: 2px;
+    position: relative;
+}
+
+.pid-center {
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 1px;
+    background-color: var(--grafana-text-muted);
+}
+
+.pid-bar {
+    height: 100%;
+    width: 50%;
+    background-color: var(--grafana-orange);
+}
+
+/* Chart */
+.chart-panel {
+    width: 100%;
+    height: 100%;
+}
+
+canvas {
+    width: 100% !important;
+    height: 100% !important;
+}

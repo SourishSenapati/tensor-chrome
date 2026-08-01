@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monolith Dynamics — Data-Backed Executive Pitch Decks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-dark: #07090e;
+            --bg-card: #0f1420;
+            --bg-card-hover: #161e30;
+            --accent-blue: #2563eb;
+            --accent-cyan: #06b6d4;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-purple: #8b5cf6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --glow-cyan: rgba(6, 182, 212, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            padding: 1.25rem 2rem;
+            background: rgba(15, 20, 32, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #fff;
+            box-shadow: 0 0 15px var(--glow-cyan);
+        }
+
+        .brand-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-subtitle {
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .deck-selector {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 0.25rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .deck-tab {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .deck-tab.active {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: #fff;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .slide-viewport {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 650px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 1px var(--border-color);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide-content {
+            flex: 1;
+            padding: 2.5rem 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .slide-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            background: rgba(6, 182, 212, 0.12);
+            color: var(--accent-cyan);
+            font-size: 0.75rem;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            margin-bottom: 0.5rem;
+        }
+
+        .slide-title {
+            font-size: 1.85rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .slide-body {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.25rem;
+            transition: all 0.2s ease;
+        }
+
+        .metric-card:hover {
+            border-color: var(--accent-cyan);
+            background: rgba(6, 182, 212, 0.05);
+        }
+
+        .metric-val {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .metric-lbl {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+            font-weight: 500;
+        }
+
+        .chart-box {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem;
+            height: 280px;
+            position: relative;
+        }
+
+        .bullet-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .bullet-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            color: #e2e8f0;
+            line-height: 1.5;
+        }
+
+        .bullet-icon {
+            width: 20px;
+            height: 20px;
+            background: rgba(37, 99, 235, 0.2);
+            color: var(--accent-cyan);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .slide-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .controls-bar {
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            background: var(--bg-card);
+            padding: 0.75rem 1.5rem;
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-ctrl {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-color);
+            color: #fff;
+            padding: 0.5rem 1.25rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-ctrl:hover {
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+        }
+
+        .slide-counter {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand">
+        <div class="brand-logo">M</div>
+        <div>
+            <div class="brand-title">MONOLITH DYNAMICS</div>
+            <div class="brand-subtitle">BERGER PAINTS RISHRA FACILITY — INSTITUTIONAL PITCH DECKS</div>
+        </div>
+    </div>
+    <div class="deck-selector">
+        <button class="deck-tab active" onclick="switchDeck(0)">1. Master Suite ($4.2M ROI)</button>
+        <button class="deck-tab" onclick="switchDeck(1)">2. NeuralLoom AI Color</button>
+        <button class="deck-tab" onclick="switchDeck(2)">3. AeroTwin & Thermal Twin</button>
+    </div>
+</header>
+
+<div class="main-container">
+    <div class="slide-viewport">
+        <div class="slide-content" id="slideContent">
+            <!-- Slide Content Injected Dynamically -->
+        </div>
+        <div class="slide-footer" style="padding: 0.75rem 3rem;">
+            <span>CONFIDENTIAL & PROPRIETARY — BERGER PAINTS INDIA LIMITED</span>
+            <span id="footerDeckTitle">Monolith Enterprise Industrial Suite</span>
+        </div>
+    </div>
+
+    <div class="controls-bar">
+        <button class="btn-ctrl" onclick="prevSlide()">◀ Previous</button>
+        <span class="slide-counter" id="slideCounter">SLIDE 1 / 4</span>
+        <button class="btn-ctrl" onclick="nextSlide()">Next ▶</button>
+        <button class="btn-ctrl" onclick="toggleFullscreen()" style="margin-left: 1rem;">fullscreen</button>
+    </div>
+</div>
+
+<script>
+    let pitchData = null;
+    let currentDeckIdx = 0;
+    let currentSlideIdx = 0;
+    let chartInstance = null;
+
+    const decks = [
+        // DECK 1: Master Enterprise Suite
+        [
+            {
+                tag: "EXECUTIVE SUMMARY",
+                title: "Monolith Dynamics — Enterprise Plant Automation Engine",
+                body: `
+                    <div>
+                        <ul class="bullet-list">
+                            <li class="bullet-item"><div class="bullet-icon">✓</div><strong>Unified Architecture:</strong> SCADA Telemetry, MES Batch Dispatcher, & AI Digital Twins integrated into a single zero-downtime platform.</li>
+                            <li class="bullet-item"><div class="bullet-icon">✓</div><strong>Rishra Plant Case Study:</strong> 120,000 MT/year capacity plant optimized with $4.2M annual operational cost savings.</li>
+                            <li class="bullet-item"><div class="bullet-icon">✓</div><strong>Fast Payback:</strong> Full deployment capex recovered in 14.2 months with 99.4% uptime guarantee.</li>
+                        </ul>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="metric-card"><div class="metric-val">$14.8B</div><div class="metric-lbl">India Paints & Coatings TAM</div></div>
+                        <div class="metric-card"><div class="metric-val">$4.2M</div><div class="metric-lbl">Rishra Annual Savings</div></div>
+                        <div class="metric-card"><div class="metric-val">14.2 Mo</div><div class="metric-lbl">Payback Period</div></div>
+                        <div class="metric-card"><div class="metric-val">99.4%</div><div class="metric-lbl">SCADA Plant Uptime</div></div>
+                    </div>
+                `
+            },
+            {
+                tag: "FINANCIAL PROJECTIONS",
+                title: "5-Year Financial & Revenue Forecast (ARR Growth)",
+                body: `
+                    <div>
+                        <ul class="bullet-list">
+                            <li class="bullet-item"><div class="bullet-icon">📈</div><strong>Scaling Software ARR:</strong> Scaling from $1.5M (Year 1) to $28.5M (Year 5) across major paint & chemical production facilities.</li>
+                            <li class="bullet-item"><div class="bullet-icon">⚡</div><strong>High Gross Margin:</strong> Enterprise SaaS + Edge licensing yielding 85% gross margins at scale.</li>
+                            <li class="bullet-item"><div class="bullet-icon">🎯</div><strong>Target Expansion:</strong> 68 top-tier manufacturing sites onboarded by Year 5.</li>
+                        </ul>
+                    </div>
+                    <div class="chart-box"><canvas id="deckChart"></canvas></div>
+                `,
+                chartType: "bar",
+                chartData: {
+                    labels: ["Year 1", "Year 2", "Year 3", "Year 4", "Year 5"],
+                    datasets: [{
+                        label: "ARR ($ Millions)",
+                        data: [1.5, 4.8, 11.2, 19.5, 28.5],
+                        backgroundColor: "rgba(37, 99, 235, 0.75)",
+                        borderColor: "#2563eb",
+                        borderWidth: 2
+                    }]
+                }
+            },
+            {
+                tag: "TECH STACK ARCHITECTURE",
+                title: "Industrial Industry 4.0 Telemetry & Mesh Network",
+                body: `
+                    <div>
+                        <ul class="bullet-list">
+                            <li class="bullet-item"><div class="bullet-icon">📡</div><strong>Zero-Downtime SCADA:</strong> Real-time Modbus/OPC-UA PLC register telemetry at 100ms polling rate.</li>
+                            <li class="bullet-item"><div class="bullet-icon">🛡️</div><strong>Sentinel MES Dispatch:</strong> Electronic Batch Records (eBR) & Material Review Board (MRB) QC gatekeeping.</li>
+                            <li class="bullet-item"><div class="bullet-icon">🤖</div><strong>AI Anomaly Detection:</strong> Machine learning vibration & thermal telemetry diagnostics (ROC-AUC 0.9984).</li>
+                        </ul>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="metric-card"><div class="metric-val">100ms</div><div class="metric-lbl">PLC Polling Latency</div></div>
+                        <div class="metric-card"><div class="metric-val">0.9984</div><div class="metric-lbl">Anomaly Model ROC-AUC</div></div>
+                        <div class="metric-card"><div class="metric-val">1.46</div><div class="metric-lbl">Overall Process Cpk</div></div>
+                        <div class="metric-card"><div class="metric-val">100%</div><div class="metric-lbl">eBR Traceability</div></div>
+                    </div>
+                `
+            }
+        ],
+
+        // DECK 2: NeuralLoom Color AI Engine
+        [
+            {
+                tag: "AI COLOR MATCHING",
+                title: "NeuralLoom — Kubelka-Munk Spectral Neural Engine",
+                body: `
+                    <div>
+                        <ul class="bullet-list">
+                            <li class="bullet-item"><div class="bullet-icon">🎨</div><strong>The Problem:</strong> Traditional paint matching requires 3-4 manual lab corrections per batch, costing $1.8M/yr in tinting paste.</li>
+                            <li class="bullet-item"><div class="bullet-icon">🧠</div><strong>NeuralLoom Solution:</strong> Neural network trained on 31-wavelength absorption (K) & scattering (S) spectra.</li>
+                            <li class="bullet-item"><div class="bullet-icon">✨</div><strong>First-Time-Right:</strong> Achieves 96.5% First-Time-Right match with average ΔE2000 of 0.248.</li>
+                        </ul>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="metric-card"><div class="metric-val">96.5%</div><div class="metric-lbl">First-Time-Right Rate</div></div>
+                        <div class="metric-card"><div class="metric-val">$1.84M</div><div class="metric-lbl">Annual Tinting Savings</div></div>
+                        <div class="metric-card"><div class="metric-val">0.248</div><div class="metric-lbl">Mean ΔE2000 Accuracy</div></div>
+                        <div class="metric-card"><div class="metric-val">18.4%</div><div class="metric-lbl">Pigment Waste Reduction</div></div>
+                    </div>
+                `
+            },
+            {
+                tag: "COLOR MATCH COMPARISON",
+                title: "Traditional Lab Match vs NeuralLoom AI Engine",
+                body: `
+                    <div>
+                        <ul class="bullet-list">
+                            <li class="bullet-item"><div class="bullet-icon">⏱️</div><strong>Cycle Reduction:</strong> Reduces batch adjustment cycles from 3.4 iterations down to 1.05 iterations.</li>
+                            <li class="bullet-item"><div class="bullet-icon">📉</div><strong>Raw Material Efficiency:</strong> 18.4% reduction in expensive organic tinting paste consumption.</li>
+                            <li class="bullet-item"><div class="bullet-icon">⚡</div><strong>Instant Match:</strong> Solves 8-pigment recipe concentrations in under 15 milliseconds.</li>
+                        </ul>
+                    </div>
+                    <div class="chart-box"><canvas id="deckChart"></canvas></div>
+                `,
+                chartType: "doughnut",
+                chartData: {
+                    labels: ["First-Time-Right Matches", "Single Correction", "Quarantine/Rework"],
+                    datasets: [{
+                        data: [96.5, 3.1, 0.4],
+                        backgroundColor: ["#10b981", "#3b82f6", "#ef4444"]
+                    }]
+                }
+            }
+        ],
+
+        // DECK 3: AeroTwin & Thermal Twin
+        [
+            {
+                tag: "PLANT DIGITAL TWIN",
+                title: "AeroTwin Spatial Twin & Thermal Energy Audit Engine",
+                body: `
+                    <div>
+                        <ul class="bullet-list">
+                            <li class="bullet-item"><div class="bullet-icon">🔥</div><strong>Heat Exchanger Audit:</strong> Thermopac Dowtherm A vs Saturated Steam thermal audit saves $310,000/year in fuel costs.</li>
+                            <li class="bullet-item"><div class="bullet-icon">⚙️</div><strong>Reactor Cycle Optimization:</strong> Alkyd resin cook time reduced by 21.5% (from 18.5 hours to 14.5 hours per batch).</li>
+                            <li class="bullet-item"><div class="bullet-icon">🛡️</div><strong>Zero Unplanned Trips:</strong> Closed-loop Ziegler-Nichols PID thermal control eliminates reactor over-temperature trips.</li>
+                        </ul>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="metric-card"><div class="metric-val">$310,000</div><div class="metric-lbl">Annual Energy Savings</div></div>
+                        <div class="metric-card"><div class="metric-val">21.5%</div><div class="metric-lbl">Batch Time Reduction</div></div>
+                        <div class="metric-card"><div class="metric-val">14.5 hrs</div><div class="metric-lbl">Optimized Batch Cycle</div></div>
+                        <div class="metric-card"><div class="metric-val">0</div><div class="metric-lbl">Unplanned Reactor Trips</div></div>
+                    </div>
+                `
+            },
+            {
+                tag: "THERMAL AUDIT COMPARISON",
+                title: "Dowtherm A Thermic Fluid vs High-Pressure Steam",
+                body: `
+                    <div>
+                        <ul class="bullet-list">
+                            <li class="bullet-item"><div class="bullet-icon">💡</div><strong>Safety & Pressure:</strong> Dowtherm A operates at near-atmospheric pressure (6.48 bar at 220°C) vs 23+ bar saturated steam.</li>
+                            <li class="bullet-item"><div class="bullet-icon">💰</div><strong>Fuel Efficiency:</strong> Closed-loop liquid thermic fluid loop reduces thermal energy dissipation by 28%.</li>
+                            <li class="bullet-item"><div class="bullet-icon">🛠️</div><strong>Maintenance OPEX:</strong> Eliminates boiler water treatment and high-pressure steam valve erosion.</li>
+                        </ul>
+                    </div>
+                    <div class="chart-box"><canvas id="deckChart"></canvas></div>
+                `,
+                chartType: "line",
+                chartData: {
+                    labels: ["180°C", "200°C", "220°C", "240°C", "260°C", "280°C"],
+                    datasets: [
+                        {
+                            label: "Steam Pressure (bar - High Risk)",
+                            data: [10.0, 15.5, 23.2, 33.4, 46.9, 64.2],
+                            borderColor: "#ef4444",
+                            borderWidth: 2,
+                            fill: false
+                        },
+                        {
+                            label: "Dowtherm A Pressure (bar - Safe)",
+                            data: [2.1, 3.8, 6.5, 10.2, 15.4, 21.8],
+                            borderColor: "#10b981",
+                            borderWidth: 2,
+                            fill: false
+                        }
+                    ]
+                }
+            }
+        ]
+    ];
+
+    function renderSlide() {
+        const slide = decks[currentDeckIdx][currentSlideIdx];
+        const container = document.getElementById('slideContent');
+
+        container.innerHTML = `
+            <div>
+                <div class="slide-tag">${slide.tag}</div>
+                <div class="slide-title">${slide.title}</div>
+            </div>
+            <div class="slide-body">${slide.body}</div>
+        `;
+
+        document.getElementById('slideCounter').innerText = `SLIDE ${currentSlideIdx + 1} / ${decks[currentDeckIdx].length}`;
+
+        if (slide.chartType && slide.chartData) {
+            setTimeout(() => {
+                const ctx = document.getElementById('deckChart');
+                if (ctx) {
+                    if (chartInstance) chartInstance.destroy();
+                    chartInstance = new Chart(ctx, {
+                        type: slide.chartType,
+                        data: slide.chartData,
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: { labels: { color: "#94a3b8" } }
+                            },
+                            scales: slide.chartType !== 'doughnut' ? {
+                                x: { ticks: { color: "#94a3b8" }, grid: { color: "rgba(255,255,255,0.05)" } },
+                                y: { ticks: { color: "#94a3b8" }, grid: { color: "rgba(255,255,255,0.05)" } }
+                            } : {}
+                        }
+                    });
+                }
+            }, 50);
+        }
+    }
+
+    function switchDeck(idx) {
+        currentDeckIdx = idx;
+        currentSlideIdx = 0;
+        const tabs = document.querySelectorAll('.deck-tab');
+        tabs.forEach((tab, i) => tab.classList.toggle('active', i === idx));
+        renderSlide();
+    }
+
+    function prevSlide() {
+        if (currentSlideIdx > 0) {
+            currentSlideIdx--;
+            renderSlide();
+        }
+    }
+
+    function nextSlide() {
+        if (currentSlideIdx < decks[currentDeckIdx].length - 1) {
+            currentSlideIdx++;
+            renderSlide();
+        }
+    }
+
+    function toggleFullscreen() {
+        const elem = document.querySelector('.slide-viewport');
+        if (!document.fullscreenElement) {
+            elem.requestFullscreen().catch(err => alert(err.message));
+        } else {
+            document.exitFullscreen();
+        }
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'Space') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    renderSlide();
+</script>
+</body>
+</html>

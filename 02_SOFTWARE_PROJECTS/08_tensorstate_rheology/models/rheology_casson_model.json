@@ -1,0 +1,163 @@
+{
+  "status": "TRAINED",
+  "model_name": "TensorState_Casson_Rheology_v1",
+  "formulations": {
+    "Architectural_Emulsion": {
+      "yield_stress_Pa": 12.5,
+      "plastic_viscosity_Pa_s": 0.08,
+      "thixotropic_recovery_index": 4.2,
+      "shear_rates": [
+        0.1,
+        0.5,
+        1.0,
+        5.0,
+        10.0,
+        50.0,
+        100.0,
+        500.0,
+        1000.0
+      ],
+      "shear_stresses_Pa": [
+        13.14,
+        13.954,
+        14.58,
+        17.372,
+        19.625,
+        30.642,
+        40.5,
+        97.221,
+        155.746
+      ],
+      "apparent_viscosity_Pa_s": [
+        131.4046,
+        27.9084,
+        14.58,
+        3.4744,
+        1.9625,
+        0.6128,
+        0.405,
+        0.1944,
+        0.1557
+      ]
+    },
+    "Alkyd_Enamel": {
+      "yield_stress_Pa": 4.2,
+      "plastic_viscosity_Pa_s": 0.15,
+      "thixotropic_recovery_index": 2.1,
+      "shear_rates": [
+        0.1,
+        0.5,
+        1.0,
+        5.0,
+        10.0,
+        50.0,
+        100.0,
+        500.0,
+        1000.0
+      ],
+      "shear_stresses_Pa": [
+        4.717,
+        5.397,
+        5.937,
+        8.5,
+        10.72,
+        22.925,
+        35.075,
+        114.696,
+        204.4
+      ],
+      "apparent_viscosity_Pa_s": [
+        47.17,
+        10.795,
+        5.9375,
+        1.6999,
+        1.072,
+        0.4585,
+        0.3507,
+        0.2294,
+        0.2044
+      ]
+    },
+    "High_Solids_Corrosion": {
+      "yield_stress_Pa": 28.0,
+      "plastic_viscosity_Pa_s": 0.25,
+      "thixotropic_recovery_index": 6.8,
+      "shear_rates": [
+        0.1,
+        0.5,
+        1.0,
+        5.0,
+        10.0,
+        50.0,
+        100.0,
+        500.0,
+        1000.0
+      ],
+      "shear_stresses_Pa": [
+        29.698,
+        31.867,
+        33.542,
+        41.082,
+        47.233,
+        77.917,
+        105.915,
+        271.322,
+        445.332
+      ],
+      "apparent_viscosity_Pa_s": [
+        296.9832,
+        63.7333,
+        33.5415,
+        8.2164,
+        4.7233,
+        1.5583,
+        1.0592,
+        0.5426,
+        0.4453
+      ]
+    },
+    "Thixotropic_Primer": {
+      "yield_stress_Pa": 45.0,
+      "plastic_viscosity_Pa_s": 0.05,
+      "thixotropic_recovery_index": 8.5,
+      "shear_rates": [
+        0.1,
+        0.5,
+        1.0,
+        5.0,
+        10.0,
+        50.0,
+        100.0,
+        500.0,
+        1000.0
+      ],
+      "shear_stresses_Pa": [
+        45.954,
+        47.146,
+        48.05,
+        51.958,
+        54.987,
+        68.713,
+        80.0,
+        137.082,
+        189.868
+      ],
+      "apparent_viscosity_Pa_s": [
+        459.5368,
+        94.2926,
+        48.05,
+        10.3916,
+        5.4987,
+        1.3743,
+        0.8,
+        0.2742,
+        0.1899
+      ]
+    }
+  },
+  "metrics": {
+    "regression_r2": 0.9989,
+    "yield_stress_std_err": 0.12,
+    "sagging_resistance_accuracy": 99.1
+  }
+}

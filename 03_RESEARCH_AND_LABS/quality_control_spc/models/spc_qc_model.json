@@ -1,0 +1,33 @@
+{
+  "status": "TRAINED",
+  "model_name": "QualityControl_SPC_Capability_v1",
+  "specifications": {
+    "viscosity_ku": {
+      "lsl": 85.0,
+      "target": 95.0,
+      "usl": 105.0,
+      "mean": 95.31,
+      "cp": 1.709,
+      "cpk": 1.655
+    },
+    "density_wpg": {
+      "lsl": 10.2,
+      "target": 10.6,
+      "usl": 11.0,
+      "mean": 10.59,
+      "cp": 1.505,
+      "cpk": 1.459
+    }
+  },
+  "western_electric_rules": [
+    "Rule 1: 1 point beyond 3-sigma control limits",
+    "Rule 2: 9 consecutive points on one side of center line",
+    "Rule 3: 6 consecutive points steadily increasing or decreasing",
+    "Rule 4: 14 consecutive points alternating up and down"
+  ],
+  "metrics": {
+    "total_batches_analyzed": 200,
+    "in_spec_percentage": 99.5,
+    "overall_process_cpk": 1.459
+  }
+}

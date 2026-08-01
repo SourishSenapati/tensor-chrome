@@ -1,0 +1,16 @@
+id,name,category,thermalConductivity,maxTemperature,costPerKg,roughness
+mat_cs,Carbon Steel,Metal,50.0,400,2.5,0.045
+mat_ss304,Stainless Steel 304,Metal,16.2,870,7.0,0.015
+mat_ss316,Stainless Steel 316,Metal,16.3,870,8.5,0.015
+mat_duplex,Duplex Stainless,Metal,19.0,300,12.0,0.015
+mat_titanium,Titanium,Metal,21.9,600,45.0,0.015
+mat_hastelloy,Hastelloy C276,Metal,10.2,1090,55.0,0.015
+mat_monel,Monel 400,Metal,21.8,480,35.0,0.015
+mat_pvc,PVC,Polymer,0.19,60,2.0,0.0015
+mat_cpvc,CPVC,Polymer,0.14,90,3.5,0.0015
+mat_hdpe,HDPE,Polymer,0.44,60,1.8,0.0015
+mat_ptfe,PTFE (Teflon),Polymer,0.25,260,30.0,0.0015
+mat_pvdf,PVDF,Polymer,0.19,150,25.0,0.0015
+mat_frp,FRP (Fiberglass),Composite,0.3,100,5.0,0.005
+mat_glass_lined,Glass-Lined Steel,Composite,1.0,260,15.0,0.001
+mat_ceramic,Ceramic,Ceramic,30.0,1500,20.0,0.01

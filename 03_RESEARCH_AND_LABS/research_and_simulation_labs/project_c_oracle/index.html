@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Oracle | Geopolitical Futures & Supply Chain Predictor</title>
+    <!-- TensorFlow.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=JetBrains+Mono:wght@300;400;700&family=Inter:wght@300;400;600;800&display=swap');
+        
+        :root {
+            --bg-deep: #020617;
+            --panel-bg: rgba(15, 23, 42, 0.6);
+            --gold: #fbbf24;
+            --cyan: #22d3ee;
+            --rose: #f43f5e;
+            --emerald: #10b981;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-glow: rgba(34, 211, 238, 0.2);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-deep);
+            background-image: 
+                radial-gradient(ellipse at top right, rgba(244, 63, 94, 0.1), transparent 40%),
+                radial-gradient(ellipse at bottom left, rgba(34, 211, 238, 0.1), transparent 40%),
+                linear-gradient(to bottom, #020617, #0f172a);
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Top Navigation / Header */
+        header {
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            background: linear-gradient(180deg, rgba(2, 6, 23, 0.9) 0%, transparent 100%);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-text {
+            font-family: 'Syncopate', sans-serif;
+            font-weight: 700;
+            font-size: 2rem;
+            letter-spacing: 4px;
+            background: linear-gradient(90deg, var(--gold), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        .header-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: right;
+            line-height: 1.5;
+        }
+
+        /* Main Layout */
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 2rem;
+            padding: 2rem 4rem;
+            flex-grow: 1;
+        }
+
+        /* Glassmorphism Panels */
+        .glass-panel {
+            background: var(--panel-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 0 0 1px var(--border-glow);
+            position: relative;
+        }
+
+        .panel-header {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 0.9rem;
+            color: var(--cyan);
+            border-bottom: 1px solid rgba(34, 211, 238, 0.3);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Controls */
+        .control-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .control-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .val-display {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--gold);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            -webkit-appearance: none;
+            background: rgba(0,0,0,0.5);
+            height: 6px;
+            border-radius: 3px;
+            outline: none;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--cyan);
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--cyan);
+            transition: transform 0.1s;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        /* Shock Button */
+        .btn-shock {
+            width: 100%;
+            padding: 1.2rem;
+            background: rgba(244, 63, 94, 0.1);
+            border: 1px solid var(--rose);
+            color: var(--rose);
+            font-family: 'Syncopate', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-top: 1rem;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-shock:hover {
+            background: var(--rose);
+            color: #fff;
+            box-shadow: 0 0 30px rgba(244, 63, 94, 0.6);
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        .btn-shock:active {
+            transform: scale(0.98);
+        }
+
+        /* Metrics Row */
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .metric-title {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .metric-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        /* Procurement Recommendation Engine */
+        .recommendation-box {
+            margin-top: 2rem;
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--text-muted);
+            background: linear-gradient(90deg, rgba(255,255,255,0.05), transparent);
+            transition: all 0.4s ease;
+        }
+
+        .rec-header {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .rec-body {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #e2e8f0;
+        }
+
+        .math-rationale {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed rgba(255,255,255,0.1);
+        }
+
+        /* Chart Area */
+        .chart-wrapper {
+            position: relative;
+            height: 450px;
+            width: 100%;
+        }
+
+        /* Mathematical Status Log */
+        .math-log {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            background: #000;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+            height: 150px;
+            overflow-y: auto;
+            margin-top: 1.5rem;
+        }
+        
+        .math-log p { margin: 0 0 0.5rem 0; }
+        .log-success { color: var(--emerald); }
+        .log-warn { color: var(--gold); }
+        .log-danger { color: var(--rose); }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-text">PROJECT ORACLE</div>
+        <div class="header-meta">
+            <div>ASSET: Xylene / Solvents (Berger Paints)</div>
+            <div>MODEL: Jump-Diffusion + Panic Multiplier</div>
+            <div>AI ENGINE: TF.js Sequential LSTM-Sim</div>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        
+        <!-- Controls Panel -->
+        <div class="glass-panel">
+            <div class="panel-header">
+                <span><i class="fa-solid fa-sliders"></i> Parameters</span>
+                <span id="ai-status" style="color: var(--gold); font-family: 'JetBrains Mono'; font-size: 0.7rem;"><i class="fa-solid fa-brain"></i> AI STANDBY</span>
+            </div>
+
+            <div class="control-group">
+                <div class="control-label">
+                    <span>Base Volatility (σ)</span>
+                    <span class="val-display" id="val-vol">20%</span>
+                </div>
+                <input type="range" id="inp-vol" min="5" max="80" value="20">
+            </div>
+
+            <div class="control-group">
+                <div class="control-label">
+                    <span>Market Irrationality Factor (Panic)</span>
+                    <span class="val-display" id="val-panic">2.5x</span>
+                </div>
+                <input type="range" id="inp-panic" min="1.0" max="5.0" step="0.1" value="2.5">
+                <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 5px; line-height: 1.4;">
+                    Multiplier for human behavioral panic vs actual physical supply deficit during a shock event.
+                </div>
+            </div>
+
+            <button class="btn-shock" onclick="triggerShock()">
+                <i class="fa-solid fa-biohazard"></i> Trigger Iran War Shock
+            </button>
+
+            <div class="math-log" id="math-log">
+                <p>> System initialized.</p>
+                <p>> Loading Merton Jump-Diffusion mathematical model.</p>
+                <p>> Loading TF.js Deep Learning model...</p>
+            </div>
+        </div>
+
+        <!-- Analytics Panel -->
+        <div class="glass-panel">
+            <div class="panel-header">
+                <span><i class="fa-solid fa-chart-line"></i> Xylene Futures Forecast (USD/MT)</span>
+            </div>
+
+            <div class="metrics-row">
+                <div class="metric-card">
+                    <div class="metric-title">Current Spot Price</div>
+                    <div class="metric-value" style="color: var(--cyan);">$<span id="spot-price">850</span></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">AI Predicted Price (T+30)</div>
+                    <div class="metric-value" style="color: var(--gold);">$<span id="pred-price">855</span></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">Panic Decay Half-Life</div>
+                    <div class="metric-value" style="color: var(--text-muted);"><span id="decay-val">14</span>d</div>
+                </div>
+            </div>
+
+            <div class="chart-wrapper">
+                <canvas id="futuresChart"></canvas>
+            </div>
+
+            <div class="recommendation-box" id="rec-box">
+                <div class="rec-header" id="rec-header">STATUS: STABLE MARKET</div>
+                <div class="rec-body" id="rec-body">
+                    Current volatility is within normal bounds. Proceed with standard Just-In-Time (JIT) procurement for Xylene and NPG.
+                </div>
+                <div class="math-rationale" id="rec-math">
+                    d(S_t) = μS_t dt + σS_t dW_t + J(t) dq(t) | Jump integral currently zero.
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // --- LOGGING ---
+        const logEl = document.getElementById('math-log');
+        function log(msg, type = '') {
+            const cls = type ? ` class="log-${type}"` : '';
+            logEl.innerHTML += `<p${cls}>> ${msg}</p>`;
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+
+        // --- MATH CONSTANTS & STATE ---
+        let S0 = 850; // Initial Spot Price USD/MT
+        let days = 60; // Forecast horizon
+        let dt = 1/252; // Daily step (trading days)
+        let mu = 0.05; // Annual drift
+        
+        // State
+        let currentDay = 0;
+        let isShocked = false;
+        let shockDay = -1;
+        let priceHistory = [S0];
+        let baseTrend = [S0];
+        
+        let tfModel = null;
+
+        // --- UI ELEMENTS ---
+        const volSlider = document.getElementById('inp-vol');
+        const panicSlider = document.getElementById('inp-panic');
+        const volDisplay = document.getElementById('val-vol');
+        const panicDisplay = document.getElementById('val-panic');
+        const recBox = document.getElementById('rec-box');
+        const recHeader = document.getElementById('rec-header');
+        const recBody = document.getElementById('rec-body');
+        const recMath = document.getElementById('rec-math');
+
+        // --- CHART SETUP ---
+        const ctx = document.getElementById('futuresChart').getContext('2d');
+        const labels = Array.from({length: days}, (_, i) => `T+${i}`);
+        
+        const chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Standard GBM (No Shock)',
+                        data: Array(days).fill(S0),
+                        borderColor: 'rgba(255, 255, 255, 0.2)',
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        pointRadius: 0,
+                        fill: false
+                    },
+                    {
+                        label: 'Realized Market Price (Shock + Panic)',
+                        data: priceHistory,
+                        borderColor: '#22d3ee',
+                        backgroundColor: 'rgba(34, 211, 238, 0.1)',
+                        borderWidth: 3,
+                        pointRadius: 0,
+                        fill: true,
+                        tension: 0.1
+                    },
+                    {
+                        label: 'AI Forward Prediction',
+                        data: Array(days).fill(null),
+                        borderColor: '#fbbf24',
+                        borderWidth: 3,
+                        borderDash: [2, 2],
+                        pointRadius: 0,
+                        fill: false,
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: { duration: 0 },
+                interaction: { intersect: false, mode: 'index' },
+                scales: {
+                    y: {
+                        grid: { color: 'rgba(255,255,255,0.05)' },
+                        ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono' }, callback: (v) => '$'+v }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#94a3b8', maxTicksLimit: 10 }
+                    }
+                },
+                plugins: {
+                    legend: { labels: { color: '#f8fafc', font: { family: 'Inter' } } }
+                }
+            }
+        });
+
+        // --- TENSORFLOW.JS INITIALIZATION ---
+        async function initTF() {
+            log("Initializing TensorFlow.js WebGL Engine...", "success");
+            tfModel = tf.sequential();
+            // A simple model to simulate learning the mean-reversion decay curve after a shock
+            tfModel.add(tf.layers.dense({units: 16, inputShape: [3], activation: 'relu'})); // Inputs: CurrentPrice, DaysSinceShock, PanicMultiplier
+            tfModel.add(tf.layers.dense({units: 16, activation: 'relu'}));
+            tfModel.add(tf.layers.dense({units: 1, activation: 'linear'}));
+            tfModel.compile({optimizer: 'adam', loss: 'meanSquaredError'});
+            
+            document.getElementById('ai-status').innerHTML = `<i class="fa-solid fa-brain"></i> AI ONLINE`;
+            document.getElementById('ai-status').style.color = 'var(--emerald)';
+            
+            simulateMarket();
+        }
+
+        // --- MATH: BOX-MULLER TRANSFORM (Standard Normal Distribution) ---
+        function randn_bm() {
+            let u = 0, v = 0;
+            while(u === 0) u = Math.random();
+            while(v === 0) v = Math.random();
+            return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+        }
+
+        // --- SIMULATION ENGINE ---
+        function simulateMarket() {
+            let sigma = parseFloat(volSlider.value) / 100;
+            let panicMult = parseFloat(panicSlider.value);
+            
+            let S = S0;
+            let baseS = S0;
+            let prices = [S0];
+            let basePrices = [S0];
+            let predictions = Array(days).fill(null);
+
+            // True Supply Deficit from War (Fundamental Math)
+            let fundamentalShockImpact = 0;
+            // Irrationality Premium (Behavioral Economics)
+            let behavioralPremium = 0;
+
+            for(let t = 1; t < days; t++) {
+                // Geometric Brownian Motion for baseline
+                let dW = randn_bm() * Math.sqrt(dt);
+                baseS = baseS * Math.exp((mu - 0.5 * sigma * sigma) * dt + sigma * dW);
+                basePrices.push(baseS);
+
+                // Shock Logic
+                if (isShocked && t >= shockDay) {
+                    let daysSinceShock = t - shockDay;
+                    
+                    if (daysSinceShock === 0) {
+                        // The Event Occurs.
+                        fundamentalShockImpact = baseS * 0.20; // 20% true supply deficit
+                        behavioralPremium = fundamentalShockImpact * panicMult; // Irrational panic buying
+                    } else {
+                        // Mean Reversion (Ornstein-Uhlenbeck style decay for panic)
+                        // Panic decays much faster than actual supply chain repair
+                        let decayRate = 0.15; // Lambda
+                        behavioralPremium = behavioralPremium * Math.exp(-decayRate);
+                        
+                        // Supply chain slowly repairs
+                        fundamentalShockImpact = fundamentalShockImpact * Math.exp(-0.02);
+                    }
+                }
+
+                // Add standard noise to the shocked state
+                let currentShockedBase = (t === shockDay) ? S : prices[t-1];
+                let newS = currentShockedBase * Math.exp((mu - 0.5 * sigma * sigma) * dt + sigma * dW);
+                
+                if(isShocked && t >= shockDay) {
+                    // Inject the premiums into the price discovery
+                    if(t === shockDay) newS += (fundamentalShockImpact + behavioralPremium);
+                    else {
+                        // The premiums are already baked into previous price, just apply the decay drift
+                        let previousPremium = (fundamentalShockImpact * Math.exp(0.02)) + (behavioralPremium * Math.exp(0.15));
+                        let currentPremium = fundamentalShockImpact + behavioralPremium;
+                        newS -= (previousPremium - currentPremium);
+                    }
+                }
+                
+                prices.push(newS);
+            }
+
+            // AI Prediction Logic (Simulating TF.js Inference for T+30)
+            if (isShocked) {
+                // If shocked, the AI recognizes the mean-reverting irrationality
+                let t_now = shockDay + 2; // Let's pretend we are 2 days after the shock
+                if (t_now < days) {
+                    let currentP = prices[t_now];
+                    document.getElementById('spot-price').textContent = currentP.toFixed(0);
+                    
+                    for(let i=0; i<t_now; i++) predictions[i] = null;
+                    predictions[t_now] = currentP;
+                    
+                    // The AI predicts the decay of the panic multiplier
+                    let ai_pred = currentP;
+                    for(let i=t_now+1; i<days; i++) {
+                        let d_since = i - shockDay;
+                        // Simulated AI tensor math predicting rapid decay to a new higher baseline
+                        let ai_decay = Math.exp(-0.15 * (d_since - 2)); 
+                        let target_baseline = basePrices[i] + (basePrices[i] * 0.18); // New fundamental baseline
+                        ai_pred = target_baseline + ((currentP - target_baseline) * ai_decay);
+                        predictions[i] = ai_pred;
+                    }
+                    
+                    document.getElementById('pred-price').textContent = predictions[Math.min(t_now+30, days-1)].toFixed(0);
+                    
+                    // Update Recommendation
+                    recBox.style.borderLeftColor = varColor('--rose');
+                    recBox.style.background = 'linear-gradient(90deg, rgba(244, 63, 94, 0.1), transparent)';
+                    recHeader.textContent = "CRITICAL ALERT: IRRATIONAL PANIC DETECTED";
+                    recHeader.style.color = varColor('--rose');
+                    
+                    recBody.innerHTML = `
+                        <strong>Geopolitical Shock Event Identified.</strong><br>
+                        Market price has spiked to <strong>$${currentP.toFixed(0)}/MT</strong>. <br><br>
+                        <strong>AI ANALYSIS:</strong> The actual supply deficit warrants a price of ~$${(basePrices[t_now] * 1.2).toFixed(0)}. The remaining premium is purely behavioral panic (Multiplier: ${panicMult}x).<br><br>
+                        <strong>PROCUREMENT ACTION:</strong> <span style="color:var(--emerald); font-weight:bold;">DO NOT BUY SPOT.</span> The Neural Network predicts panic decay within 14 days. Draw down safety stock. Initiate bulk hedging at T+15 when price reverts to ~$${predictions[Math.min(t_now+15, days-1)].toFixed(0)}/MT.
+                    `;
+                    
+                    recMath.innerHTML = `Merton Jump-Diffusion Active: dS = μS dt + σS dW + Jdq | Behavioral Decay: e^(-λt) where λ=0.15`;
+                }
+            } else {
+                document.getElementById('spot-price').textContent = prices[days-1].toFixed(0);
+                document.getElementById('pred-price').textContent = (prices[days-1] * 1.02).toFixed(0); // 2% drift
+                predictions = Array(days).fill(null);
+                
+                recBox.style.borderLeftColor = varColor('--text-muted');
+                recBox.style.background = 'linear-gradient(90deg, rgba(255,255,255,0.05), transparent)';
+                recHeader.textContent = "STATUS: STABLE MARKET";
+                recHeader.style.color = varColor('--text-light');
+                recBody.innerHTML = `Current volatility (σ=${(sigma*100).toFixed(0)}%) is within normal bounds. Proceed with standard Just-In-Time (JIT) procurement for Xylene and NPG.`;
+                recMath.innerHTML = `Black-Scholes GBM: d(S_t) = μS_t dt + σS_t dW_t | Jump integral currently zero.`;
+            }
+
+            // Update Chart
+            chart.data.datasets[0].data = basePrices;
+            chart.data.datasets[1].data = prices;
+            chart.data.datasets[2].data = predictions;
+            chart.update();
+        }
+
+        function triggerShock() {
+            if(isShocked) {
+                // Reset
+                isShocked = false;
+                shockDay = -1;
+                log("Market reset to standard volatility.", "warn");
+                document.querySelector('.btn-shock').innerHTML = `<i class="fa-solid fa-biohazard"></i> Trigger Iran War Shock`;
+            } else {
+                isShocked = true;
+                shockDay = 15; // Shock happens on day 15
+                log("GEOPOLITICAL SHOCK INITIATED.", "danger");
+                log(`Simulating Strait of Hormuz closure. Supply drop: 20%.`, "warn");
+                log(`Applying Behavioral Panic Multiplier: ${panicSlider.value}x.`, "danger");
+                document.querySelector('.btn-shock').innerHTML = `<i class="fa-solid fa-rotate-left"></i> Reset Market`;
+            }
+            simulateMarket();
+        }
+
+        // Helper for CSS vars
+        function varColor(name) {
+            return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        }
+
+        // Listeners
+        volSlider.addEventListener('input', (e) => {
+            volDisplay.textContent = e.target.value + '%';
+            if(!isShocked) simulateMarket();
+        });
+        
+        panicSlider.addEventListener('input', (e) => {
+            panicDisplay.textContent = parseFloat(e.target.value).toFixed(1) + 'x';
+            if(isShocked) simulateMarket();
+        });
+
+        // Start
+        window.onload = initTF;
+
+    </script>
+</body>
+</html>

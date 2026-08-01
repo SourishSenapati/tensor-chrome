@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpectraChromatix | Master Engineering Portal</title>
+    <meta name="description" content="Industrial-grade paint formulation engineering: thermodynamics, mass balances, and chemical synthesis. By Sourish Senapati.">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="manifest" href="manifest.json">
+    <style>
+        /* Premium Background Simulation */
+        body { margin: 0; overflow-x: hidden; background: #050505; color: #ffffff; }
+        #bg-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -2; opacity: 0.8; }
+        
+        /* Grid & Glass Overrides */
+        .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+        .calc-result-row { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .calc-result-label { font-size: 13px; color: var(--text-secondary); }
+        .calc-result-value { font-size: 15px; font-weight: 600; font-family: ui-monospace, monospace; color: #fff; }
+        .calc-alert { margin-top: 12px; padding: 10px 14px; border-radius: 6px; font-size: 13px; border: 1px solid; }
+        .calc-alert.ok   { background: rgba(100,200,100,0.08); border-color: rgba(100,200,100,0.25); color: #86efac; }
+        .calc-alert.warn { background: rgba(255,200,50,0.08);  border-color: rgba(255,200,50,0.3);  color: #fde047; }
+        .calc-alert.bad  { background: rgba(255,80,80,0.1);    border-color: rgba(255,80,80,0.3);   color: #fca5a5; }
+
+        /* Pillar Tile Hover Effects */
+        .pillar-tile { transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease; border: 1px solid rgba(255,255,255,0.05); padding: 24px; border-radius: var(--radius-md); background: rgba(15,15,15,0.4); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .pillar-tile:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 20px rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.2); }
+        .pillar-tile h3 { background: linear-gradient(135deg, #fff 0%, #aaa 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        .hero-title { font-size: 4rem; font-weight: 800; letter-spacing: -1.5px; margin-bottom: 8px; background: linear-gradient(135deg, #ffffff 0%, #737373 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5)); }
+        
+        /* Subtle glowing orb */
+        .ambient-glow { position: absolute; width: 60vw; height: 60vw; border-radius: 50%; background: radial-gradient(circle, rgba(40,100,255,0.05) 0%, transparent 70%); top: -30vw; left: 20vw; z-index: -1; pointer-events: none; }
+    </style>
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <div class="ambient-glow"></div>
+
+    <div class="container">
+        <!-- Executive Pitch Deck & ML Model Suite Navigation Banner -->
+        <div style="background: linear-gradient(135deg, rgba(37,99,235,0.15), rgba(6,182,212,0.15)); border: 1px solid rgba(6,182,212,0.3); border-radius: 12px; padding: 16px 24px; margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; backdrop-filter: blur(10px);">
+            <div>
+                <span style="background: #06b6d4; color: #000; font-weight: 800; font-size: 11px; padding: 3px 8px; border-radius: 12px; text-transform: uppercase; font-family: monospace;">ENTERPRISE V2.0</span>
+                <span style="font-weight: 700; margin-left: 8px; font-size: 15px;">Monolith Dynamics — 9 Products, 5 Trained Models, 100% Tests Passed</span>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <a href="04_PITCH_DECKS/index.html" target="_blank" style="background: linear-gradient(135deg, #2563eb, #8b5cf6); color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(37,99,235,0.3);">
+                    📊 Executive Pitch Decks ($4.2M ROI)
+                </a>
+                <a href="04_PITCH_DECKS/deck_master_summary.md" target="_blank" style="background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.2); text-decoration: none; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 500;">
+                    📄 Pitch Deck ROI Docs
+                </a>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <header style="text-align: center; margin-bottom: var(--space-16); padding-top: 40px;">
+            <h1 class="hero-title">The Physics of Paint.</h1>
+            <p style="font-size: 1.25rem; max-width: 600px; margin: 0 auto;">
+                Master the exact thermodynamics, mass balances, and chemical synthesis behind industrial coating formulations.
+            </p>
+            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 12px;">
+                Developed by Mr. Sourish Senapati &mdash; Summer Intern, Berger Paints Ltd.
+            </p>
+        </header>
+
+        <!-- Live Formulation Calculator -->
+        <div class="apple-glass" style="margin-bottom: var(--space-12);">
+            <h2>Live Formulation Calculator</h2>
+            <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: var(--space-6);">
+                Every output is computed from first principles on each keystroke. Based on Asbeck &amp; Van Loo (1952) critical PVC equation, ASTM D2805 hiding power model, and ISO 3251 (solids content).
+            </p>
+
+            <div class="calc-grid" style="margin-bottom: var(--space-6);">
+                <div>
+                    <label style="display:block;font-size:12px;opacity:0.7;margin-bottom:6px;">TiO&sub2; mass (kg)</label>
+                    <input type="number" id="c-tio2" value="200" min="0">
+                </div>
+                <div>
+                    <label style="display:block;font-size:12px;opacity:0.7;margin-bottom:6px;">CaCO&sub3; mass (kg)</label>
+                    <input type="number" id="c-caco3" value="150" min="0">
+                </div>
+                <div>
+                    <label style="display:block;font-size:12px;opacity:0.7;margin-bottom:6px;">Resin (solids) mass (kg)</label>
+                    <input type="number" id="c-resin" value="300" min="0">
+                </div>
+                <div>
+                    <label style="display:block;font-size:12px;opacity:0.7;margin-bottom:6px;">Solvent mass (kg)</label>
+                    <input type="number" id="c-solv" value="250" min="0">
+                </div>
+                <div>
+                    <label style="display:block;font-size:12px;opacity:0.7;margin-bottom:6px;">Water / Other (kg)</label>
+                    <input type="number" id="c-water" value="50" min="0">
+                </div>
+                <div>
+                    <label style="display:block;font-size:12px;opacity:0.7;margin-bottom:6px;">Solvent VOC (%)</label>
+                    <input type="number" id="c-voc-pct" value="100" min="0" max="100">
+                </div>
+                <div>
+                    <label style="display:block;font-size:12px;opacity:0.7;margin-bottom:6px;">TiO&sub2; OA (%)</label>
+                    <input type="number" id="c-oa" value="22" min="10" max="40" step="0.5">
+                    <p style="font-size:10px;color:var(--text-secondary);margin-top:2px;">Oil absorption. R-902: 18&ndash;22. Anatase: 18&ndash;24.</p>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <div class="calc-result-row"><span class="calc-result-label">Total Batch Mass</span><span class="calc-result-value" id="r-total">—</span></div>
+                    <div class="calc-result-row"><span class="calc-result-label">Batch Density</span><span class="calc-result-value" id="r-density">—</span></div>
+                    <div class="calc-result-row"><span class="calc-result-label">Volume Solids (VS)</span><span class="calc-result-value" id="r-vs">—</span></div>
+                    <div class="calc-result-row"><span class="calc-result-label">Pigment Vol. Conc. (PVC)</span><span class="calc-result-value" id="r-pvc">—</span></div>
+                    <div class="calc-result-row"><span class="calc-result-label">Critical PVC (CPVC)</span><span class="calc-result-value" id="r-cpvc">—</span></div>
+                    <div class="calc-result-row"><span class="calc-result-label">PVC / CPVC Ratio (&lambda;)</span><span class="calc-result-value" id="r-lambda">—</span></div>
+                    <div class="calc-result-row"><span class="calc-result-label">P:B Ratio (Mass)</span><span class="calc-result-value" id="r-pb">—</span></div>
+                    <div class="calc-result-row"><span class="calc-result-label">VOC Content</span><span class="calc-result-value" id="r-voc">—</span></div>
+                    <div class="calc-result-row"><span class="calc-result-label">Hiding Power Index</span><span class="calc-result-value" id="r-hide">—</span></div>
+                    
+                    <!-- Volume Solids Visual Bar -->
+                    <div style="margin-top: 16px;">
+                        <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-secondary); margin-bottom: 4px;">
+                            <span>Solids</span>
+                            <span>Volatiles</span>
+                        </div>
+                        <div style="width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; display: flex;">
+                            <div id="bar-solids" style="height: 100%; background: #2997ff; width: 0%; transition: width 0.3s ease;"></div>
+                            <div id="bar-volatiles" style="height: 100%; background: transparent; width: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <div id="r-alert" class="calc-alert ok" style="display:none;"></div>
+                </div>
+                <div style="font-size: 13px; color: var(--text-secondary); padding: 12px 0; line-height: 1.8;">
+                    <details style="margin-bottom: 8px; cursor: pointer;">
+                        <summary style="color:#fff; font-weight: 600;">Understanding PVC & CPVC</summary>
+                        <div style="margin-top: 8px; padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.1);">
+                            <p><strong>PVC</strong> = V_pigments / V_total_solids</p>
+                            <p><strong>CPVC</strong> = 1 / (1 + OA &times; &rho;<sub>TiO2</sub> / 93.5)<br><span style="font-size:11px;">Asbeck 1952 — binder just fills void spaces at CPVC</span></p>
+                        </div>
+                    </details>
+                    
+                    <details style="margin-bottom: 8px; cursor: pointer;">
+                        <summary style="color:#fff; font-weight: 600;">The &lambda; Ratio (PVC/CPVC)</summary>
+                        <div style="margin-top: 8px; padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.1);">
+                            <p><strong>&lambda; &lt; 1</strong>: Binder-rich film (gloss paint, excellent barrier properties)<br>
+                               <strong style="color:#fff;">&lambda; = 1</strong>: Critical formulation (flat/matte, sharp changes in properties)<br>
+                               <strong style="color:#fff;">&lambda; &gt; 1</strong>: Dry, porous film (primers, high CPVC required)</p>
+                        </div>
+                    </details>
+                    
+                    <details style="margin-bottom: 8px; cursor: pointer;">
+                        <summary style="color:#fff; font-weight: 600;">Volatile Organic Compounds (VOC)</summary>
+                        <div style="margin-top: 8px; padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.1);">
+                            <p>Measures the mass of volatile solvents per liter of coating. Crucial for environmental regulatory compliance (e.g. EPA, REACH).</p>
+                        </div>
+                    </details>
+
+                    <p style="margin-top: 16px;"><strong style="color:#fff;">Densities used:</strong> TiO&sub2; = 4200 kg/m&sup3;, CaCO&sub3; = 2700 kg/m&sup3;, Resin = 1150 kg/m&sup3;, Solvent = 860 kg/m&sup3;</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Educational Core: Paint Chemistry -->
+        <div class="apple-glass" style="margin-bottom: var(--space-12); background: rgba(20,20,20,0.4); border: 1px solid rgba(255,255,255,0.05); box-shadow: inset 0 0 40px rgba(0,0,0,0.5);">
+            <h2 style="font-size: 2rem; margin-bottom: 8px;">The Four Pillars of Formulation</h2>
+            <p style="font-size: 1.1rem; color: #aaa;">Industrial paints are not mixed; they are synthesized. Understanding the four core components is the foundation of the SpectraChromatix diagnostic suite.</p>
+            
+            <div class="grid-2" style="margin-top: var(--space-8);">
+                <div class="pillar-tile">
+                    <h3 style="font-size: 1.3rem;">1. Resins (The Binder)</h3>
+                    <p style="font-size: 0.95rem; color: #999; margin: 12px 0;">The polymer backbone of the paint. Formed via high-temperature polycondensation (e.g., Alkyds, Epoxies, Polyurethanes). Provides adhesion, chemical resistance, and film integrity.</p>
+                    <a href="projects/resin_yield_diagnostics/index.html" class="btn btn-glass" style="height: 36px; margin-top: var(--space-4);">Launch Resin Diagnostics &rarr;</a>
+                </div>
+                
+                <div class="pillar-tile">
+                    <h3 style="font-size: 1.3rem;">2. Pigments (The Optical Layer)</h3>
+                    <p style="font-size: 0.95rem; color: #999; margin: 12px 0;">Insoluble particulate solids dispersed into the resin. Primary pigments (TiO&sub2;) provide opacity, while extender pigments (CaCO&sub3;) optimize volume solids and cost.</p>
+                    <a href="projects/pigment_dispersion/index.html" class="btn btn-glass" style="height: 36px; margin-top: var(--space-4);">Launch Pigment Simulator &rarr;</a>
+                </div>
+                
+                <div class="pillar-tile">
+                    <h3 style="font-size: 1.3rem;">3. Solvents (The Volatile Vehicle)</h3>
+                    <p style="font-size: 0.95rem; color: #999; margin: 12px 0;">Liquids used to dissolve the resin and reduce viscosity for application (e.g., Xylene, Mineral Spirits, Water). They evaporate completely during the curing phase.</p>
+                    <a href="projects/viscosity_blending/index.html" class="btn btn-glass" style="height: 36px; margin-top: var(--space-4);">Launch Viscosity Engine &rarr;</a>
+                </div>
+                
+                <div class="pillar-tile">
+                    <h3 style="font-size: 1.3rem;">4. Additives (The Micro-Modifiers)</h3>
+                    <p style="font-size: 0.95rem; color: #999; margin: 12px 0;">Used in fractions of a percent to drastically alter physical properties. Includes anti-settling agents, defoamers, UV stabilizers, and metallic driers.</p>
+                    <a href="projects/additive_sandbox/index.html" class="btn btn-glass" style="height: 36px; margin-top: var(--space-4);">Launch Additive Sandbox &rarr;</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reactor Engineering -->
+        <div class="grid-2">
+            <div class="apple-glass">
+                <h2>Reactor Thermodynamics</h2>
+                <p>Synthesizing resins requires controlling highly exothermic and endothermic reactions within a stainless steel reactor. The PID control loop manages cooling and heating valves dynamically. All parameters (mass, Cp, jacket UA) are variable.</p>
+                <a href="projects/reactor_pid_simulation/index.html" class="btn btn-glass" style="margin-top: var(--space-4);">Launch PID Telemetry Simulation</a>
+            </div>
+
+            <div class="apple-glass">
+                <h2>Heating Media Physics</h2>
+                <p>Reactors require temperatures up to 250&deg;C. Saturated steam requires 40 bar at these temperatures. This tool compares steam vs. Dowtherm A thermic fluid using NIST Antoine constants and ASME VIII Div 1 UG-27 wall thickness equations.</p>
+                <a href="projects/thermic_fluid_vs_steam/index.html" class="btn btn-glass" style="margin-top: var(--space-4);">Launch Heating Media Analysis</a>
+            </div>
+        </div>
+
+        <!-- The Paint Manufacturing Encyclopedia -->
+        <div class="apple-glass" style="margin-top: var(--space-12); margin-bottom: var(--space-12);">
+            <h2>The Manufacturing Encyclopedia</h2>
+            <p>Access the definitive knowledge base for all aspects of industrial coatings production, scaling, and quality control.</p>
+            
+            <div class="grid-2" style="margin-top: var(--space-8);">
+                <div>
+                    <h3 style="font-size: 1.1rem; color: #fff;">1. Raw Materials Database</h3>
+                    <p style="font-size: 0.95rem;">An exhaustive database of chemical properties, specific gravities, refractive indices, and safety data for resins, pigments, solvents, and additives.</p>
+                    <a href="projects/raw_materials_db/index.html" class="btn btn-glass" style="height: 36px; margin-top: var(--space-4);">Explore Raw Materials &rarr;</a>
+                </div>
+                
+                <div>
+                    <h3 style="font-size: 1.1rem; color: #fff;">2. Quality Control & Testing</h3>
+                    <p style="font-size: 0.95rem;">Simulate ASTM and ISO standard tests including Hegman Grind (dispersion), Krebs Stormer (viscosity), Gloss (60&deg;/20&deg;), and accelerated weathering.</p>
+                    <a href="projects/quality_control/index.html" class="btn btn-glass" style="height: 36px; margin-top: var(--space-4);">Launch QC Laboratory &rarr;</a>
+                </div>
+            </div>
+
+            <div style="margin-top: var(--space-8);">
+                <details style="margin-bottom: 8px; cursor: pointer; padding: 12px; background: rgba(255,255,255,0.05); border-radius: var(--radius-sm); border: 1px solid var(--glass-border);">
+                    <summary style="color:#fff; font-weight: 600; outline: none; font-size: 1.1rem;">Phase 1: Pre-Mixing & Wetting (Thermodynamics of Interfaces)</summary>
+                    <div style="margin-top: 12px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+                        <p style="margin-bottom: 8px;">The formulation begins in high-speed dispersers (HSD) with cowles-blade impellers running at up to 3000 RPM. Resins and solvents form the continuous liquid vehicle, into which dry pigments (TiO2, CaCO3) are slowly drawn by the vortex.</p>
+                        <p style="margin-bottom: 8px;"><strong>The Wetting Challenge:</strong> Dry pigment agglomerates contain up to 70% entrapped air by volume. The Young-Laplace equation dictates that to displace this air, the surface tension of the liquid vehicle (&gamma;<sub>LV</sub>) must be lower than the surface energy of the solid pigment (&gamma;<sub>SV</sub>). If the liquid fails to penetrate the microscopic capillaries of the pigment clumps, the mixture simply turns into a thick, unwettable dough.</p>
+                        <p><strong>The Solution:</strong> Polymeric wetting agents (surfactants) are added. These amphiphilic molecules instantly migrate to the liquid-air interface, drastically reducing &gamma;<sub>LV</sub>, enabling the resin to soak into the microscopic pores of the agglomerates and strip away the entrapped air. This drops the bulk viscosity, allowing for further pigment loading.</p>
+                    </div>
+                </details>
+
+                <details style="margin-bottom: 8px; cursor: pointer; padding: 12px; background: rgba(255,255,255,0.05); border-radius: var(--radius-sm); border: 1px solid var(--glass-border);">
+                    <summary style="color:#fff; font-weight: 600; outline: none; font-size: 1.1rem;">Phase 2: Milling & Dispersion (Kinetics & Comminution)</summary>
+                    <div style="margin-top: 12px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+                        <p style="margin-bottom: 8px;">The pre-mix (mill base) is pumped into horizontal or vertical bead mills (e.g., Dyno-Mill, basket mills) filled to 80% volume with high-density Yttrium-stabilized Zirconia beads (0.8 &ndash; 1.5 mm diameter). The internal rotor spins at 15 m/s tip speed, turning the beads into a violent, chaotic fluid bed.</p>
+                        <p style="margin-bottom: 8px;"><strong>Fracture Mechanics:</strong> High shear stress and localized impact forces physically smash the wetted pigment agglomerates. The goal is to reach primary particle size (approx. 0.25 &mu;m for TiO2) to maximize Mie scattering and hiding power.</p>
+                        <p style="margin-bottom: 8px;"><strong>Electro-Steric Stabilization:</strong> As particles fracture, entirely new, highly reactive surfaces are exposed. Without intervention, these particles would immediately re-agglomerate (flocculate) due to London-van der Waals attractive forces. Dispersants (hyperdispersants with high molecular weight) act instantly. Their anchoring groups (amines, carboxylic acids) bind tightly to the new pigment surface, while their soluble polymeric tails stretch out into the resin. This creates an impassable physical bumper (steric hindrance) and an electrical double-layer (electrostatic repulsion), permanently stabilizing the dispersion.</p>
+                        <p><strong>Quality Control:</strong> The grind is periodically pulled and measured on a Hegman Gauge. A Hegman score of 7.5+ indicates that no particles larger than 5 &mu;m exist in the batch.</p>
+                    </div>
+                </details>
+                
+                <details style="margin-bottom: 8px; cursor: pointer; padding: 12px; background: rgba(255,255,255,0.05); border-radius: var(--radius-sm); border: 1px solid var(--glass-border);">
+                    <summary style="color:#fff; font-weight: 600; outline: none; font-size: 1.1rem;">Phase 3: Let-down & Stabilization (Rheology Engineering)</summary>
+                    <div style="margin-top: 12px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+                        <p style="margin-bottom: 8px;">The highly concentrated, perfectly dispersed "mill base" is carefully transferred to a massive let-down tank equipped with low-shear paddle or sweep agitators.</p>
+                        <p style="margin-bottom: 8px;"><strong>Thermal Shock Prevention:</strong> If the hot mill base (often reaching 60&deg;C from mechanical friction) is dumped rapidly into cold let-down resin, the abrupt change in solubility parameters and temperature can cause the dispersant polymers to instantly coil up and detach from the pigment, ruining hours of milling (a phenomenon called "pigment shock"). Let-down must be gradual.</p>
+                        <p style="margin-bottom: 8px;"><strong>Rheology Construction:</strong> The remaining bulk resin and volatile solvents are added, followed by the architectural additives. Rheology modifiers (Organoclays for solvent-borne, HEUR/HASE for water-borne) are dialed in to build the precise non-Newtonian viscosity profile.</p>
+                        <p><strong>Final Tuning:</strong> Defoamers are added to destroy air entrapped during let-down, and metallic driers (Cobalt, Zirconium) are introduced to catalyze the eventual film curing. The batch is tested for Krebs viscosity (KU), specific gravity, and pH (if waterborne) before filtration and automated packaging.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- Legal -->
+        <footer style="margin-top: var(--space-16); text-align: center;">
+            <div class="apple-glass" style="display: inline-block; padding: var(--space-4) var(--space-8); border-radius: 100px;">
+                <a href="LICENSE_COMMERCIAL.txt" style="margin-right: var(--space-4); font-size: 13px;">Commercial EULA</a>
+                <a href="LICENSE_ACADEMIC.txt" style="font-size: 13px;">Academic License</a>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        // --- Live Formulation Calculator ---
+        // Densities (kg/m3)
+        const RHO = { tio2: 4200, caco3: 2700, resin: 1150, solv: 860 };
+
+        function calcFormulation() {
+            const m_tio2  = parseFloat(document.getElementById('c-tio2').value)  || 0;
+            const m_caco3 = parseFloat(document.getElementById('c-caco3').value) || 0;
+            const m_resin = parseFloat(document.getElementById('c-resin').value) || 0;
+            const m_solv  = parseFloat(document.getElementById('c-solv').value)  || 0;
+            const m_water = parseFloat(document.getElementById('c-water').value) || 0;
+            const OA      = parseFloat(document.getElementById('c-oa').value)    || 22;
+            const voc_pct = parseFloat(document.getElementById('c-voc-pct').value) || 100;
+
+            const total = m_tio2 + m_caco3 + m_resin + m_solv + m_water;
+
+            // Volumes (m3)
+            const V_tio2  = m_tio2  / RHO.tio2;
+            const V_caco3 = m_caco3 / RHO.caco3;
+            const V_resin = m_resin / RHO.resin;
+            const V_solv  = m_solv  / RHO.solv;
+
+            const V_pigments = V_tio2 + V_caco3;
+            const V_solids   = V_pigments + V_resin;
+            const V_total    = V_solids + V_solv + (m_water / 1000); // water ~1000 kg/m3
+
+            // Volume Solids (%)
+            const VS = V_total > 0 ? (V_solids / V_total) * 100 : 0;
+
+            // PVC — Pigment Volume Concentration (%)
+            const PVC = V_solids > 0 ? (V_pigments / V_solids) * 100 : 0;
+
+            // CPVC — Asbeck & Van Loo (1952)
+            // CPVC = 1 / (1 + (rho_p * OA) / 93500)
+            // where rho_p is TiO2 density in kg/m3, OA in g/100g
+            // Simplified: CPVC ≈ 93.5 / (93.5 + rho_TiO2/1000 * OA)  [%]
+            const CPVC = 100 / (1 + (RHO.tio2 / 1000 * OA) / 93.5);
+
+            const lambda = CPVC > 0 ? PVC / CPVC : 0;
+
+            // Hiding power: TiO2 scattering power (Kubelka-Munk simplified)
+            // At optimal particle size ~0.2 µm, S ≈ 15 m²/g (pure scattering coefficient)
+            // HPI = S * m_tio2 / V_total_film_m3 — relative index, dimensionless (normalized to 100)
+            const S_TiO2 = 15; // m²/g (approximate for optimally milled R-902 grade)
+            const HPI = V_total > 0 ? Math.min(100, (S_TiO2 * (m_tio2 * 1000) / (V_total * 1e6)) * 0.05) : 0;
+
+            // Density (kg/L)
+            const density = V_total > 0 ? (total / (V_total * 1000)) : 0;
+            
+            // P:B Ratio (Mass)
+            const pb = m_resin > 0 ? (m_tio2 + m_caco3) / m_resin : 0;
+
+            // VOC (g/L)
+            const V_total_L = V_total * 1000;
+            const VOC_gL = V_total_L > 0 ? ((m_solv * (voc_pct / 100)) * 1000) / V_total_L : 0;
+
+            // Update DOM
+            document.getElementById('r-total').textContent  = `${total.toFixed(1)} kg`;
+            document.getElementById('r-density').textContent = `${density.toFixed(2)} kg/L`;
+            document.getElementById('r-vs').textContent     = `${VS.toFixed(1)} %`;
+            document.getElementById('r-pvc').textContent    = `${PVC.toFixed(1)} %`;
+            document.getElementById('r-cpvc').textContent   = `${CPVC.toFixed(1)} %`;
+            document.getElementById('r-lambda').textContent = lambda.toFixed(3);
+            document.getElementById('r-pb').textContent      = `${pb.toFixed(2)} : 1`;
+            document.getElementById('r-voc').textContent     = `${VOC_gL.toFixed(0)} g/L`;
+            document.getElementById('r-hide').textContent   = `${HPI.toFixed(1)} / 100`;
+
+            // Update Progress Bar
+            document.getElementById('bar-solids').style.width = `${VS}%`;
+
+            const alert = document.getElementById('r-alert');
+            alert.style.display = 'block';
+            if (lambda < 0.85) {
+                alert.className = 'calc-alert ok';
+                alert.textContent = `Binder-rich gloss formulation (λ = ${lambda.toFixed(2)}). Excellent film formation. High durability.`;
+            } else if (lambda <= 1.1) {
+                alert.className = 'calc-alert warn';
+                alert.textContent = `Near-critical formulation (λ = ${lambda.toFixed(2)}). Suitable for matte/eggshell finish. Monitor for porosity.`;
+            } else {
+                alert.className = 'calc-alert bad';
+                alert.textContent = `Above CPVC (λ = ${lambda.toFixed(2)}). Film is porous — use for primers only. Expect reduced washability and corrosion resistance.`;
+            }
+        }
+
+        // Attach live recalculation to all inputs
+        document.addEventListener('DOMContentLoaded', () => {
+            calcFormulation();
+            ['c-tio2','c-caco3','c-resin','c-solv','c-water','c-voc-pct','c-oa'].forEach(id => {
+                document.getElementById(id).addEventListener('input', calcFormulation);
+            });
+        });
+        
+        // --- Beautiful Canvas Background ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        const NUM_PARTICLES = 120;
+        const CONNECTION_DIST = 150;
+        
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+        
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.radius = Math.random() * 2 + 0.5;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+                ctx.fill();
+            }
+        }
+        
+        for (let i = 0; i < NUM_PARTICLES; i++) particles.push(new Particle());
+        
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            
+            // Draw connections
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (dist < CONNECTION_DIST) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        const alpha = 1 - (dist / CONNECTION_DIST);
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${alpha * 0.15})`;
+                        ctx.stroke();
+                    }
+                }
+            }
+            
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').then(reg => {
+                    console.log('Sovereign Edge Node Registered:', reg.scope);
+                }).catch(err => {
+                    console.error('Edge Node Registration Failed:', err);
+                });
+            });
+        }
+    </script>
+</body>
+</html>

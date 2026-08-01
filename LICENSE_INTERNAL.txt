@@ -1,0 +1,23 @@
+SPECTRACHROMATIX PLATFORM — INTERNAL / PERSONAL USE LICENSE
+Copyright (c) 2026 Sourish Senapati. All Rights Reserved.
+
+1. SOLE AUTHORIZED USER:
+This license tier applies EXCLUSIVELY to Sourish Senapati ("Author"). 
+The SpectraChromatix Platform ("Software") was independently conceived, designed, and built by the Author as a personal intellectual property prototype. It is not a work-for-hire, and no employer, client, or external organization holds any claim over it.
+
+2. PERMITTED ACTIVITIES (AUTHOR ONLY):
+Under this license, the Author may freely:
+- Use, run, modify, compile, and develop the Software for personal research, continuous learning, and portfolio enhancement.
+- Demonstrate the Software's capabilities, codebase, and outputs to prospective employers, investors, or clients. Such demonstrations are strictly for evaluation purposes and do not transfer any rights.
+
+3. STRICT PROHIBITIONS FOR ANY THIRD PARTY:
+If you are reading this file and you are NOT Sourish Senapati, you are strictly bound by the following prohibitions:
+- NO EXECUTION: You may not compile, run, or deploy any part of this Software on any local, remote, or cloud environment.
+- NO DUPLICATION: You may not clone, fork, copy, or otherwise duplicate the source code or associated assets.
+- NO DERIVATIVE WORKS: You may not use any algorithm, neural network model, mathematical formula, SCADA integration logic, or UI architecture from this Software to build your own systems.
+- NO EDUCATIONAL OR TRAINING USE: You may not use this codebase, its structure, or its methodologies to teach, train, or instruct employees, interns, contractors, or students. Any use of this Software as an educational reference or case study requires a paid Commercial License.
+- NO CLAIM OF OWNERSHIP: You may not claim, suggest, or imply that this Software was developed by or for your organization.
+
+This license does NOT grant any rights, implied or explicit, to any external party. All external usage, including training and evaluation beyond a visual demonstration, requires the execution of LICENSE_COMMERCIAL.txt or LICENSE_OEM.txt.
+
+Contact: https://github.com/SourishSenapati

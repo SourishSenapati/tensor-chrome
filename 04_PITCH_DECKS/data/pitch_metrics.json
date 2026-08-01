@@ -1,0 +1,55 @@
+{
+  "company": "Monolith Dynamics — Industrial Chemical AI & Plant Automation Engine",
+  "facility": "Berger Paints India Limited — Rishra Facility R&D & Engineering Stack",
+  "version": "2.0.0-ENTERPRISE",
+  "decks": [
+    {
+      "id": "deck_enterprise_suite",
+      "title": "Monolith Enterprise Industrial Suite — Commercial Master Pitch",
+      "subtitle": "Transforming Heavy Paint & Coatings Manufacturing through Zero-Downtime SCADA, MES, & AI Physics Twins",
+      "metrics": {
+        "tam_india_paint_market_usd": "14.8 Billion",
+        "sam_enterprise_software_usd": "1.2 Billion",
+        "som_target_arr_usd": "42.5 Million",
+        "rishra_plant_capacity_mt_yr": 120000,
+        "annual_cost_savings_usd": 4200000,
+        "payback_period_months": 14.2,
+        "five_year_financials": [
+          { "year": "Year 1", "arr_usd_m": 1.5, "gross_margin_pct": 74, "customers": 4 },
+          { "year": "Year 2", "arr_usd_m": 4.8, "gross_margin_pct": 78, "customers": 12 },
+          { "year": "Year 3", "arr_usd_m": 11.2, "gross_margin_pct": 81, "customers": 28 },
+          { "year": "Year 4", "arr_usd_m": 19.5, "gross_margin_pct": 83, "customers": 45 },
+          { "year": "Year 5", "arr_usd_m": 28.5, "gross_margin_pct": 85, "customers": 68 }
+        ]
+      }
+    },
+    {
+      "id": "deck_neuralloom_color",
+      "title": "NeuralLoom AI Color Engine — Spectrophotometric Neural Matcher",
+      "subtitle": "Kubelka-Munk Absorption-Scattering Neural Network for Sub-0.3 ΔE First-Time-Right Match",
+      "metrics": {
+        "traditional_color_correction_cycles": 3.4,
+        "neuralloom_color_correction_cycles": 1.05,
+        "first_time_right_match_rate_pct": 96.5,
+        "annual_tinting_paste_savings_usd": 1840000,
+        "pigment_waste_reduction_pct": 18.4,
+        "spectrophotometer_spectral_wavelengths": 31,
+        "color_accuracy_delta_e_2000": 0.248
+      }
+    },
+    {
+      "id": "deck_aerotwin_thermal",
+      "title": "AeroTwin Spatial Digital Twin & Reactor Thermal Audit Engine",
+      "subtitle": "Optimizing Alkyd Polycondensation & Dowtherm A Thermal Loops via Physics-Grounded PID",
+      "metrics": {
+        "thermopac_dowtherm_energy_savings_usd_yr": 310000,
+        "alkyd_reactor_cycle_reduction_pct": 21.5,
+        "batch_cook_time_hours_before": 18.5,
+        "batch_cook_time_hours_after": 14.5,
+        "unplanned_reactor_trips": 0,
+        "scada_anomaly_detection_latency_ms": 1.4,
+        "spc_process_capability_cpk": 1.46
+      }
+    }
+  ]
+}

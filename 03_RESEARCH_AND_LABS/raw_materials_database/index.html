@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raw Materials Database | SpectraChromatix</title>
+    <link rel="stylesheet" href="../../css/global.css">
+    <style>
+        .db-grid { display: grid; grid-template-columns: 300px 1fr; gap: 24px; }
+        @media (max-width: 900px) { .db-grid { grid-template-columns: 1fr; } }
+        
+        .filter-group { margin-bottom: 16px; }
+        .filter-group label { display: block; font-size: 13px; color: var(--text-secondary); margin-bottom: 6px; }
+        
+        select, input[type="text"] {
+            width: 100%; height: 40px; padding: 0 12px;
+            background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm); color: #fff; font-size: 14px; margin-bottom: 8px;
+        }
+        
+        .material-table-container { overflow-x: auto; margin-top: 16px; border: 1px solid var(--glass-border); border-radius: var(--radius-md); }
+        .material-table { width: 100%; min-width: 800px; border-collapse: collapse; }
+        .material-table th, .material-table td { padding: 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .material-table th { background: rgba(0,0,0,0.4); color: var(--text-secondary); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; position: sticky; top: 0; }
+        .material-table tr:hover { background: rgba(255,255,255,0.03); }
+        .material-table td { font-size: 14px; }
+        
+        .type-badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+        .bg-resin { background: rgba(50, 100, 255, 0.2); color: #93c5fd; }
+        .bg-pigment { background: rgba(255, 100, 50, 0.2); color: #fdba74; }
+        .bg-solvent { background: rgba(50, 200, 150, 0.2); color: #86efac; }
+        .bg-additive { background: rgba(200, 50, 200, 0.2); color: #f9a8d4; }
+        
+        #hsp-canvas { width: 100%; height: 350px; background: rgba(0,0,0,0.5); border-radius: var(--radius-md); margin-top: 24px; cursor: crosshair; }
+        .hsp-info { margin-top: 12px; font-size: 13px; color: var(--text-secondary); text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container" style="max-width: 1400px;">
+        <header style="text-align: center; margin-bottom: var(--space-8);">
+            <h1>Raw Materials Database</h1>
+            <p style="font-size: 1.1rem;">Thermodynamic & Physical Chemistry parameters of formulation components.</p>
+            <a href="../../index.html" class="btn btn-secondary">← Back to Portal</a>
+        </header>
+        
+        <div class="db-grid">
+            <!-- Filters & Tools Sidebar -->
+            <div class="apple-glass" style="align-self: start; padding: 24px;">
+                <h3 style="margin-bottom: 20px;">Search Engine</h3>
+                
+                <div class="filter-group">
+                    <label>Search Nomenclature</label>
+                    <input type="text" id="searchInput" placeholder="e.g., Titanium Dioxide, Xylene...">
+                </div>
+                
+                <div class="filter-group">
+                    <label>Component Category</label>
+                    <select id="categoryFilter">
+                        <option value="All">All Categories</option>
+                        <option value="Resin">Resins & Binders</option>
+                        <option value="Pigment">Pigments & Extenders</option>
+                        <option value="Solvent">Solvents</option>
+                        <option value="Additive">Additives</option>
+                    </select>
+                </div>
+                
+                <hr style="border:0; border-top: 1px solid var(--glass-border); margin: 24px 0;">
+                
+                <h3 style="margin-bottom: 12px; font-size: 18px;">HSP Solubility Sphere</h3>
+                <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 16px;">Interactive 3D visualization of Hansen Solubility Parameters (&delta;<sub>d</sub>, &delta;<sub>p</sub>, &delta;<sub>h</sub>). Select a Resin to define the sphere of solubility, and see which Solvents fall inside it (R<sub>a</sub> < R<sub>0</sub>).</p>
+                <div class="filter-group">
+                    <label>Select Target Resin</label>
+                    <select id="hspResinSelect"></select>
+                </div>
+                <canvas id="hsp-canvas"></canvas>
+                <div class="hsp-info" id="hspResult">Select a resin to render volume.</div>
+            </div>
+            
+            <!-- Main Data Table -->
+            <div class="apple-glass" style="padding: 0;">
+                <div class="material-table-container">
+                    <table class="material-table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Chemical Name</th>
+                                <th>Density (g/cm&sup3;)</th>
+                                <th>RI / OA / Solids</th>
+                                <th>Hansen (&delta;d, &delta;p, &delta;h)</th>
+                                <th>Primary Function</th>
+                            </tr>
+                        </thead>
+                        <tbody id="materialsTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/app.js"></script>
+</body>
+</html>

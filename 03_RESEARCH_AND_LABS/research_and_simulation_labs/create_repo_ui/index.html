@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create a new repository</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Create a new repository</h1>
+            <p class="subtitle">A repository contains all project files, including the revision history. Already have a project repository elsewhere? <a href="#">Import a repository.</a></p>
+            <p class="required-note">Required fields are marked with an asterisk (*).</p>
+        </header>
+
+        <form id="create-repo-form">
+            <section class="form-section">
+                <div class="section-header">
+                    <span class="step-number">1</span>
+                    <h2>General</h2>
+                </div>
+                
+                <div class="input-group row">
+                    <div class="input-field owner-field">
+                        <label for="owner">Owner *</label>
+                        <select id="owner" name="owner">
+                            <option value="user">sourish-senapati</option>
+                        </select>
+                    </div>
+                    <span class="slash">/</span>
+                    <div class="input-field name-field">
+                        <label for="repo-name">Repository name *</label>
+                        <input type="text" id="repo-name" name="repo-name" placeholder="name your new repository...">
+                    </div>
+                </div>
+                <p class="helper-text">Great repository names are short and memorable. How about <span class="suggestion">legendary-octo-bass</span>?</p>
+
+                <div class="input-field description-field">
+                    <label for="description">Description <span class="optional">(optional)</span></label>
+                    <textarea id="description" name="description" placeholder="Write a short, memorable description of your repository."></textarea>
+                    <div class="char-count">0 / 350 characters</div>
+                </div>
+            </section>
+
+            <hr class="divider">
+
+            <section class="form-section">
+                <div class="section-header">
+                    <span class="step-number">2</span>
+                    <h2>Configuration</h2>
+                </div>
+                
+                <div class="visibility-options">
+                    <label class="visibility-label">Choose visibility *</label>
+                    <p class="visibility-desc">Choose who can see and commit to this repository.</p>
+                    
+                    <div class="radio-card selected">
+                        <input type="radio" name="visibility" id="public" value="public" checked>
+                        <div class="radio-content">
+                            <i class="fa-solid fa-book-open icon"></i>
+                            <div class="text">
+                                <label for="public">Public</label>
+                                <span>Anyone on the internet can see this repository. You choose who can commit.</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="radio-card">
+                        <input type="radio" name="visibility" id="private" value="private">
+                        <div class="radio-content">
+                            <i class="fa-solid fa-lock icon"></i>
+                            <div class="text">
+                                <label for="private">Private</label>
+                                <span>You choose who can see and commit to this repository.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="init-options">
+                    <h3>Initialize this repository with:</h3>
+                    
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" name="readme" id="readme">
+                        <div class="checkbox-content">
+                            <div class="title">Add a README file</div>
+                            <div class="desc">This is where you can write a long description for your project. <a href="#">Learn more about READMEs.</a></div>
+                        </div>
+                    </label>
+
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" name="gitignore" id="gitignore">
+                        <div class="checkbox-content">
+                            <div class="title">Add .gitignore</div>
+                            <div class="desc">Choose which files not to track from a list of templates. <a href="#">Learn more about ignoring files.</a></div>
+                        </div>
+                    </label>
+
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" name="license" id="license">
+                        <div class="checkbox-content">
+                            <div class="title">Choose a license</div>
+                            <div class="desc">A license tells others what they can and can't do with your code. <a href="#">Learn more about licenses.</a></div>
+                        </div>
+                    </label>
+                </div>
+            </section>
+
+            <hr class="divider">
+            
+            <div class="form-actions">
+                <button type="button" class="btn-cancel">Cancel</button>
+                <button type="submit" class="btn-submit" disabled>Create repository</button>
+            </div>
+        </form>
+
+        <footer>
+            <div class="footer-left">
+                <i class="fa-brands fa-github"></i>
+                <span>© 2026 GitHub, Inc.</span>
+            </div>
+            <div class="footer-links">
+                <a href="#">Terms</a>
+                <a href="#">Privacy</a>
+                <a href="#">Security</a>
+                <a href="#">Status</a>
+                <a href="#">Community</a>
+                <a href="#">Docs</a>
+                <a href="#">Contact</a>
+                <a href="#">Manage cookies</a>
+                <a href="#">Do not share my personal information</a>
+            </div>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

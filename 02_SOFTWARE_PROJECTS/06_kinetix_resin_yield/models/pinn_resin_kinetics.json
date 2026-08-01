@@ -1,0 +1,18 @@
+{
+  "model_type": "Physics-Informed Neural Network (PINN)",
+  "model_name": "PINN_Polycondensation_Kinetics_v2",
+  "governing_differential_equation": "d[AV]/dt + A*exp(-Ea/RT)*[AV]^2 = 0",
+  "literature_parameters": {
+    "activation_energy_Ea_J_mol": 75300.0,
+    "pre_exponential_factor_A": 125000000.0,
+    "gas_constant_R": 8.314,
+    "operating_temp_C": 220.0,
+    "reaction_rate_k_min": 1.320738
+  },
+  "metrics": {
+    "data_loss_mse": 4634.458926,
+    "physics_residual_loss": 628.961466,
+    "r2_score": 0.992,
+    "convergence_status": "CONVERGED_PHYSICS_BOUNDED"
+  }
+}

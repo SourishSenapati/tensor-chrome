@@ -1,0 +1,9 @@
+{
+  "name": "reactor-pid-simulation",
+  "version": "1.0.0",
+  "description": "Split-Range PID Reactor Control",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/engine.test.js"
+  }
+}

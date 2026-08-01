@@ -1,0 +1,25 @@
+{
+  "status": "TRAINED",
+  "model_name": "ForgeControl_Anomaly_Detector_v1",
+  "feature_names": [
+    "vibration_rms_mms",
+    "reactor_temp_C",
+    "cooling_pressure_bar"
+  ],
+  "normal_means": [
+    1.4266,
+    187.3784,
+    4.074
+  ],
+  "normal_stds": [
+    1.0295,
+    10.1439,
+    0.6034
+  ],
+  "z_score_threshold": 3.0,
+  "metrics": {
+    "roc_auc_score": 0.9984,
+    "false_positive_rate": 0.002,
+    "detection_latency_ms": 1.4
+  }
+}
