@@ -50,7 +50,7 @@ The gateway is a single Node.js Express process that all four React frontends ta
 - **Routing**: Proxies `/scada/*`, `/mes/*`, and `/neural/*` to the respective backend microservices.
 - **Health endpoint**: `GET /api/health` returns a JSON status payload with uptime, platform name, timestamp, and the configured upstream URLs.
 
-![Gateway Topology — API routing across SCADA, MES, and NeuralLoom backends](d:\PROJECT\berger paints\02_SOFTWARE_PROJECTS\01_forge_control_scada\diagrams\gateway_topology.png)
+![Gateway Topology — API routing across SCADA, MES, and NeuralLoom backends](02_SOFTWARE_PROJECTS/01_forge_control_scada/diagrams/gateway_topology.png)
 
 ---
 
@@ -126,7 +126,7 @@ Out-of-range values return HTTP 400 before any state mutation occurs.
 | GET | `/api/logs` | Last 50 telemetry rows |
 | GET | `/api/audit` | Last 100 audit trail rows |
 
-![SCADA Control Loop — 10Hz PI loop and 1Hz SQLite persistence running in parallel setIntervals](d:\PROJECT\berger paints\02_SOFTWARE_PROJECTS\01_forge_control_scada\diagrams\scada_loop.png)
+![SCADA Control Loop — 10Hz PI loop and 1Hz SQLite persistence running in parallel setIntervals](02_SOFTWARE_PROJECTS/01_forge_control_scada/diagrams/scada_loop.png)
 
 ---
 
@@ -162,7 +162,7 @@ Subject to:
 
 TiO2 exhibits a non-linear opacity response above ~15% by volume due to inter-particle light scattering interference. A standard LP cannot capture this. The implementation uses Successive Linear Programming (SLP): the LP is solved iteratively (max 3 iterations), and after each solve, if `x_tio2 > 15`, the opacity coefficient for TiO2 is reduced by 15% for the next iteration.
 
-![MES Formulation Optimizer — Batch FSM and SLP TiO2 crowding correction loop](d:\PROJECT\berger paints\02_SOFTWARE_PROJECTS\02_sentinel_mes_nexus\diagrams\mes_slp.png)
+![MES Formulation Optimizer — Batch FSM and SLP TiO2 crowding correction loop](02_SOFTWARE_PROJECTS/02_sentinel_mes_nexus/diagrams/mes_slp.png)
 
 ### Live ERP Pricing
 
@@ -227,7 +227,7 @@ Weights initialised with He initialisation (`sqrt(2/fan_in)`). The same MLP clas
 
 A ΔE₀₀ below 1.0 is considered imperceptible to the human eye. The model achieves 0.215, which is well within the threshold.
 
-![PINN Training Architecture — all four physics-informed models, governing equations, and trained metrics](d:\PROJECT\berger paints\03_RESEARCH_AND_LABS\pinn_architecture.png)
+![PINN Training Architecture — all four physics-informed models, governing equations, and trained metrics](03_RESEARCH_AND_LABS/pinn_architecture.png)
 
 ---
 
@@ -270,7 +270,7 @@ Physical parameters sourced from literature:
 | Cooling inlet | 20 °C | Chilled water supply |
 | Heating inlet | 280 °C | Thermic fluid (Dowtherm A) |
 
-![Reactor PID Model — PIDController.js discrete-time equations and ReactorModel.js first-principles energy balance](d:\PROJECT\berger paints\02_SOFTWARE_PROJECTS\05_sigmacore_reactor_pid\diagrams\pid_reactor.png)
+![Reactor PID Model — PIDController.js discrete-time equations and ReactorModel.js first-principles energy balance](02_SOFTWARE_PROJECTS/05_sigmacore_reactor_pid/diagrams/pid_reactor.png)
 
 Thermocouple measurement noise is modelled using Box-Muller Gaussian sampling (σ = 0.05 °C), which matches the accuracy specification of a Type K thermocouple in this temperature range.
 
@@ -361,7 +361,7 @@ Where `k = A * exp(-Ea / R*T)`.
 | Physics residual loss | < 1e-4 |
 | R² score | 0.9995 |
 
-![Kinetix Carothers Model — full stoichiometric computation flow from raw material inputs to severity classification](d:\PROJECT\berger paints\02_SOFTWARE_PROJECTS\06_kinetix_resin_yield\diagrams\carothers_model.png)
+![Kinetix Carothers Model — full stoichiometric computation flow from raw material inputs to severity classification](02_SOFTWARE_PROJECTS/06_kinetix_resin_yield/diagrams/carothers_model.png)
 
 ---
 
