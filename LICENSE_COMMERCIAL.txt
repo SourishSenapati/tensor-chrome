@@ -1,152 +1,566 @@
 ================================================================================
-SPECTRACHROMATIX™ PLATFORM — MASTER COMMERCIAL SOFTWARE LICENSE AGREEMENT
+  SPECTRACHROMATIX PLATFORM
+  MASTER PROPRIETARY COMMERCIAL SOFTWARE LICENSE AGREEMENT
+  Version 2.0 — Effective 2026
 ================================================================================
 
-COPYRIGHT © 2026 SOURISH SENAPATI. ALL RIGHTS RESERVED.
-UNAUTHORIZED DUPLICATION, MODIFICATION, OR DEPLOYMENT IS STRICTLY PROHIBITED.
+Copyright (c) 2026 Sourish Senapati. All Rights Reserved.
+Unauthorized access, use, reproduction, or distribution is a violation of
+applicable copyright law and this Agreement and may subject the violator to
+civil and criminal penalties.
 
-This Master Commercial Software License Agreement ("Agreement") is a legally 
-binding contract between Sourish Senapati ("Licensor", "Author") and any 
-individual, corporation, or organizational entity ("Licensee") attempting to 
-access, deploy, evaluate, or otherwise utilize the SpectraChromatix™ Platform 
-("Software").
+This Master Proprietary Commercial Software License Agreement ("Agreement") is
+a legally binding contract between Sourish Senapati, an individual residing in
+India ("Licensor", "Author"), and any natural person, corporation, partnership,
+limited liability company, government entity, or other legal entity ("Licensee")
+that accesses, downloads, clones, views, evaluates, compiles, executes,
+integrates, or otherwise uses the SpectraChromatix Platform, including all
+source code, object code, binaries, libraries, modules, APIs, neural network
+weights, configuration files, mathematical models, documentation, diagrams,
+data files, and all ancillary materials (collectively, "Software").
 
-READ CAREFULLY: DOWNLOADING, CLONING, ACCESSING, OR EXECUTING THIS SOFTWARE 
-CONSTITUTES UNCONDITIONAL ACCEPTANCE OF ALL TERMS WITHIN THIS AGREEMENT. 
-IF YOU DO NOT AGREE TO THESE TERMS, YOU MUST IMMEDIATELY CEASE ALL USE AND 
-DESTROY ALL COPIES OF THE SOFTWARE.
+READ THIS AGREEMENT IN ITS ENTIRETY BEFORE ACCESSING THE SOFTWARE.
 
---------------------------------------------------------------------------------
-SECTION 1: INTELLECTUAL PROPERTY & ABSOLUTE OWNERSHIP
---------------------------------------------------------------------------------
-1.1 Sole Ownership. The Software, including but not limited to its source code, 
-algorithms, mathematical models, UI/UX architecture, component designs, and 
-underlying business logic, is the exclusive intellectual property of the Author. 
-No rights, title, or interest are transferred to the Licensee under any 
-circumstance.
+ACCESSING, DOWNLOADING, CLONING, FORKING, VIEWING, OR EXECUTING ANY PART OF
+THE SOFTWARE IN ANY FORM — INCLUDING MERELY READING THE SOURCE CODE — CONSTITUTES
+UNCONDITIONAL ACCEPTANCE OF EVERY TERM IN THIS AGREEMENT.
 
-1.2 Patents & Trade Secrets. The algorithmic implementation of the Simplex LP 
-Solver, the Merton Jump-Diffusion spot price prediction, and the PID RSO-002 
-simulation loop represent proprietary trade secrets of the Author.
+IF YOU DO NOT AGREE TO THESE TERMS IN FULL, YOU MUST IMMEDIATELY:
+  (i)   CEASE ALL ACCESS TO THE SOFTWARE AND THIS REPOSITORY;
+  (ii)  DELETE ALL COPIES, FORKS, CLONES, AND DERIVATIVES IN YOUR POSSESSION;
+  (iii) NOT RETURN TO THIS REPOSITORY IN ANY CAPACITY.
 
-1.3 No Work-for-Hire. This Software was developed entirely independently of any 
-current or former employer's resources, hardware, or paid time. It is not, and 
-cannot be construed as, a "work made for hire".
 
---------------------------------------------------------------------------------
-SECTION 2: LICENSE GRANT & ACTIVATION CONDITIONS
---------------------------------------------------------------------------------
-2.1 Conditional Grant. A commercial, internal, or educational license is granted 
-ONLY upon the verified fulfillment of one of the following Activation Conditions:
+================================================================================
+ARTICLE I — DECLARATIONS OF OWNERSHIP AND INDEPENDENT CREATION
+================================================================================
 
-   (A) EMPLOYMENT CONTRACT: A formal, mutually signed, and executed employment 
-       agreement appointing the Author (Sourish Senapati) to a Principal, Staff, 
-       or equivalent high-level engineering/architect position, with compensation 
-       commensurate with the value provided by this Software.
-       
-   (B) PAID ENTERPRISE LICENSE: A negotiated, legally executed, and financially 
-       settled enterprise software licensing contract authorizing specific, 
-       boundaried use of the Software by the Licensee.
+Section 1.01 — Sole Authorship.
+The Software was conceived, designed, architected, researched, coded, tested,
+documented, and published in its entirety by Sourish Senapati ("Author") as an
+independent personal engineering initiative. No other person, entity,
+corporation, institution, or employer contributed to, co-authored, or jointly
+developed the Software in any capacity whatsoever.
 
-2.2 Default State (Prohibition). Until Condition 2.1(A) or 2.1(B) is fully 
-satisfied in writing, ALL COMMERCIAL, INTERNAL, EVALUATION, AND EDUCATIONAL USE 
-IS STRICTLY AND UNEQUIVOCALLY PROHIBITED.
+Section 1.02 — Independent Creation.
+The Software was created:
+  (a) Exclusively on the Author's own personal time, outside all scheduled
+      working hours, internship shifts, or contracted employment obligations;
+  (b) Using solely the Author's own personal computing hardware, personal
+      software licenses, and personal intellectual effort;
+  (c) Without the use of any proprietary data, trade secrets, confidential
+      formulations, process data, plant data, undisclosed technical information,
+      or confidential business information belonging to any third party;
+  (d) Drawing only on publicly available scientific literature, open-source
+      libraries, and the Author's own original intellectual contribution.
 
---------------------------------------------------------------------------------
-SECTION 3: SCOPE OF LICENSED USE
---------------------------------------------------------------------------------
-3.1 Permitted Use (Upon Activation). Subject to Section 2, the Licensee may:
-   - Deploy the Software on internal corporate servers.
-   - Utilize the diagnostic and simulation outputs to inform production systems, 
-     reduce overhead, and optimize thermodynamic processes.
-   - Integrate the Software's APIs into existing MES (Manufacturing Execution 
-     Systems) or SCADA architecture, strictly within the agreed operational scale.
+Section 1.03 — Explicit Exclusion of All Third-Party IP Claims.
+The Author completed an internship at Berger Paints India Limited, Rishra
+Facility, West Bengal, India ("Internship Employer"). The Internship Employer
+provided only the industrial context, problem domain, and general operational
+environment that motivated this independent engineering project. The Internship
+Employer:
+  (a) Did not commission, fund, direct, assign, supervise, co-develop, or
+      authorize the creation of the Software in any way;
+  (b) Did not contribute any proprietary data, confidential formulations, trade
+      secrets, plant-specific data, process parameters, or non-public technical
+      information that is embodied in, derivable from, or reproducible from the
+      Software;
+  (c) Has no legal claim of ownership, co-ownership, joint authorship, shop
+      rights, implied license, resulting trust, constructive trust, or any other
+      intellectual property interest in the Software under any legal theory or
+      doctrine, including without limitation: work-for-hire, hired-to-invent,
+      employed-inventor doctrine, implied assignment, fiduciary obligation, or
+      unjust enrichment;
+  (d) Is not a licensor, co-licensor, rights holder, or beneficiary of any kind
+      under this Agreement or any other agreement governing the Software;
+  (e) Has no authority whatsoever to grant, modify, terminate, or condition any
+      license to the Software.
 
-3.2 Educational and Training Boundaries. The use of this Software as an internal 
-reference architecture, a training tool for other engineers, or a template for 
-corporate UI/UX standards constitutes COMMERCIAL VALUE and requires an active 
-license. It may not be used as free corporate training material.
+Any assertion to the contrary by the Internship Employer or any third party is
+without legal foundation and the Author expressly rejects all such claims.
 
---------------------------------------------------------------------------------
-SECTION 4: STRICTLY PROHIBITED ACTIONS
---------------------------------------------------------------------------------
-Even with an active license, the Licensee shall NOT, directly or indirectly:
+Section 1.04 — Not a Work Made for Hire.
+The Software does not and cannot constitute a "work made for hire" as defined
+under: the Indian Copyright Act 1957 (Sections 2(d), 17); the United States
+Copyright Act 17 U.S.C. Section 101; or any analogous legislation in any
+jurisdiction worldwide. The Author retains all copyright, moral rights, and
+economic rights in and to the Software globally and in perpetuity.
 
-4.1 Reverse Engineering. Decompile, disassemble, reverse engineer, or attempt 
-to reconstruct the source code, underlying ideas, algorithms, or structural 
-framework of the Software.
+Section 1.05 — Public Domain Science Distinguished from Protected Expression.
+Where the Software implements mathematical models derived from publicly available
+scientific literature — including Carothers' equation, Kubelka-Munk theory,
+Casson rheology, Merton jump-diffusion, Arrhenius kinetics, Navier-Stokes
+equations, Euler methods, and Cohen-Coon tuning heuristics — the underlying
+scientific laws and mathematical relations are in the public domain. The Author's
+original software expression, architecture, parameter choices, algorithmic
+combination, and implementation thereof are protected by copyright and are not
+in the public domain. Familiarity with the underlying mathematics grants no
+right to use, reproduce, or distribute the Author's implementation.
 
-4.2 Artificial Intelligence Training. Scrape, parse, or input the Software's 
-codebase, architectures, UI/UX patterns, or documentation into any Large 
-Language Model (LLM), Machine Learning system, or AI training dataset.
+Section 1.06 — Total Reservation of Rights.
+All rights in and to the Software not expressly granted in a duly executed and
+financially settled written license agreement are reserved by the Author. No
+right, license, or permission is granted by implication, estoppel, course of
+dealing, industry practice, lapse of time, or any other legal doctrine.
 
-4.3 Redistribution. Sublicense, sell, rent, lease, distribute, or host the 
-Software for third-party access (e.g., as a SaaS product) without explicit 
-written authorization from the Author.
 
-4.4 Derivative Works. Create derivative works, modifications, or localized 
-adaptations of the Software that bypass the original licensing telemetry or 
-obfuscate the Author's original copyright notices.
+================================================================================
+ARTICLE II — DEFAULT PROHIBITION ON ALL USE
+================================================================================
 
---------------------------------------------------------------------------------
-SECTION 5: PLATFORM MODULES & LICENSING TIERS
---------------------------------------------------------------------------------
-The Software is comprised of the following distinct modules. Enterprise licensing 
-may be negotiated per-module or for the entire suite.
+Section 2.01 — Default State: All Use Prohibited.
+UNLESS AND UNTIL a specific license has been granted to a Licensee through one
+of the Activation Conditions defined in Article III, ALL OF THE FOLLOWING ARE
+STRICTLY AND UNEQUIVOCALLY PROHIBITED:
+  (a) Commercial use of any kind;
+  (b) Internal corporate use, including evaluation, proof-of-concept, and
+      testing;
+  (c) Educational or training use within a for-profit organization;
+  (d) Government or institutional use;
+  (e) Any use that generates economic value for any person or entity other
+      than the Author;
+  (f) Any use by any natural person acting on behalf of, as an agent of, or
+      for the benefit of any for-profit entity.
 
-MODULE 1: Neural Color Engine & Formulation Solver
-- Real-time CIELAB optimization and Simplex LP costing.
+Section 2.02 — Evaluation is Not Permitted Without a License.
+Accessing the Software to evaluate it for potential purchase, for an engineering
+feasibility assessment, for a proof-of-concept, or for any other commercially
+motivated purpose does NOT constitute "educational" or "personal" use and is
+prohibited without a license under this Article unless agreed otherwise in
+writing by the Author.
 
-MODULE 2: Reactor PID RSO-002 Telemetry (Web-Worker decoupled)
-- High-fidelity thermodynamic process simulation.
+Section 2.03 — Internship and Contract Workers.
+Any natural person acting as an employee, contractor, intern, consultant,
+advisor, or agent of any for-profit entity who accesses the Software in
+connection with their professional role — regardless of whether access occurs
+on personal or corporate equipment — is subject to this Commercial License and
+all prohibitions herein.
 
-MODULE 3: Thermic Fluid vs. Steam Pressure Diagnostics
-- SCADA-integrated vessel thickness and BLEVE risk calculations.
 
-MODULE 4: Resin Mass Balance & Yield Analytics
-- Stoichiometric yield diagnostics and root-cause analysis isolation.
+================================================================================
+ARTICLE III — LICENSE ACTIVATION CONDITIONS
+================================================================================
 
---------------------------------------------------------------------------------
-SECTION 6: AUDIT RIGHTS & TELEMETRY
---------------------------------------------------------------------------------
-6.1 Audit. The Author reserves the right, upon 10 days written notice, to audit 
-the Licensee's systems and usage records to verify compliance with this Agreement.
+Section 3.01 — Activation Condition A: Employment Agreement.
+A fully authorized license to deploy, use, integrate, and build upon the
+Software is activated ONLY upon the satisfaction of ALL of the following
+simultaneously:
+  (a) Execution of a formal, written, mutually signed employment agreement
+      between the Licensee's organization and the Author;
+  (b) The employment agreement appoints the Author to a Principal Engineer,
+      Staff Engineer, Engineering Lead, or equivalent senior technical
+      position, or a higher level;
+  (c) The agreed compensation is commensurate with the technical value
+      delivered by the Software, as determined solely by the Author;
+  (d) The employment agreement is fully executed (all signatures obtained)
+      and the first compensation payment has been received by the Author;
+  (e) A separate written addendum to the employment agreement explicitly
+      acknowledges the scope of Software use licensed.
 
-6.2 Telemetry. The Software may contain cryptographic telemetry protocols designed 
-to verify license validity. Any attempt to disable, spoof, or bypass these 
-telemetry functions immediately terminates this Agreement and constitutes a 
-breach of contract.
+Section 3.02 — Activation Condition B: Paid Enterprise License Agreement.
+A fully authorized license may alternatively be activated by:
+  (a) Execution of a written Enterprise Software License Agreement between
+      the Author and the Licensee, prepared or reviewed by legal counsel;
+  (b) Full payment of the agreed license fee by the Licensee to the Author;
+  (c) The Enterprise License Agreement explicitly identifying: the permitted
+      scope of use, the permitted modules, the licensed territory, the license
+      duration, and the number of authorized users;
+  (d) No rights are transferred under the Enterprise License Agreement beyond
+      those explicitly stated therein.
 
---------------------------------------------------------------------------------
-SECTION 7: LIMITATION OF LIABILITY & INDEMNIFICATION
---------------------------------------------------------------------------------
-7.1 No Warranties. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY 
-KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF 
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+Section 3.03 — No Implied Activation.
+No conduct, correspondence, negotiation, communication, demonstration, or
+preliminary agreement between the Licensee and the Author — including an
+email expressing interest, a letter of intent, or a verbal agreement — shall
+constitute activation of any license. Activation requires full satisfaction of
+Section 3.01 or 3.02 in writing.
 
-7.2 Liability Cap. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES 
-(INCLUDING INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES), LOSS OF DATA, OR 
-PROFIT REDUCTIONS ARISING FROM THE USE OR INABILITY TO USE THE SOFTWARE. The 
-Author's total aggregate liability under this Agreement shall not exceed the 
-amount actually paid by the Licensee for the Software in the 12 months preceding 
-the claim.
+Section 3.04 — Scope of Activated License.
+Upon activation under Section 3.01 or 3.02, the Licensee receives a license
+with a scope no broader than what is expressly defined in the written agreement
+activating the license. The prohibitions in Article V continue to apply except
+insofar as the written license agreement expressly overrides a specific
+prohibition for a specific purpose.
 
---------------------------------------------------------------------------------
-SECTION 8: TERMINATION
---------------------------------------------------------------------------------
-8.1 Immediate Termination. This Agreement terminates automatically and immediately 
-if the Licensee breaches any provision outlined in Sections 2, 3, or 4.
 
-8.2 Post-Termination. Upon termination, the Licensee must immediately destroy all 
-copies of the Software, purge all related data from their systems, and provide 
-written certification of compliance to the Author.
+================================================================================
+ARTICLE IV — MODULE DESCRIPTIONS
+================================================================================
 
---------------------------------------------------------------------------------
-FOR EMPLOYMENT INQUIRIES, COMMERCIAL LICENSING, AND ENTERPRISE DEPLOYMENT:
---------------------------------------------------------------------------------
-Author: Sourish Senapati
-GitHub: https://github.com/SourishSenapati
+The Software comprises the following distinct modules, which may be licensed
+separately or together:
 
-*This document constitutes the entire agreement between the parties and supersedes 
-all prior negotiations, understandings, or agreements.*
+Module 1: Forge Control SCADA (01_forge_control_scada)
+  Real-time SCADA telemetry ingestion, PLC register bridge simulation,
+  PI control loop, SQLite time-series persistence, 21 CFR Part 11 audit trail.
+
+Module 2: Sentinel MES Nexus (02_sentinel_mes_nexus)
+  Manufacturing Execution System, electronic batch records, material review
+  board routing, Successive Linear Programming (SLP) formulation optimizer
+  with TiO2 crowding correction, SAP OData ERP integration simulation.
+
+Module 3: NeuralLoom Color Engine (03_neuralloom_color_engine)
+  Physics-Informed Neural Network for Kubelka-Munk radiative transfer,
+  CIEDE2000 delta-E color matching, pigment concentration prediction.
+
+Module 4: AeroTwin Plant Designer (04_aerotwin_plant_designer)
+  WebGL/Three.js 3D spatial digital twin, thermodynamic canvas, real-time
+  collision detection.
+
+Module 5: SigmaCore Reactor PID (05_sigmacore_reactor_pid)
+  Discrete-time PID controller with anti-windup, Web Worker-decoupled
+  first-principles reactor energy balance, Gaussian sensor noise simulation.
+
+Module 6: Kinetix Resin Yield Engine (06_kinetix_resin_yield)
+  Carothers stoichiometric model, polycondensation kinetics, oil length
+  classification, acid value calculation, degree of polymerization.
+
+Module 7: Apex Pigment Disperser (07_apex_pigment_disperser)
+  HSD power draw (impeller power number), bead mill specific energy,
+  Hegman grind curve, tip speed optimization.
+
+Module 8: TensorState Rheology (08_tensorstate_rheology)
+  Physics-Informed Neural Network for Casson non-Newtonian yield stress
+  (ASTM D2196), thixotropic recovery, viscosity modeling.
+
+Module 9: AetherWorks Thermal Audit (09_aetherworks_thermal_audit)
+  Thermopac thermic fluid vs. steam heat exchanger enthalpy audit,
+  heat transfer coefficient calculation, fuel efficiency optimization.
+
+Module 10: Research and Simulation Labs (03_RESEARCH_AND_LABS)
+  TF.js thermal kinetic optimizer, bead-mill defect predictor (MLP),
+  Merton jump-diffusion supply chain predictor, Cohen-Coon split-range
+  PID simulator, emulsion stability DLVO model, full PINN training suite.
+
+
+================================================================================
+ARTICLE V — PROHIBITED ACTIONS (UNCONDITIONAL AND EXHAUSTIVE)
+================================================================================
+
+The following prohibitions apply to ALL persons and entities — including those
+who have satisfied an Activation Condition — except where the specific written
+license agreement executed under Article III expressly and unambiguously
+overrides a named prohibition for a named purpose. Silence in the activation
+agreement does not override a prohibition.
+
+Section 5.01 — Unauthorized Commercial Use.
+Any commercial use, deployment, integration, or exploitation of the Software
+by a Licensee who has not satisfied Article III is strictly prohibited,
+including all direct and indirect commercial benefit.
+
+Section 5.02 — Reverse Engineering.
+The Licensee shall not reverse engineer, decompile, disassemble, decode,
+deobfuscate, or otherwise attempt to reconstruct the source code, underlying
+algorithms, trade secrets, mathematical models, or design principles of the
+Software, except and only to the extent expressly permitted by mandatory
+applicable law that cannot be contractually waived, and in that case only for
+the minimum extent required by law.
+
+Section 5.03 — Derivative Works Without Authorization.
+The Licensee shall not create derivative works, modifications, ports,
+translations, adaptations, or extensions of the Software without express
+written authorization, and shall not distribute, publish, or make available
+any such derivative works under any circumstances.
+
+Section 5.04 — Redistribution and Sub-Licensing.
+The Licensee shall not sell, rent, lease, lend, sublicense, host, publish,
+distribute, or otherwise make available the Software or any portion thereof
+to any third party, including as a SaaS product, hosted API, cloud service,
+or embedded system.
+
+Section 5.05 — Artificial Intelligence and Machine Learning.
+The Licensee shall not, under any circumstances:
+  (a) Feed, upload, submit, or expose any portion of the Software — including
+      source code, documentation, comments, model weights, API schemas, test
+      suites, or architecture diagrams — to any AI or ML training pipeline,
+      LLM fine-tuning process, embedding generation system, vector database,
+      code-generation model, or retrieval-augmented generation system;
+  (b) Use the Software or any portion thereof as training data, validation
+      data, benchmark data, or evaluation data for any AI or ML system;
+  (c) Use AI or ML tools to extract, reconstruct, replicate, or substantially
+      reproduce the logic, structure, or implementation of the Software;
+  (d) Permit any third-party automated system to index, scrape, or process the
+      Software's contents for AI-related purposes.
+
+Section 5.06 — Attribution Removal.
+The Licensee shall not remove, alter, obscure, replace, or delete any copyright
+notice, author attribution, license header, moral rights statement, or
+intellectual property declaration present in the Software.
+
+Section 5.07 — Circumvention of Technical Measures.
+If the Author implements any technical protection measure, license key
+verification, telemetry reporting, or cryptographic integrity check in the
+Software, the Licensee shall not attempt to disable, bypass, circumvent, remove,
+or interfere with such measures. Circumvention constitutes an independent
+material breach of this Agreement and may additionally constitute a violation
+of applicable anti-circumvention laws.
+
+Section 5.08 — Use in Safety-Critical Applications Without Validation.
+The Licensee shall not deploy the Software's compiled outputs or model
+predictions in any real-time safety-critical industrial control system, SCADA
+installation on live plant equipment, or any other application where failure
+could result in injury, death, or significant property damage, without
+independent professional engineering validation conducted by a licensed
+chemical or process engineer.
+
+Section 5.09 — Misrepresentation of Ownership.
+The Licensee shall not represent to any third party that it owns, co-owns, has
+developed, or holds any intellectual property rights in the Software. The
+Licensee shall not remove, obscure, or contradict any statement that the
+Software is the proprietary intellectual property of Sourish Senapati.
+
+Section 5.10 — Transfer of Rights.
+The Licensee shall not assign, transfer, or delegate any rights granted under
+this Agreement without the Author's prior written consent. Any purported
+transfer without such consent is void.
+
+Section 5.11 — Use Beyond License Scope.
+The Licensee shall not use the Software in any manner that exceeds the scope,
+territory, duration, module coverage, or user count specified in the written
+license agreement activating their license under Article III.
+
+
+================================================================================
+ARTICLE VI — AUDIT RIGHTS
+================================================================================
+
+Section 6.01 — Audit on Notice.
+The Author reserves the right, upon 10 calendar days' prior written notice,
+to audit the Licensee's systems, records, source code repositories, deployment
+infrastructure, and usage logs to verify compliance with this Agreement.
+
+Section 6.02 — Cooperation.
+The Licensee shall cooperate fully with any audit and shall provide the Author
+or the Author's designated auditor with reasonable access to all relevant
+records and systems within the scope of the audit.
+
+Section 6.03 — Cost of Audit.
+If an audit reveals that the Licensee has materially breached this Agreement
+(including any unauthorized use), the Licensee shall bear the full cost of the
+audit in addition to all other remedies available to the Author.
+
+Section 6.04 — Telemetry.
+The Software may incorporate cryptographic license validation or telemetry
+mechanisms. The Licensee shall not interfere with, disable, spoof, or bypass
+such mechanisms. Any such interference constitutes an independent material
+breach and may activate the remedies in Article VII.
+
+
+================================================================================
+ARTICLE VII — REMEDIES FOR BREACH
+================================================================================
+
+Section 7.01 — Automatic Termination.
+This Agreement, including any activated license, terminates automatically,
+immediately, and without notice upon any material breach by the Licensee.
+
+Section 7.02 — Injunctive Relief.
+The Licensee acknowledges that any breach of this Agreement — particularly
+unauthorized commercial use, AI training use, redistribution, or reverse
+engineering — would cause irreparable harm to the Author for which monetary
+damages are inadequate. The Author is entitled to seek, without posting bond
+or proving actual damages, immediate injunctive and other equitable relief from
+any court of competent jurisdiction to restrain, enjoin, and remedy any breach
+or threatened breach.
+
+Section 7.03 — Monetary Damages.
+In addition to injunctive relief, the Author is entitled to seek all actual
+damages caused by the Licensee's breach, including all profits derived by the
+Licensee from unauthorized use, plus all reasonable legal costs, attorney's
+fees, expert fees, and court costs incurred in enforcing this Agreement.
+
+Section 7.04 — Statutory Damages.
+Where applicable law provides for statutory damages (including under the Indian
+Copyright Act 1957 or other applicable copyright statutes), the Author reserves
+the right to elect statutory damages in lieu of actual damages.
+
+Section 7.05 — Cumulative Remedies.
+All remedies set forth in this Article are cumulative and are not exclusive of
+any other remedies available at law or in equity.
+
+
+================================================================================
+ARTICLE VIII — DISCLAIMER OF WARRANTIES
+================================================================================
+
+Section 8.01 — No Warranties.
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SOFTWARE IS PROVIDED
+"AS IS" AND "AS AVAILABLE" WITHOUT WARRANTY OF ANY KIND, EXPRESS, IMPLIED,
+STATUTORY, OR OTHERWISE, INCLUDING BUT NOT LIMITED TO WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, COMPLETENESS,
+RELIABILITY, SECURITY, NON-INFRINGEMENT, TITLE, AND QUIET ENJOYMENT.
+
+Section 8.02 — Industrial and Safety Disclaimer.
+The engineering simulations in this Software (including PID controllers,
+Physics-Informed Neural Networks, stoichiometric models, and thermodynamic
+simulators) are software simulations and have not been independently validated
+for deployment in live industrial environments. The Author expressly disclaims
+any warranty of fitness for use in real chemical plant operations. All outputs
+must be independently validated by a licensed professional engineer before use
+in any real physical system.
+
+
+================================================================================
+ARTICLE IX — LIMITATION OF LIABILITY
+================================================================================
+
+Section 9.01 — Exclusion of Consequential Damages.
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, PUNITIVE,
+OR CONSEQUENTIAL DAMAGES ARISING OUT OF OR RELATED TO THIS AGREEMENT OR THE
+SOFTWARE, INCLUDING BUT NOT LIMITED TO: LOSS OF DATA, LOSS OF PROFITS, LOSS
+OF REVENUE, LOSS OF GOODWILL, LOSS OF BUSINESS OPPORTUNITY, BUSINESS
+INTERRUPTION, PLANT DOWNTIME, PRODUCTION LOSS, COST OF SUBSTITUTE SOFTWARE,
+OR PERSONAL INJURY — EVEN IF THE AUTHOR HAS BEEN ADVISED OF THE POSSIBILITY
+OF SUCH DAMAGES.
+
+Section 9.02 — Aggregate Liability Cap.
+For Licensees who have activated a license under Article III, the Author's
+total aggregate liability for all claims under this Agreement shall not exceed
+the total license fees actually paid by the Licensee to the Author in the
+twelve (12) months immediately preceding the first event giving rise to the
+claim. For Licensees who have not activated a license (i.e., unauthorized
+users), the Author's total aggregate liability shall be zero.
+
+Section 9.03 — Essential Basis.
+The Licensee acknowledges that the limitations and exclusions of liability in
+this Article reflect a fair allocation of risk, form an essential basis of this
+Agreement, and would not have been agreed otherwise.
+
+
+================================================================================
+ARTICLE X — TERM AND TERMINATION
+================================================================================
+
+Section 10.01 — Term.
+This Agreement is effective from the date the Licensee first accesses the
+Software. Any activated license under Article III has the duration specified
+in the written activation agreement; if no duration is specified, the license
+is for one (1) year and must be renewed in writing.
+
+Section 10.02 — Termination for Breach.
+The Author may terminate this Agreement and any activated license immediately
+upon written notice if the Licensee breaches any material term of this
+Agreement.
+
+Section 10.03 — Termination for Insolvency.
+This Agreement terminates automatically if the Licensee becomes insolvent, is
+placed in receivership, files for bankruptcy protection, or makes a general
+assignment for the benefit of creditors.
+
+Section 10.04 — Termination at Will.
+The Author may terminate any gratuitously granted evaluation or academic
+accommodation at will, at any time, without cause and without penalty.
+
+Section 10.05 — Post-Termination Obligations.
+Upon termination for any reason, the Licensee must immediately:
+  (a) Cease all use of the Software and all modules thereof;
+  (b) Delete or destroy all copies, forks, clones, backups, and derived
+      works in the Licensee's possession or control, on all media;
+  (c) Remove all integrations of the Software from production and non-
+      production systems;
+  (d) Provide written certification of compliance with (a)-(c) to the Author
+      within 14 calendar days of termination if the Author requests it;
+  (e) Pay all outstanding license fees, audit costs, or damages owed.
+
+Section 10.06 — Survival.
+Articles I, II, V, VII, VIII, IX, X (Section 10.05 and 10.06), XI, and XII
+survive termination of this Agreement for any reason.
+
+
+================================================================================
+ARTICLE XI — GOVERNING LAW AND DISPUTE RESOLUTION
+================================================================================
+
+Section 11.01 — Governing Law.
+This Agreement shall be governed by and construed exclusively in accordance
+with the substantive laws of the Republic of India, including the Indian
+Copyright Act 1957, the Indian Contract Act 1872, the Information Technology
+Act 2000, and the Specific Relief Act 1963, without regard to any conflict-
+of-law principles that would require application of the law of another
+jurisdiction.
+
+Section 11.02 — Jurisdiction.
+Any dispute, claim, or controversy arising out of or relating to this Agreement
+or the Software, or the breach, termination, enforcement, interpretation, or
+validity thereof, shall be subject to the exclusive jurisdiction of the civil
+courts located in Kolkata, West Bengal, India. Each party irrevocably submits
+to personal jurisdiction in those courts and waives any objection to venue
+or jurisdiction on grounds of inconvenient forum or otherwise.
+
+Section 11.03 — International Licensees.
+Licensees organized or located outside India expressly agree that: (i) the
+laws of India govern this Agreement as the substantive law; (ii) the courts in
+Kolkata, West Bengal, India have exclusive jurisdiction; (iii) no choice-of-law
+rule or local statute of the Licensee's jurisdiction alters or supersedes the
+terms of this Agreement.
+
+Section 11.04 — Language.
+All proceedings shall be conducted in English. Any translation of this
+Agreement is for convenience only and shall have no legal effect.
+
+
+================================================================================
+ARTICLE XII — GENERAL PROVISIONS
+================================================================================
+
+Section 12.01 — Entire Agreement.
+This Agreement, together with any written activation agreement executed under
+Article III, constitutes the entire agreement between the parties concerning
+the Software and supersedes all prior or contemporaneous negotiations,
+representations, warranties, communications, and understandings, whether oral,
+written, or electronic.
+
+Section 12.02 — Severability.
+If any provision of this Agreement is held by a court of competent jurisdiction
+to be invalid, illegal, or unenforceable, that provision shall be modified to
+the minimum extent necessary to make it enforceable, and all other provisions
+shall remain in full force and effect.
+
+Section 12.03 — No Waiver.
+No failure or delay by the Author in exercising any right shall constitute a
+waiver of that right. A waiver of any specific breach does not constitute a
+waiver of any subsequent or other breach.
+
+Section 12.04 — No Implied License.
+No right, license, or permission is created by implication, estoppel, course
+of dealing, trade practice, or any other doctrine not expressly stated herein.
+
+Section 12.05 — Amendments.
+No amendment or modification of this Agreement is effective unless it is in
+writing and signed by the Author. For Licensees who have not signed a separate
+agreement, the Author may amend this Agreement by publishing an updated version
+in the repository.
+
+Section 12.06 — Headings.
+Article and section headings are for reference only and do not affect
+interpretation.
+
+Section 12.07 — Relationship of the Parties.
+Nothing in this Agreement creates any employment, agency, partnership, joint
+venture, or fiduciary relationship between the parties.
+
+Section 12.08 — Counterparts.
+Any written activation agreement under Article III may be executed in
+counterparts, each of which shall be an original, and all of which together
+shall constitute one instrument.
+
+Section 12.09 — Electronic Signatures.
+The parties agree that electronic signatures on any activation agreement shall
+be legally binding to the same extent as original handwritten signatures.
+
+
+================================================================================
+CONTACT AND LICENSING INQUIRIES
+================================================================================
+
+For commercial licensing, employment inquiries, or enterprise deployment:
+
+Author:  Sourish Senapati
+GitHub:  https://github.com/SourishSenapati
+
+For academic and non-commercial use:
+
+    LICENSE_ACADEMIC.txt
 ================================================================================

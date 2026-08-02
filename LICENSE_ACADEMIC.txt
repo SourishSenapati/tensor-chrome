@@ -1,299 +1,462 @@
 ================================================================================
-SPECTRACHROMATIX PLATFORM — ACADEMIC AND NON-COMMERCIAL RESEARCH LICENSE
+  SPECTRACHROMATIX PLATFORM
+  ACADEMIC AND NON-COMMERCIAL RESEARCH LICENSE AGREEMENT
+  Version 2.0 — Effective 2026
 ================================================================================
-
-Version 1.0 — Effective Date: 2026
 
 Copyright (c) 2026 Sourish Senapati. All Rights Reserved.
 
 This Academic and Non-Commercial Research License Agreement ("Agreement") is a
-legally binding contract between Sourish Senapati ("Author", "Licensor") and
-any individual who accesses, views, downloads, forks, clones, compiles, or
-otherwise uses the SpectraChromatix Platform and its constituent source code,
-documentation, models, and data files ("Software"), collectively referred to
-as the "Licensee".
+legally binding contract between Sourish Senapati, an individual residing in
+India ("Author", "Licensor"), and any natural person or legal entity
+("Licensee") that accesses, downloads, clones, forks, reads, compiles,
+executes, or otherwise interacts with the SpectraChromatix Platform, including
+all source code, object code, compiled binaries, configuration files,
+mathematical models, neural network weights, documentation, diagrams, and
+ancillary materials (collectively, "Software").
 
-BY ACCESSING OR USING ANY PART OF THIS SOFTWARE IN ANY WAY, YOU AGREE TO ALL
-TERMS IN THIS AGREEMENT. IF YOU DO NOT AGREE, YOU MUST IMMEDIATELY CEASE ALL
-USE, DELETE ALL COPIES, AND NOT ACCESS THIS REPOSITORY AGAIN.
+ACCESS TO OR USE OF THE SOFTWARE IN ANY FORM CONSTITUTES UNCONDITIONAL
+ACCEPTANCE OF ALL TERMS HEREIN. IF YOU DO NOT AGREE, YOU MUST IMMEDIATELY
+CEASE ALL ACCESS, DELETE ALL COPIES IN YOUR POSSESSION, AND NOT RETURN TO
+THIS REPOSITORY.
 
-
---------------------------------------------------------------------------------
-SECTION 1 — INTELLECTUAL PROPERTY OWNERSHIP AND INDEPENDENT CREATION
---------------------------------------------------------------------------------
-
-1.1  Sole Authorship. The Software was conceived, designed, researched,
-     architected, and written entirely and exclusively by Sourish Senapati
-     ("Author") as an independent personal engineering initiative.
-
-1.2  Personal Time and Resources. The Software was created on the Author's
-     own personal time, using the Author's own personal computing resources,
-     personal software licenses, and personal intellectual effort.
-
-1.3  No Employer Claim. The Software was created during the Author's
-     internship at Berger Paints India Limited (Rishra Facility). The
-     internship provided operational context and industrial problem domains
-     only. Berger Paints India Limited ("Employer"):
-
-     (a) Did not commission, fund, assign, direct, supervise, or authorize
-         the creation of this Software;
-     (b) Did not provide any proprietary data, trade secrets, confidential
-         formulations, or proprietary information that is incorporated in
-         or reproducible from this Software;
-     (c) Has no legal claim to ownership, co-ownership, joint authorship,
-         or any intellectual property interest in this Software under any
-         theory of law, including but not limited to work-for-hire doctrine,
-         hired-to-invent doctrine, shop rights, or implied license;
-     (d) Is not a licensor, co-licensor, or rights holder under this
-         Agreement.
-
-1.4  No Work-for-Hire. This Software does not constitute a "work made for
-     hire" as defined under the Indian Copyright Act 1957, the U.S. Copyright
-     Act 17 U.S.C. Section 101, or any equivalent legislation in any
-     jurisdiction. The Author retains all moral rights and economic rights
-     in the Software worldwide.
-
-1.5  Public Domain Derivations. Where the Software incorporates mathematical
-     models, equations, or methods derived from publicly available scientific
-     literature (including but not limited to Carothers' equation, Kubelka-
-     Munk radiative transfer, Casson rheology, Merton jump-diffusion, and
-     Arrhenius kinetics), such derivations are the Author's own original
-     implementation and expression thereof. The underlying physical laws
-     and mathematical relations are in the public domain; the Author's code
-     implementing them is not.
-
-1.6  Reservation of Rights. All rights not expressly granted in this
-     Agreement are reserved by the Author.
+This Agreement is entered into as of the date on which the Licensee first
+accesses the Software.
 
 
---------------------------------------------------------------------------------
-SECTION 2 — GRANT OF ACADEMIC LICENSE
---------------------------------------------------------------------------------
+================================================================================
+ARTICLE I — DECLARATIONS OF INDEPENDENT AUTHORSHIP AND OWNERSHIP
+================================================================================
 
-2.1  Permitted Use. Subject to the restrictions in Section 3, the Author
-     grants the Licensee a limited, non-exclusive, non-transferable,
-     non-sublicensable, royalty-free license to:
+Section 1.01 — Sole Authorship.
+The Software was conceived, designed, architected, researched, coded, tested,
+documented, and published entirely and exclusively by Sourish Senapati
+("Author"). No other natural person or legal entity contributed to, co-authored,
+or jointly developed the Software in any capacity.
 
-     (a) Read and study the source code for personal educational purposes;
-     (b) Compile and execute the Software locally on the Licensee's own
-         computing hardware for the sole purpose of personal learning or
-         academic coursework evaluation;
-     (c) Reference the Software's design decisions, mathematical models,
-         and architecture in academic papers or theses, provided such
-         reference is accompanied by full, explicit, and prominent citation
-         attributing authorship to Sourish Senapati and linking to the
-         original public repository.
+Section 1.02 — Independent Creation on Personal Time and Resources.
+The Software was created exclusively:
+  (a) On the Author's own personal time, outside of any scheduled working hours,
+      internship hours, or employment obligations;
+  (b) Using the Author's own personal computing hardware and personal software
+      tools;
+  (c) Without the use of any proprietary data, trade secret, confidential
+      formulation, undisclosed process, or non-public technical information
+      belonging to any third party, including but not limited to Berger Paints
+      India Limited;
+  (d) Using only publicly available scientific literature, open-source software,
+      and the Author's own original intellectual contribution.
 
-2.2  Academic Institution Restriction. This license applies exclusively to
-     individuals who are, at the time of use, enrolled students, faculty
-     members, or non-profit academic researchers at a recognized, accredited
-     academic institution. Use by corporate employees, contractors,
-     consultants, or any other person acting within a commercial capacity
-     is prohibited under this license regardless of the stated purpose.
+Section 1.03 — Explicit Exclusion of Employer Intellectual Property Claims.
+The Author completed an internship at Berger Paints India Limited, Rishra
+Facility, West Bengal, India ("Internship Employer"). That internship provided
+operational context and problem-domain awareness only. The Internship Employer:
+  (a) Did not commission, fund, direct, assign, supervise, or authorize the
+      creation of the Software;
+  (b) Did not contribute any proprietary data, confidential formulations, trade
+      secrets, or non-public technical information that is embodied in or
+      reproducible from the Software;
+  (c) Has no claim of ownership, co-ownership, joint authorship, shop right,
+      implied license, or any intellectual property interest in the Software
+      under any legal theory including work-for-hire, hired-to-invent, implied
+      assignment, or fiduciary duty;
+  (d) Is not a licensor, co-licensor, or rights holder of any kind under this
+      Agreement or any other agreement governing the Software;
+  (e) Has no authority to grant any license to any third party with respect to
+      the Software.
 
+Section 1.04 — Not a Work Made for Hire.
+The Software does not and cannot constitute a "work made for hire" as defined
+under the Indian Copyright Act 1957 (Section 2(d) and Section 17), the United
+States Copyright Act 17 U.S.C. Section 101, or any analogous legislation in any
+jurisdiction worldwide. The Author retains all moral rights and economic rights
+in the Software globally and in perpetuity.
 
---------------------------------------------------------------------------------
-SECTION 3 — PROHIBITED ACTIONS (EXHAUSTIVE LIST)
---------------------------------------------------------------------------------
+Section 1.05 — Public Domain Mathematical Foundations Distinguished.
+Where the Software incorporates implementations derived from publicly available
+scientific knowledge — including but not limited to Carothers' degree of
+polymerization equation, Kubelka-Munk radiative transfer theory, Casson
+constitutive equation for non-Newtonian fluids, Merton jump-diffusion model,
+Arrhenius kinetics, and Cohen-Coon PID tuning heuristics — the underlying
+physical laws and mathematical relations are in the public domain. The Author's
+original code, software architecture, selection of parameters, combination of
+methods, and the specific expression and implementation thereof are not in the
+public domain and are protected by copyright. Knowledge of the underlying
+mathematics does not grant any right to use, reproduce, or distribute the
+Author's implementation thereof.
 
-The following actions are strictly and unconditionally prohibited under this
-Academic License, without exception, without implied permission, and without
-the possibility of retroactive authorization:
-
-3.1  Commercial Exploitation. Any use of the Software, its code, its
-     algorithms, its architectural patterns, its UI/UX design decisions,
-     its mathematical models, or its documentation, in any manner that
-     generates, contributes to, or facilitates commercial revenue, cost
-     savings, competitive advantage, investment returns, or consulting
-     fees, is strictly prohibited.
-
-3.2  Redistribution. The Licensee may not publish, upload, redistribute,
-     mirror, re-host, or make publicly available any part of this Software
-     or any derivative thereof on any platform, repository, or distribution
-     medium other than private personal storage.
-
-3.3  Derivative Commercial Products. The Licensee may not create any
-     software product, library, module, service, or application that is
-     substantially derived from or incorporates any part of this Software
-     and which is distributed, sold, licensed, or otherwise made available
-     to third parties.
-
-3.4  Artificial Intelligence and Machine Learning Training. The Licensee
-     is strictly prohibited from:
-
-     (a) Uploading, submitting, or feeding any portion of this Software
-         (including source code, comments, documentation, architectural
-         descriptions, or data files) into any artificial intelligence
-         training system, large language model (LLM), machine learning
-         pipeline, code generation model, embedding model, or vector
-         database;
-     (b) Using this Software as training data, fine-tuning data, evaluation
-         data, or benchmark data for any AI or ML system;
-     (c) Using any AI-assisted tool to extract, reconstruct, or replicate
-         the logic, structure, or implementation of this Software;
-     (d) Allowing any third-party AI service to index, scrape, or process
-         this Software's contents for purposes other than the Licensee's
-         own immediate private reading.
-
-3.5  Obfuscation and Attribution Removal. The Licensee may not remove,
-     alter, obscure, or replace any copyright notices, author attribution
-     statements, license headers, or intellectual property declarations
-     present in the Software.
-
-3.6  Scraping and Automated Access. The Licensee may not use automated
-     tools, bots, crawlers, scrapers, or scripts to systematically access,
-     download, index, or analyze this Software's repository contents beyond
-     ordinary single-user browsing behavior.
-
-3.7  Corporate or Internal Training Use. The Licensee may not use this
-     Software as internal corporate documentation, a training reference
-     for other engineers or employees, a template for corporate engineering
-     standards, or a basis for enterprise architectural decisions without
-     a separately negotiated commercial license under LICENSE_COMMERCIAL.txt.
-
-3.8  Sub-Licensing. The Licensee may not grant to any third party any
-     rights with respect to the Software that equal or exceed the rights
-     granted to the Licensee under this Agreement.
+Section 1.06 — Total Reservation of Rights.
+All rights in and to the Software not expressly granted in this Agreement are
+reserved exclusively by the Author. No right or license is granted by
+implication, estoppel, lapse of time, industry practice, or any other doctrine.
 
 
---------------------------------------------------------------------------------
-SECTION 4 — ACADEMIC CITATION REQUIREMENTS
---------------------------------------------------------------------------------
+================================================================================
+ARTICLE II — CONDITIONS PRECEDENT TO LICENSE GRANT
+================================================================================
 
-4.1  Mandatory Attribution. Any academic paper, thesis, report,
-     presentation, or publication that references, describes, or builds
-     upon the algorithms, models, or architecture of this Software must
-     include a clear and prominent citation in the following form:
+Section 2.01 — Eligibility.
+The rights granted in Article III apply solely to a Licensee who satisfies ALL
+of the following conditions simultaneously at the time of each use:
+  (a) The Licensee is a natural person (not a corporation, partnership,
+      government entity, or other legal entity);
+  (b) The Licensee is enrolled as a student, employed as faculty, or engaged as
+      a non-profit academic researcher at a recognized, accredited institution of
+      higher education;
+  (c) The Licensee is acting for personal educational purposes only;
+  (d) The Licensee is not simultaneously acting in a commercial capacity,
+      including as an employee, contractor, consultant, advisor, or agent for any
+      for-profit entity;
+  (e) The Licensee has read and accepts this Agreement in full.
 
-         Senapati, S. (2026). SpectraChromatix Platform — Industrial
-         Automation and Physics-Informed Neural Networks Suite.
-         Independent Engineering Project. Personal Intellectual Property.
-         Available at: https://github.com/SourishSenapati/tensor-chrome
+Section 2.02 — Ineligibility by Association.
+A Licensee who is simultaneously employed by or contracted to any for-profit
+entity and who accesses the Software — even if they claim to do so for personal
+learning — is ineligible for this Academic License. Such a person must obtain
+a Commercial License under LICENSE_COMMERCIAL.txt.
 
-4.2  No Implied Endorsement. Citation does not imply the Author's
-     endorsement of the citing work, institution, or conclusions drawn.
-
-
---------------------------------------------------------------------------------
-SECTION 5 — DISCLAIMER OF WARRANTIES
---------------------------------------------------------------------------------
-
-5.1  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-     EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-     MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY OF
-     PHYSICAL MODELS, NON-INFRINGEMENT, AND FITNESS FOR USE IN SAFETY-
-     CRITICAL OR INDUSTRIAL CONTROL ENVIRONMENTS.
-
-5.2  The Author does not warrant that the Software is free of bugs, errors,
-     or security vulnerabilities. The Licensee uses the Software entirely
-     at their own risk.
-
-5.3  Physical Model Disclaimer. The mathematical models in this Software
-     (including PID controllers, PINN models, and stoichiometric calculators)
-     are engineering simulations intended for educational purposes. They must
-     not be used to control real industrial processes, issue safety judgments,
-     or make decisions affecting human life or safety without independent
-     professional engineering validation.
+Section 2.03 — No License to Corporations or Institutions.
+This Agreement grants no rights to any corporation, company, limited liability
+partnership, research institution, university as a legal entity, hospital,
+government agency, or any organization. The rights herein are personal to the
+individual Licensee only and are non-transferable.
 
 
---------------------------------------------------------------------------------
-SECTION 6 — LIMITATION OF LIABILITY
---------------------------------------------------------------------------------
+================================================================================
+ARTICLE III — GRANT OF LIMITED ACADEMIC LICENSE
+================================================================================
 
-6.1  IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
-     INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING
-     BUT NOT LIMITED TO PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES, LOSS
-     OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) ARISING FROM OR
-     IN CONNECTION WITH THE USE OF OR INABILITY TO USE THE SOFTWARE, EVEN
-     IF THE AUTHOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+Section 3.01 — Permitted Uses.
+Subject to full compliance with all conditions and restrictions in this
+Agreement, the Author grants the Licensee a limited, non-exclusive, personal,
+non-transferable, non-sublicensable, revocable, royalty-free license solely to:
+  (a) Access and read the source code of the Software for personal study and
+      learning;
+  (b) Compile and execute the Software locally on the Licensee's own hardware
+      for the sole purpose of personal educational experimentation;
+  (c) Reference and cite specific algorithms, mathematical models, or
+      architectural decisions from the Software in academic papers, theses,
+      dissertations, or academic presentations, provided that each such reference
+      is accompanied by the mandatory citation in Section 4.01.
 
-6.2  The Author's total aggregate liability to the Licensee for any cause
-     of action shall not exceed zero Indian Rupees (INR 0.00), as this
-     license grants rights at no charge.
-
-
---------------------------------------------------------------------------------
-SECTION 7 — TERMINATION
---------------------------------------------------------------------------------
-
-7.1  Automatic Termination. This license terminates automatically and
-     immediately, without notice, upon the Licensee's breach of any
-     provision of this Agreement.
-
-7.2  Commercial Activity Termination. If the Licensee's academic project,
-     research, or institution enters any commercial activity that benefits
-     from, incorporates, or is substantially informed by this Software,
-     this license terminates upon commencement of such commercial activity.
-
-7.3  Post-Termination Obligations. Upon termination for any reason, the
-     Licensee must:
-
-     (a) Immediately cease all use of the Software;
-     (b) Delete all local copies, clones, forks, and derivative files;
-     (c) Remove any portions of the Software incorporated into other works;
-     (d) Provide written confirmation of compliance to the Author upon
-         request within 14 calendar days.
-
-7.4  Survival. Sections 1, 3, 4, 5, 6, 7.3, 8, and 9 survive termination
-     of this Agreement.
+Section 3.02 — No Other Rights.
+The license in Section 3.01 is exhaustive. No other rights of any kind are
+granted, expressly or impliedly, including without limitation: the right to
+distribute, publish, sublicense, modify, commercialize, train AI systems, use
+within a corporate context, or create derivative works for distribution.
 
 
---------------------------------------------------------------------------------
-SECTION 8 — GOVERNING LAW AND JURISDICTION
---------------------------------------------------------------------------------
+================================================================================
+ARTICLE IV — MANDATORY ATTRIBUTION AND CITATION
+================================================================================
 
-8.1  This Agreement shall be governed by and construed in accordance with
-     the laws of India, without regard to its conflict-of-law provisions.
+Section 4.01 — Required Citation Format.
+Any academic work that references, describes, builds upon, or is substantially
+informed by the algorithms, models, architecture, or engineering decisions of
+this Software must include the following citation in full:
 
-8.2  Any dispute arising under or in connection with this Agreement shall
-     be subject to the exclusive jurisdiction of the courts located in
-     Kolkata, West Bengal, India.
+    Senapati, S. (2026). SpectraChromatix Platform — Industrial Automation
+    and Physics-Informed Neural Networks Suite [Independent Engineering
+    Project]. Personal Intellectual Property of the Author.
+    Repository: https://github.com/SourishSenapati/tensor-chrome
 
-8.3  For Licensees located outside India, the laws of India shall apply
-     as the substantive law, and the Licensee irrevocably submits to the
-     jurisdiction of the courts in Kolkata, West Bengal, India.
+Section 4.02 — Placement of Citation.
+The citation must appear in the references, bibliography, or acknowledgements
+section of the academic work and must be reasonably prominent. Burying the
+citation in a footnote with no contextual reference in the main body does not
+satisfy this requirement.
 
-
---------------------------------------------------------------------------------
-SECTION 9 — GENERAL PROVISIONS
---------------------------------------------------------------------------------
-
-9.1  Entire Agreement. This Agreement constitutes the entire agreement
-     between the Author and the Licensee with respect to the Academic
-     License and supersedes all prior or contemporaneous communications,
-     representations, or agreements, whether written or oral.
-
-9.2  Severability. If any provision of this Agreement is held to be invalid
-     or unenforceable, that provision shall be modified to the minimum extent
-     necessary to make it enforceable, and the remaining provisions shall
-     continue in full force and effect.
-
-9.3  No Waiver. The Author's failure to enforce any provision of this
-     Agreement shall not constitute a waiver of the Author's right to
-     enforce that provision in the future.
-
-9.4  No Implied License. Nothing in this Agreement shall be construed to
-     grant any license, right, or permission not explicitly stated herein.
-     Silence or inaction by the Author shall not imply consent or permission.
-
-9.5  Modification. The Author reserves the right to modify this Agreement
-     at any time. The version of the Agreement in effect at the time the
-     Licensee first accesses the Software governs that Licensee's use.
-
-9.6  Language. This Agreement is executed in the English language. Any
-     translation is for convenience only and shall not alter the meaning
-     or legal effect of this Agreement.
+Section 4.03 — No Implied Endorsement.
+Citation does not imply the Author's endorsement of, agreement with, or
+sponsorship of the citing work, institution, conclusions, or findings.
 
 
---------------------------------------------------------------------------------
+================================================================================
+ARTICLE V — PROHIBITED USES (EXHAUSTIVE AND ABSOLUTE)
+================================================================================
+
+The following uses are strictly, unconditionally, and absolutely prohibited
+under this Agreement without exception. No implied permission, industry custom,
+fair use doctrine, good faith belief, or retroactive authorization shall
+excuse a breach of this Article.
+
+Section 5.01 — Commercial Exploitation.
+The Licensee shall not use the Software or any part thereof — including its
+source code, compiled output, algorithms, logic, mathematical models,
+architectural patterns, UI/UX design, API design, documentation, or data — in
+any manner that directly or indirectly generates commercial revenue, produces
+cost savings for a for-profit enterprise, confers competitive advantage, forms
+the basis of a commercial product or service, or supports the operations of any
+for-profit entity.
+
+Section 5.02 — Redistribution and Publication.
+The Licensee shall not publish, redistribute, upload, re-host, mirror, transmit,
+or make available to any third party any portion of the Software or any
+derivative thereof on any public or private platform, including but not limited
+to GitHub, GitLab, npm, PyPI, Docker Hub, code-sharing websites, cloud storage
+services, or internal corporate intranets.
+
+Section 5.03 — Modification for Distribution.
+The Licensee shall not create modified, localized, translated, refactored, or
+adapted versions of the Software for the purpose of distributing, publishing,
+or making available those modifications to any third party.
+
+Section 5.04 — Artificial Intelligence Training and Ingestion.
+The Licensee shall not:
+  (a) Input, upload, submit, feed, or otherwise expose any portion of the
+      Software — including source code, comments, commit messages, documentation,
+      architecture diagrams, model weights, API specifications, or test files —
+      to any artificial intelligence system, large language model, machine
+      learning pipeline, embedding model, code-generation tool, vector database,
+      or retrieval-augmented generation system, for the purpose of training,
+      fine-tuning, evaluation, benchmarking, or any other use;
+  (b) Use the Software as a dataset, corpus, or example set for any AI or ML
+      training or evaluation purpose;
+  (c) Use AI or ML tools specifically to reverse-engineer, reconstruct,
+      replicate, or extract the logic, architecture, or implementation details
+      of the Software;
+  (d) Permit, facilitate, or fail to prevent any third-party service or tool
+      from automatically indexing, scraping, or processing the Software for AI
+      training purposes.
+
+Section 5.05 — Reverse Engineering.
+The Licensee shall not reverse engineer, decompile, disassemble, or otherwise
+attempt to derive the underlying ideas, algorithms, architectures, or trade
+secrets of the Software beyond what is directly visible in the source code as
+provided, and shall not use the results of any such analysis to create a
+competing or substantially similar product.
+
+Section 5.06 — Corporate and Institutional Internal Use.
+The Licensee shall not use the Software as a reference, template, or training
+material for corporate engineering teams, corporate documentation, enterprise
+architecture decisions, internal corporate standards, or any other internal use
+by a for-profit or government entity.
+
+Section 5.07 — Removal of Attribution.
+The Licensee shall not remove, obscure, alter, overwrite, or replace any
+copyright notice, author attribution line, license header, SPDX identifier, or
+intellectual property declaration present anywhere in the Software.
+
+Section 5.08 — Sub-Licensing.
+The Licensee shall not grant to any third party any rights with respect to the
+Software that equal or exceed the rights granted to the Licensee herein.
+
+Section 5.09 — Automated and Bulk Access.
+The Licensee shall not use automated tools, bots, crawlers, scrapers, spiders,
+or scripts to systematically access, download, index, or analyze the Software's
+repository or contents beyond ordinary single-user interactive use of the
+repository interface.
+
+Section 5.10 — Use in Safety-Critical Systems.
+The Licensee shall not use the Software, its compiled output, or the results
+of its mathematical models to control real industrial processes, make binding
+engineering decisions, issue safety certifications, or otherwise affect human
+life, physical safety, or critical infrastructure. All models are simulations
+intended for educational use only.
+
+Section 5.11 — Circumvention of License.
+The Licensee shall not structure any transaction, activity, or arrangement with
+the purpose or effect of circumventing the restrictions of this Agreement,
+including but not limited to: operating through a shell entity, using a
+personal academic account while acting on behalf of a corporation, or
+characterizing commercial work as academic research.
+
+
+================================================================================
+ARTICLE VI — DISCLAIMER OF WARRANTIES
+================================================================================
+
+Section 6.01 — No Warranties.
+THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE, INCLUDING BUT NOT LIMITED TO
+THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE,
+ACCURACY, COMPLETENESS, RELIABILITY, NON-INFRINGEMENT, TITLE, AND QUIET
+ENJOYMENT. THE AUTHOR MAKES NO WARRANTY THAT THE SOFTWARE WILL MEET THE
+LICENSEE'S REQUIREMENTS, OPERATE WITHOUT INTERRUPTION, OR BE ERROR-FREE.
+
+Section 6.02 — Physical Model Disclaimer.
+The engineering models in the Software — including PID controllers, Physics-
+Informed Neural Networks, stoichiometric calculators, and thermodynamic
+simulators — are software simulations intended solely for educational and
+research exploration. They have not been validated for use in real industrial
+control systems. Their outputs must not be used to make decisions affecting
+physical plant operations, personnel safety, environmental compliance, or
+regulatory submission.
+
+Section 6.03 — No Reliance.
+The Licensee acknowledges that any use of or reliance on the Software or its
+outputs is at the Licensee's sole risk and discretion.
+
+
+================================================================================
+ARTICLE VII — LIMITATION OF LIABILITY
+================================================================================
+
+Section 7.01 — Exclusion of Damages.
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE
+AUTHOR BE LIABLE TO THE LICENSEE OR ANY THIRD PARTY FOR ANY DIRECT, INDIRECT,
+INCIDENTAL, SPECIAL, EXEMPLARY, PUNITIVE, OR CONSEQUENTIAL DAMAGES OF ANY KIND
+WHATSOEVER, INCLUDING BUT NOT LIMITED TO: LOSS OF DATA, LOSS OF PROFITS, LOSS
+OF REVENUE, LOSS OF BUSINESS OPPORTUNITY, BUSINESS INTERRUPTION, COST OF
+SUBSTITUTE GOODS OR SERVICES, OR PERSONAL INJURY, ARISING OUT OF OR RELATED TO
+THE USE OF, INABILITY TO USE, OR RELIANCE ON THE SOFTWARE, EVEN IF THE AUTHOR
+HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+Section 7.02 — Aggregate Liability Cap.
+The Author's total aggregate liability to the Licensee for any and all claims
+under this Agreement shall not exceed zero Indian Rupees (INR 0), as this
+license is granted at no charge.
+
+Section 7.03 — Essential Basis of Bargain.
+The Licensee acknowledges that the limitations and exclusions of liability in
+this Article reflect a reasonable allocation of risk and form an essential basis
+of the bargain between the Author and the Licensee.
+
+
+================================================================================
+ARTICLE VIII — TERM AND TERMINATION
+================================================================================
+
+Section 8.01 — Term.
+This Agreement commences upon the Licensee's first access to the Software and
+continues until terminated pursuant to this Article.
+
+Section 8.02 — Automatic Termination on Breach.
+This Agreement terminates automatically, immediately, and without notice upon
+any breach by the Licensee of any provision of this Agreement, including any
+breach of Articles II, III, or V. No cure period is provided; the breach itself
+constitutes termination.
+
+Section 8.03 — Termination on Commercial Activity.
+This Agreement terminates automatically and immediately if the Licensee, or any
+entity the Licensee represents or acts on behalf of, begins any commercial
+activity that directly or indirectly benefits from, incorporates, is informed
+by, or is built upon the Software or any knowledge gained through access to the
+Software.
+
+Section 8.04 — Termination at Author's Discretion.
+The Author may terminate this Agreement at any time, with or without cause,
+upon written notice to the Licensee (which may be delivered by amending this
+file in the repository). The Author is not obligated to provide a reason.
+
+Section 8.05 — Obligations Upon Termination.
+Upon termination for any reason, the Licensee must immediately:
+  (a) Cease all use of the Software;
+  (b) Delete or destroy all local copies, forks, clones, backups, and
+      derivative files in the Licensee's possession or control;
+  (c) Remove any portion of the Software incorporated into other works;
+  (d) Certify compliance with (a), (b), and (c) in writing to the Author
+      within 14 calendar days if the Author requests such certification.
+
+Section 8.06 — Survival.
+Articles I, V, VI, VII, VIII (Section 8.05 and 8.06), IX, and X survive the
+expiration or termination of this Agreement for any reason.
+
+
+================================================================================
+ARTICLE IX — GOVERNING LAW, JURISDICTION, AND DISPUTE RESOLUTION
+================================================================================
+
+Section 9.01 — Governing Law.
+This Agreement shall be governed by and construed exclusively in accordance
+with the laws of the Republic of India, including the Indian Copyright Act 1957,
+the Indian Contract Act 1872, and the Information Technology Act 2000, without
+regard to any conflict-of-law rules that would require the application of the
+law of any other jurisdiction.
+
+Section 9.02 — Jurisdiction.
+Any dispute, claim, or controversy arising out of or relating to this Agreement
+or the Software shall be subject to the exclusive jurisdiction of the civil
+courts located in Kolkata, West Bengal, India. The Licensee irrevocably submits
+to personal jurisdiction in those courts and waives any objection to venue or
+jurisdiction therein.
+
+Section 9.03 — International Licensees.
+Licensees located outside India agree that: (i) the laws of India govern this
+Agreement as the substantive law regardless of where the Licensee is located;
+(ii) the Licensee's local laws do not alter or supersede the terms of this
+Agreement; and (iii) the courts in Kolkata, West Bengal, India have exclusive
+jurisdiction notwithstanding any local conflict-of-law provisions.
+
+Section 9.04 — Injunctive Relief.
+The Licensee acknowledges that any breach of this Agreement, particularly of
+Articles III, V, and VI, may cause irreparable harm to the Author for which
+monetary damages are inadequate. Accordingly, the Author shall be entitled to
+seek injunctive or other equitable relief in any court of competent jurisdiction
+without the necessity of proving actual damages or posting a bond.
+
+
+================================================================================
+ARTICLE X — GENERAL PROVISIONS
+================================================================================
+
+Section 10.01 — Entire Agreement.
+This Agreement constitutes the entire agreement between the Author and the
+Licensee with respect to the Software and supersedes all prior or
+contemporaneous communications, representations, warranties, or agreements,
+whether written, oral, or electronic.
+
+Section 10.02 — Severability.
+If any provision of this Agreement is found by a court of competent jurisdiction
+to be invalid, illegal, or unenforceable, that provision shall be modified to
+the minimum extent necessary to make it enforceable, and the validity and
+enforceability of all other provisions shall not be affected or impaired.
+
+Section 10.03 — No Waiver.
+No failure or delay by the Author in exercising any right or remedy under this
+Agreement shall operate as a waiver of that right or remedy. A waiver by the
+Author of any specific breach shall not constitute a waiver of any subsequent
+or other breach.
+
+Section 10.04 — No Implied License.
+Nothing in this Agreement shall be construed to grant any right, license, or
+permission not expressly stated herein. Silence, inaction, or failure to
+assert a right by the Author shall not constitute implied consent or permission.
+
+Section 10.05 — No Assignment.
+The Licensee may not assign, transfer, delegate, or sublicense this Agreement
+or any rights or obligations hereunder to any third party, whether by operation
+of law or otherwise, without the Author's prior written consent. Any purported
+assignment without such consent is null and void.
+
+Section 10.06 — Modifications to this Agreement.
+The Author reserves the right to modify the terms of this Agreement at any
+time by publishing an updated version in the repository. The version of the
+Agreement applicable to a Licensee is the version in effect at the time the
+Licensee first accesses the Software unless the Licensee later accepts a revised
+version. Continued use of the Software after a revised Agreement is posted
+constitutes acceptance of the revised terms.
+
+Section 10.07 — Language.
+This Agreement is written in English. In the event of any translation,
+the English text shall control in all respects, and the translation shall have
+no legal effect.
+
+Section 10.08 — Headings.
+Section and article headings are included for convenience only and shall not
+affect the interpretation of this Agreement.
+
+Section 10.09 — Relationship of the Parties.
+Nothing in this Agreement creates any employment, agency, partnership, joint
+venture, franchise, or fiduciary relationship between the Author and the
+Licensee.
+
+Section 10.10 — Force Majeure.
+Neither party shall be liable for failure to perform obligations under this
+Agreement due to causes beyond their reasonable control; provided, however,
+that the Licensee's obligation to refrain from prohibited uses under Article V
+is not excused by any force majeure event.
+
+
+================================================================================
 CONTACT AND COMMERCIAL LICENSING
---------------------------------------------------------------------------------
+================================================================================
 
-For commercial deployment, enterprise licensing, employment inquiries,
-or any use that falls outside this Academic License, refer to:
+For commercial deployment, enterprise licensing, employment inquiries, or any
+use not expressly permitted by this Academic License, refer to:
 
     LICENSE_COMMERCIAL.txt
 
-Author: Sourish Senapati
-GitHub: https://github.com/SourishSenapati
+Author:  Sourish Senapati
+GitHub:  https://github.com/SourishSenapati
 ================================================================================
